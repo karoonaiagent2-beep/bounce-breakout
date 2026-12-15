@@ -104,6 +104,11 @@ Actions → **e2e** → Run workflow, one at a time:
 
 Then run **generate** by hand once (Actions → generate → Run workflow) to get the first batch.
 
+### 7. Go live
+Scheduled runs are off until you switch them on: Settings → Secrets and variables → Actions →
+**Variables** tab → New repository variable `BB_ENABLED` = `true`. Set it to `false` to stop all
+scheduled jobs (the `PAUSE` file only stops publishing).
+
 ## Settings
 `config.json`: slots, deadline, `made_for_kids` (default **false**), YouTube category, Graph API
 version, exploration rate. The Analyst writes `data/schedule.json` when it moves slots.

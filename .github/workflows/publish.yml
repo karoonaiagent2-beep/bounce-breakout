@@ -14,6 +14,8 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    # go-live switch: scheduled runs start once the repo variable BB_ENABLED is 'true'
+    if: vars.BB_ENABLED == 'true' || github.event_name == 'workflow_dispatch'
     timeout-minutes: 45
     env:
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}

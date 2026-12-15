@@ -272,6 +272,58 @@ def ensure_local(v: dict) -> dict:
     return v
 
 
+FINAL = ("posted", "skipped", "replaced")
+
+
+def _release(tag: str) -> dict | None:
+    repo = os.environ.get("GITHUB_REPOSITORY")
+    r = requests.get(f"https://api.github.com/repos/{repo}/releases/tags/{tag}", headers=gh_headers(), timeout=60)
+    return r.json() if r.status_code == 200 else None
+
+
+def delete_stored_copies(batch: dict, log: "RunLog | None" = None) -> int:
+    """Free storage once a clip is live on BOTH YouTube and Facebook: delete its preview MP4
+    (GitHub release asset) and the runner's local copy. Small metadata (registry, fingerprints,
+    post IDs) stays in data/. When every clip of the batch is final, the whole release goes."""
+    repo, tok = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_TOKEN")
+    n = 0
+    done = [v for v in batch["videos"]
+            if not v.get("storage_freed") and (
+                (v["status"] == "posted" and v.get("youtube_id") and v.get("facebook_id"))
+                or v["status"] in ("skipped", "replaced"))]
+    if not done:
+        return 0
+    for v in done:  # local copy on this runner
+        for key in ("mp4",):
+            try:
+                Path(v[key]).unlink(missing_ok=True)
+            except OSError:
+                pass
+    if repo and tok:
+        tag = f"batch-{batch['batch_id']}"
+        rel = _release(tag)
+        if rel:
+            names = {Path(v["mp4"]).name for v in done}
+            for a in rel.get("assets", []):
+                if a["name"] in names:
+                    r = requests.delete(f"https://api.github.com/repos/{repo}/releases/assets/{a['id']}",
+                                        headers=gh_headers(), timeout=60)
+                    if r.status_code not in (204, 404):
+                        if log:
+                            log.add({"agent": "producer", "note": f"could not delete {a['name']} (HTTP {r.status_code})"})
+                        continue
+                    n += 1
+            if all(v["status"] in FINAL for v in batch["videos"]):
+                requests.delete(f"https://api.github.com/repos/{repo}/releases/{rel['id']}", headers=gh_headers(), timeout=60)
+                requests.delete(f"https://api.github.com/repos/{repo}/git/refs/tags/{tag}", headers=gh_headers(), timeout=60)
+    for v in done:
+        v["storage_freed"] = utcnow().isoformat()
+        v["preview_url"] = None
+    if log:
+        log.add({"agent": "producer", "note": f"{batch['batch_id']}: freed storage for {len(done)} clip(s)"})
+    return n
+
+
 def cleanup_releases(keep_days: int = 10):
     repo, tok = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_TOKEN")
     if not (repo and tok):
@@ -465,6 +517,8 @@ def job_poll(dry_replies: dict | None = None) -> list[dict]:
                 if not dry:
                     schedule_youtube(b, log)
                 b["status"] = "closed"
+                if not dry:
+                    delete_stored_copies(b, log)
                 if skipped:
                     txt = (f"The approval deadline for batch #{b['batch_id']} ({b['date']}) has passed.\n"
                            f"Not approved, so NOT posted: " + ", ".join(f"#{v['number']} {v['title']}" for v in skipped))
@@ -514,6 +568,8 @@ def job_publish(slot: str | None = None) -> list[dict]:
                             log.add({"agent": "producer", "note": f"comment failed: {type(e).__name__}"})
                     done.append(v)
                 save_batch(b)
+            delete_stored_copies(b, log)
+            save_batch(b)
         log.finish("ok", posted=[v["video_id"] for v in done])
         return done
     except Exception as e:

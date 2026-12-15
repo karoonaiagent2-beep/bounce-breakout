@@ -179,3 +179,18 @@ def test_thai_commands():
     assert parse_commands("approve 1 3", 3)[0]["numbers"] == [1, 3]
     c = parse_commands("ปฏิเสธ 2 too fast", 3)
     assert c[0]["cmd"] == "REJECT" and c[0]["numbers"] == [2]
+
+
+def test_storage_freed_only_after_both_posts(tmp_path, monkeypatch):
+    monkeypatch.delenv("GITHUB_REPOSITORY", raising=False)
+    from agents import producer
+    files = []
+    for i in range(3):
+        f = tmp_path / f"v{i}.mp4"; f.write_bytes(b"x"); files.append(f)
+    b = {"batch_id": "T1", "videos": [
+        {"mp4": str(files[0]), "status": "posted", "youtube_id": "y", "facebook_id": "f"},
+        {"mp4": str(files[1]), "status": "scheduled", "youtube_id": "y"},          # FB not posted yet
+        {"mp4": str(files[2]), "status": "approved", "facebook_id": "f"}]}         # YT missing
+    producer.delete_stored_copies(b)
+    assert not files[0].exists() and files[1].exists() and files[2].exists()
+    assert b["videos"][0]["storage_freed"] and "storage_freed" not in b["videos"][1]

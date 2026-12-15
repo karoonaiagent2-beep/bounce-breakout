@@ -24,6 +24,13 @@ Slots are set by the owner in `config.json` (`slots_utc`, with `slots_locked: tr
 Analyst does **not** move them. To let the Analyst test other slots, set `slots_locked` to `false`.
 GitHub cron can start a few minutes late, so a post may go out a little after its slot.
 
+**Storage clean-up.** The only stored copy of a clip is its preview MP4 on a GitHub pre-release.
+As soon as a clip is live on **both** YouTube and Facebook, that MP4 is deleted (and the runner's
+local copy). Unapproved/replaced clips are deleted when the batch closes. When every clip of a
+batch is done, the whole pre-release and its tag go. If either post failed, the file is kept so
+the post can be retried. Only small metadata stays in `data/` (registry, fingerprints, post IDs).
+The Analyst also removes any preview release older than 10 days as a safety net.
+
 ## The agent team
 
 Each agent is a module in `agents/` with `NAME`, `INPUT`, `OUTPUT` (typed JSON contract) and

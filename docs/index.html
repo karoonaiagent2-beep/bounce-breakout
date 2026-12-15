@@ -15,7 +15,7 @@
 <link rel="manifest" href="manifest.json">
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#17122a;--floor:#211a3b;--desk:#2c2350;--line:#3d3270;--ink:#f4efff;--dim:#b3a8d6;--ball:#ffd23f;--work:#ff9f43;--wait:#3ddc84;--ok:#2fd3c4;--idle:#5b8cff;--off:#8a84a3;--err:#ff5d73;color-scheme:dark}
+:root{--bg:#17122a;--floor:#211a3b;--desk:#2c2350;--line:#3d3270;--ink:#f4efff;--dim:#b3a8d6;--ball:#ffd23f;--work:#ff9a1f;--wait:#39ff8a;--ok:#00eaff;--idle:#4f7dff;--off:#b86bff;--err:#ff5d73;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Kanit,system-ui,sans-serif;overflow-x:clip;
@@ -87,7 +87,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--ball);margin:0}
 .cab{fill:none;stroke:#3d3270;stroke-width:3;stroke-linecap:round}
 .cab2{fill:none;stroke-width:1.5;stroke-dasharray:2 7;animation:dash 1.6s linear infinite}
 .c-working .cab2{stroke:var(--work);animation-duration:.5s}.c-waiting .cab2{stroke:var(--wait);animation-duration:2.5s}
-.c-done .cab2{stroke:var(--ok);animation-duration:3s}.c-idle .cab2{stroke:var(--idle);animation-duration:4s}.c-off .cab2{stroke:#4a4466;animation-duration:8s;opacity:.6}.c-off .pl{opacity:.55}
+.c-done .cab2{stroke:var(--ok);animation-duration:3s}.c-idle .cab2{stroke:var(--idle);animation-duration:4s}.c-off .cab2{stroke:#4a4466;animation-duration:8s;opacity:.6}.c-off circle{opacity:.6}
 .c-error .cab2{stroke:var(--err)}
 .pl{filter:drop-shadow(0 0 4px currentColor)}
 .hubled{animation:blink 1s infinite}
@@ -233,7 +233,7 @@ footer{color:var(--dim);font-size:13px;text-align:center;padding:4px 16px 24px}
 </main>
 <footer id="foot"></footer>
 <div id="sheet" role="dialog" aria-modal="true"><div class="in" id="sheetIn"></div></div>
-<script type="application/json" id="snap">{"at": "2026-12-15T14:52:57.587770+00:00", "sha": "14c0e5b4bda6a973e6f5479258c3deb844a30303", "pause": false, "runs": [], "batches": [], "posts": [], "metrics": [], "weights": {}, "counts": {"levels": 0, "melodies": 0, "titles": 0}, "actions": [{"name": "tests", "status": "completed", "conclusion": "success", "updated_at": "2026-12-15T14:52:29Z"}, {"name": "pages build and deployment", "status": "completed", "conclusion": "success", "updated_at": "2026-12-15T14:51:49Z"}, {"name": "tests", "status": "completed", "conclusion": "success", "updated_at": "2026-12-15T14:48:51Z"}, {"name": "tests", "status": "in_progress", "conclusion": null, "updated_at": "2026-12-15T14:48:09Z"}, {"name": "tests", "status": "completed", "conclusion": "success", "updated_at": "2026-12-15T14:47:58Z"}, {"name": "pages build and deployment", "status": "completed", "conclusion": "success", "updated_at": "2026-12-15T14:47:38Z"}, {"name": "tests", "status": "completed", "conclusion": "success", "updated_at": "2026-12-15T14:47:18Z"}, {"name": "pages build and deployment", "status": "completed", "conclusion": "success", "updated_at": "2026-12-15T14:46:35Z"}, {"name": "tests", "status": "completed", "conclusion": "success", "updated_at": "2026-12-15T14:41:56Z"}, {"name": "pages build and deployment", "status": "completed", "conclusion": "success", "updated_at": "2026-12-15T14:41:41Z"}, {"name": "tests", "status": "completed", "conclusion": "success", "updated_at": "2026-12-15T14:42:00Z"}, {"name": "pages build and deployment", "status": "completed", "conclusion": "cancelled", "updated_at": "2026-12-15T14:41:16Z"}, {"name": "tests", "status": "completed", "conclusion": "success", "updated_at": "2026-12-15T14:39:34Z"}, {"name": "pages build and deployment", "status": "completed", "conclusion": "success", "updated_at": "2026-12-15T14:39:21Z"}, {"name": "tests", "status": "completed", "conclusion": "success", "updated_at": "2026-12-15T14:37:25Z"}, {"name": "tests", "status": "completed", "conclusion": "success", "updated_at": "2026-12-15T14:37:35Z"}, {"name": "pages build and deployment", "status": "completed", "conclusion": "success", "updated_at": "2026-12-15T14:36:11Z"}, {"name": "e2e", "status": "completed", "conclusion": "success", "updated_at": "2026-12-15T14:39:42Z"}, {"name": "tests", "status": "completed", "conclusion": "success", "updated_at": "2026-12-15T14:33:56Z"}, {"name": "tests", "status": "completed", "conclusion": "success", "updated_at": "2026-12-15T14:31:54Z"}], "exploration": 0.2}</script>
+<script type="application/json" id="snap">{"at": "2026-12-15T14:55:36.578586+00:00", "sha": "fff60693c00649bb22e819cf7757a64716b2d952", "pause": false, "runs": [], "batches": [], "posts": [], "metrics": [], "weights": {}, "counts": {"levels": 0, "melodies": 0, "titles": 0}, "actions": [{"name": "tests", "status": "in_progress", "conclusion": null, "updated_at": "2026-12-15T14:53:25Z"}, {"name": "tests", "status": "completed", "conclusion": "success", "updated_at": "2026-12-15T14:54:18Z"}, {"name": "tests", "status": "completed", "conclusion": "success", "updated_at": "2026-12-15T14:52:29Z"}, {"name": "pages build and deployment", "status": "completed", "conclusion": "success", "updated_at": "2026-12-15T14:51:49Z"}, {"name": "tests", "status": "completed", "conclusion": "success", "updated_at": "2026-12-15T14:48:51Z"}, {"name": "tests", "status": "in_progress", "conclusion": null, "updated_at": "2026-12-15T14:48:09Z"}, {"name": "tests", "status": "completed", "conclusion": "success", "updated_at": "2026-12-15T14:47:58Z"}, {"name": "pages build and deployment", "status": "completed", "conclusion": "success", "updated_at": "2026-12-15T14:47:38Z"}, {"name": "tests", "status": "completed", "conclusion": "success", "updated_at": "2026-12-15T14:47:18Z"}, {"name": "pages build and deployment", "status": "completed", "conclusion": "success", "updated_at": "2026-12-15T14:46:35Z"}, {"name": "tests", "status": "completed", "conclusion": "success", "updated_at": "2026-12-15T14:41:56Z"}, {"name": "pages build and deployment", "status": "completed", "conclusion": "success", "updated_at": "2026-12-15T14:41:41Z"}, {"name": "tests", "status": "completed", "conclusion": "success", "updated_at": "2026-12-15T14:42:00Z"}, {"name": "pages build and deployment", "status": "completed", "conclusion": "cancelled", "updated_at": "2026-12-15T14:41:16Z"}, {"name": "tests", "status": "completed", "conclusion": "success", "updated_at": "2026-12-15T14:39:34Z"}, {"name": "pages build and deployment", "status": "completed", "conclusion": "success", "updated_at": "2026-12-15T14:39:21Z"}, {"name": "tests", "status": "completed", "conclusion": "success", "updated_at": "2026-12-15T14:37:25Z"}, {"name": "tests", "status": "completed", "conclusion": "success", "updated_at": "2026-12-15T14:37:35Z"}, {"name": "pages build and deployment", "status": "completed", "conclusion": "success", "updated_at": "2026-12-15T14:36:11Z"}, {"name": "e2e", "status": "completed", "conclusion": "success", "updated_at": "2026-12-15T14:39:42Z"}], "exploration": 0.2}</script>
 <script>
 {
 const OWNER='karoonaiagent2-beep',REPO='bounce-breakout',BR='main',API=`https://api.github.com/repos/${OWNER}/${REPO}`,TZ='Asia/Bangkok';
@@ -398,7 +398,7 @@ const POS={format_planner:[45,6],level_designer:[135,6],physics_engineer:[225,6]
  composer:[45,150],producer:[180,126],renderer:[315,150],
  qa_inspector:[45,294],copywriter:[135,294],publisher:[225,294],analyst:[315,294]};
 const HUB=[180,280];
-const COL={off:'#8a84a3',working:'#ff9f43',waiting:'#3ddc84',done:'#2fd3c4',idle:'#5b8cff',error:'#ff5d73'};
+const COL={off:'#b86bff',working:'#ff9a1f',waiting:'#39ff8a',done:'#00eaff',idle:'#4f7dff',error:'#ff2e63'};
 const SPD={off:8,working:1.4,waiting:3.2,done:4,idle:5,error:1};
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function cable(k){const [x,y]=POS[k],[hx,hy]=HUB;
@@ -407,8 +407,8 @@ function cable(k){const [x,y]=POS[k],[hx,hy]=HUB;
  const my=top?(sy+hy)/2:sy+40;return `M${sx} ${sy} C${sx} ${my},${hx+(sx-hx)*.35} ${hy+(top?18:-30)},${hx} ${hy}`}
 function drawScene(S){
  const cab=A.map(a=>{const st=S[a.k].s,d=cable(a.k),c=COL[st];
-  const pulses=(!c||RM)?'':[0,1].map(i=>`<circle r="${i?2.2:3.2}" fill="${c}" class="pl" style="color:${c}"><animateMotion dur="${SPD[st]}s" begin="${-(i*SPD[st]/2+(a.k.length%5)*.3).toFixed(2)}s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear" path="${d}"/></circle>`).join('');
-  return `<g class="c-${st}"><path class="cab" d="${d}"/><path class="cab2" d="${d}"/>${pulses}</g>`}).join('');
+  const pulses=(!c||RM)?'':[0,1].map(i=>`<circle r="${i?2.4:3.4}" fill="#fff" stroke="${c}" stroke-width="2.2" filter="url(#neon)"><animateMotion dur="${SPD[st]}s" begin="${-(i*SPD[st]/2+(a.k.length%5)*.3).toFixed(2)}s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear" path="${d}"/></circle>`).join('');
+  return `<g class="c-${st}"><path class="cab" d="${d}"/><path d="${d}" fill="none" stroke="${c}" stroke-width="1" opacity="${st==='off'?.18:.35}" filter="url(#neon)"/><path class="cab2" d="${d}" style="stroke:${c}"/>${pulses}</g>`}).join('');
  const hub=`<g><ellipse cx="${HUB[0]}" cy="${HUB[1]+6}" rx="34" ry="9" fill="#0006"/><rect x="${HUB[0]-30}" y="${HUB[1]-12}" width="60" height="20" rx="8" fill="#2c2350" stroke="#3d3270"/>
   ${[-18,-8,2,12].map((dx,i)=>`<circle class="hubled" cx="${HUB[0]+dx+3}" cy="${HUB[1]-2}" r="2.5" fill="${['#ff9f43','#3ddc84','#4fd8ff','#ffd23f'][i]}" style="animation-delay:${i*.25}s"/>`).join('')}</g>`;
  const ags=A.map(a=>{const [x,y]=POS[a.k],st=S[a.k].s;
@@ -418,7 +418,7 @@ function drawScene(S){
    <rect class="lb" x="${x-42}" y="${y+101}" width="84" height="34" rx="10"/>
    <text x="${x}" y="${y+116}" text-anchor="middle" fill="#f4efff" font-size="13" font-weight="500">${esc(a.n)}</text>
    <circle cx="${x-30}" cy="${y+127}" r="3.5" fill="${COL[st]||'#8a84a3'}"/><text x="${x-23}" y="${y+130}" fill="#b3a8d6" font-size="10">${LAB[st]}</text></g>`}).join('');
- $('#scene').innerHTML=`<g>${cab}</g>${hub}${ags}`;
+ $('#scene').innerHTML=`<defs><filter id="neon" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g>${cab}</g>${hub}${ags}`;
 }
 /* ---------- render ---------- */
 let L=null;

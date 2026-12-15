@@ -1,0 +1,21 @@
+name: commit-state
+description: Commit data/ and runs/ back to the repo (registry, batches, posts, logs)
+inputs:
+  message:
+    description: commit message
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        git config user.name "bounce-breakout-bot"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git add data runs || true
+        if git diff --cached --quiet; then echo "no state changes"; exit 0; fi
+        git commit -q -m "${{ inputs.message }}"
+        for i in 1 2 3; do
+          git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+          sleep 5
+        done
+        echo "could not push state" >&2; exit 1

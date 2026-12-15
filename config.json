@@ -1,0 +1,16 @@
+{
+  "channel_name": "Bounce Breakout",
+  "youtube_channel": "https://www.youtube.com/@bouncebreakout",
+  "facebook_page": "https://www.facebook.com/profile.php?id=61597622160153",
+  "slots_utc": ["01:00", "12:00", "18:00"],
+  "slot_candidates_utc": ["00:00", "01:00", "03:00", "06:00", "09:00", "12:00", "14:00", "16:00", "18:00", "20:00", "22:00"],
+  "owner_tz": "Asia/Bangkok",
+  "videos_per_day": 3,
+  "approval_deadline_utc": "23:30",
+  "made_for_kids": false,
+  "youtube_category_id": "24",
+  "youtube_default_language": "en",
+  "graph_api_version": "v25.0",
+  "exploration": 0.2,
+  "max_file_mb": 120
+}

@@ -1,0 +1,40 @@
+name: generate
+# 16:00 UTC: make tomorrow's 3 videos, QA them, upload previews, send the approval email.
+on:
+  schedule:
+    - cron: "0 16 * * *"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Publish date YYYY-MM-DD (default: tomorrow)"
+        required: false
+permissions:
+  contents: write
+concurrency:
+  group: bb-state
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+      FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+      GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+      GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+      OWNER_EMAIL: ${{ secrets.OWNER_EMAIL }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - name: Check secrets (fails loudly + emails)
+        run: python -m agents.producer check-secrets
+      - name: Generate batch
+        run: python -m agents.producer generate ${{ github.event.inputs.date && format('--date {0}', github.event.inputs.date) || '' }}
+      - if: always()
+        uses: ./.github/actions/commit-state
+        with:
+          message: "state: generate ${{ github.run_id }}"

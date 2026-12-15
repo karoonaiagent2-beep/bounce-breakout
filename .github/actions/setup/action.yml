@@ -1,0 +1,14 @@
+name: setup
+description: Python, ffmpeg, cairo and fonts
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+        cache: pip
+    - shell: bash
+      run: |
+        sudo apt-get update -qq
+        sudo apt-get install -y -qq ffmpeg libcairo2-dev pkg-config fonts-dejavu-core > /dev/null
+        pip install -q -r requirements.txt

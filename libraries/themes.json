@@ -1,0 +1,408 @@
+{
+ "neon_tubes": {
+  "bg": [
+   "#05010d",
+   "#120428"
+  ],
+  "bg_style": "gradient",
+  "glow": 1.0,
+  "stroke": "tube",
+  "font": "DejaVu Sans",
+  "palettes": [
+   [
+    "#ff2bd6",
+    "#21f6ff",
+    "#fffb38",
+    "#7b5cff",
+    "#2bff88",
+    "#ff7a1a"
+   ],
+   [
+    "#00e5ff",
+    "#ff3d81",
+    "#c6ff00",
+    "#b388ff",
+    "#ffea00",
+    "#18ffff"
+   ],
+   [
+    "#ff4d4d",
+    "#ffb84d",
+    "#4dff88",
+    "#4dd2ff",
+    "#c84dff",
+    "#ff4dc4"
+   ]
+  ],
+  "text": "#ffffff",
+  "accent": "#21f6ff"
+ },
+ "pixel_8bit": {
+  "bg": [
+   "#1d1a2f",
+   "#1d1a2f"
+  ],
+  "bg_style": "pixelgrid",
+  "glow": 0.0,
+  "stroke": "pixel",
+  "font": "DejaVu Sans Mono",
+  "pixelate": 5,
+  "palettes": [
+   [
+    "#ff004d",
+    "#ffa300",
+    "#ffec27",
+    "#00e436",
+    "#29adff",
+    "#ff77a8"
+   ],
+   [
+    "#be4a2f",
+    "#d77643",
+    "#ead4aa",
+    "#e4a672",
+    "#63c74d",
+    "#3e8948"
+   ],
+   [
+    "#f77622",
+    "#feae34",
+    "#fee761",
+    "#3e8948",
+    "#0099db",
+    "#b55088"
+   ]
+  ],
+  "text": "#fff1e8",
+  "accent": "#ffec27"
+ },
+ "pastel": {
+  "bg": [
+   "#fdf6ec",
+   "#f3e8ff"
+  ],
+  "bg_style": "gradient",
+  "glow": 0.0,
+  "stroke": "round",
+  "font": "DejaVu Sans",
+  "palettes": [
+   [
+    "#ffadad",
+    "#ffd6a5",
+    "#fdffb6",
+    "#caffbf",
+    "#9bf6ff",
+    "#bdb2ff"
+   ],
+   [
+    "#f9c6c9",
+    "#a0e7e5",
+    "#b4f8c8",
+    "#fbe7c6",
+    "#c3b1e1",
+    "#ffcfd2"
+   ],
+   [
+    "#ffc8dd",
+    "#bde0fe",
+    "#a2d2ff",
+    "#cdb4db",
+    "#ffafcc",
+    "#d8f3dc"
+   ]
+  ],
+  "text": "#4a3b5c",
+  "accent": "#e07a9a",
+  "ball_dark": true
+ },
+ "chalkboard": {
+  "bg": [
+   "#1f3a2f",
+   "#16291f"
+  ],
+  "bg_style": "chalk",
+  "glow": 0.15,
+  "stroke": "chalk",
+  "font": "DejaVu Serif",
+  "palettes": [
+   [
+    "#f8f8f2",
+    "#ffd8a8",
+    "#a5d8ff",
+    "#ffc9c9",
+    "#b2f2bb",
+    "#fff3bf"
+   ],
+   [
+    "#ffffff",
+    "#ffe066",
+    "#74c0fc",
+    "#ff8787",
+    "#8ce99a",
+    "#e599f7"
+   ]
+  ],
+  "text": "#f8f8f2",
+  "accent": "#ffe066"
+ },
+ "glass": {
+  "bg": [
+   "#0f2027",
+   "#2c5364"
+  ],
+  "bg_style": "blobs",
+  "glow": 0.5,
+  "stroke": "glass",
+  "font": "DejaVu Sans",
+  "palettes": [
+   [
+    "#a8edea",
+    "#fed6e3",
+    "#d4fc79",
+    "#96e6a1",
+    "#84fab0",
+    "#8fd3f4"
+   ],
+   [
+    "#e0c3fc",
+    "#8ec5fc",
+    "#f6d365",
+    "#fda085",
+    "#a1c4fd",
+    "#c2e9fb"
+   ]
+  ],
+  "text": "#ffffff",
+  "accent": "#8fd3f4"
+ },
+ "retro_crt": {
+  "bg": [
+   "#020802",
+   "#031203"
+  ],
+  "bg_style": "solid",
+  "glow": 0.8,
+  "stroke": "tube",
+  "font": "DejaVu Sans Mono",
+  "crt": true,
+  "palettes": [
+   [
+    "#33ff66",
+    "#66ff99",
+    "#00cc44",
+    "#99ffbb",
+    "#22ee77",
+    "#ccffdd"
+   ],
+   [
+    "#ffb000",
+    "#ffcc44",
+    "#ff9900",
+    "#ffd27f",
+    "#ffaa22",
+    "#ffe0a0"
+   ],
+   [
+    "#40c4ff",
+    "#80d8ff",
+    "#00b0ff",
+    "#b3e5fc",
+    "#29b6f6",
+    "#e1f5fe"
+   ]
+  ],
+  "text": "#ccffdd",
+  "accent": "#33ff66"
+ },
+ "paper_cut": {
+  "bg": [
+   "#f4ead5",
+   "#ead9b8"
+  ],
+  "bg_style": "paper",
+  "glow": 0.0,
+  "stroke": "paper",
+  "font": "DejaVu Serif",
+  "palettes": [
+   [
+    "#e63946",
+    "#f1a208",
+    "#2a9d8f",
+    "#264653",
+    "#e76f51",
+    "#8ab17d"
+   ],
+   [
+    "#d62828",
+    "#f77f00",
+    "#fcbf49",
+    "#003049",
+    "#6a994e",
+    "#bc4749"
+   ],
+   [
+    "#3d405b",
+    "#e07a5f",
+    "#81b29a",
+    "#f2cc8f",
+    "#5f797b",
+    "#c9ada7"
+   ]
+  ],
+  "text": "#2b2118",
+  "accent": "#e63946",
+  "ball_dark": true
+ },
+ "space": {
+  "bg": [
+   "#000008",
+   "#0b0b2b"
+  ],
+  "bg_style": "stars",
+  "glow": 0.9,
+  "stroke": "tube",
+  "font": "DejaVu Sans",
+  "palettes": [
+   [
+    "#ffffff",
+    "#9ad0ff",
+    "#ffd29a",
+    "#c39aff",
+    "#9affd2",
+    "#ff9ac8"
+   ],
+   [
+    "#f72585",
+    "#7209b7",
+    "#3a0ca3",
+    "#4361ee",
+    "#4cc9f0",
+    "#b5179e"
+   ]
+  ],
+  "text": "#ffffff",
+  "accent": "#9ad0ff"
+ },
+ "blueprint": {
+  "bg": [
+   "#0b3d91",
+   "#0a3380"
+  ],
+  "bg_style": "grid",
+  "glow": 0.1,
+  "stroke": "line",
+  "font": "DejaVu Sans Mono",
+  "palettes": [
+   [
+    "#ffffff",
+    "#cfe3ff",
+    "#a8ccff",
+    "#ffffff",
+    "#e3f0ff",
+    "#bcd8ff"
+   ],
+   [
+    "#ffffff",
+    "#ffe08a",
+    "#ffffff",
+    "#9fe3ff",
+    "#ffffff",
+    "#ffd0a0"
+   ]
+  ],
+  "text": "#ffffff",
+  "accent": "#ffe08a"
+ },
+ "candy": {
+  "bg": [
+   "#ff9ecf",
+   "#ffd36e"
+  ],
+  "bg_style": "stripes",
+  "glow": 0.3,
+  "stroke": "candy",
+  "font": "DejaVu Sans",
+  "palettes": [
+   [
+    "#ff1f6d",
+    "#ffffff",
+    "#7b2ff7",
+    "#00c2a8",
+    "#ff8c00",
+    "#3fa7ff"
+   ],
+   [
+    "#e4007c",
+    "#ff6f00",
+    "#00a8e8",
+    "#7cb518",
+    "#8e44ad",
+    "#ffffff"
+   ]
+  ],
+  "text": "#ffffff",
+  "accent": "#ff1f6d",
+  "text_outline": "#5a1037"
+ },
+ "ink_wash": {
+  "bg": [
+   "#efe9df",
+   "#e2d9c8"
+  ],
+  "bg_style": "paper",
+  "glow": 0.0,
+  "stroke": "brush",
+  "font": "DejaVu Serif",
+  "palettes": [
+   [
+    "#1b1b1b",
+    "#9e2a2b",
+    "#3a3a3a",
+    "#5c5c5c",
+    "#b23a48",
+    "#2f2f2f"
+   ],
+   [
+    "#22223b",
+    "#4a4e69",
+    "#9a8c98",
+    "#c9184a",
+    "#22223b",
+    "#4a4e69"
+   ]
+  ],
+  "text": "#1b1b1b",
+  "accent": "#9e2a2b",
+  "ball_dark": true
+ },
+ "sunset_synth": {
+  "bg": [
+   "#2b1055",
+   "#d53369"
+  ],
+  "bg_style": "horizon",
+  "glow": 0.8,
+  "stroke": "tube",
+  "font": "DejaVu Sans",
+  "palettes": [
+   [
+    "#ffcc70",
+    "#ff6f91",
+    "#c850c0",
+    "#4158d0",
+    "#ffe29f",
+    "#ffa99f"
+   ],
+   [
+    "#f9d423",
+    "#ff4e50",
+    "#fc913a",
+    "#f5d76e",
+    "#ff6b6b",
+    "#feca57"
+   ]
+  ],
+  "text": "#ffffff",
+  "accent": "#ffcc70"
+ }
+}

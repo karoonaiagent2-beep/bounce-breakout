@@ -1,0 +1,60 @@
+name: publish
+# :40 every hour = kill-switch sweep (PAUSE -> pull back YouTube schedules before the slot).
+# :02 every hour = post approved Reels whose slot has arrived (slots can move weekly).
+on:
+  schedule:
+    - cron: "40 * * * *"
+    - cron: "2 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: bb-state
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+      FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+      GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+      GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+      OWNER_EMAIL: ${{ secrets.OWNER_EMAIL }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Quick exit when nothing is due
+        id: due
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, glob, os, datetime as dt
+          now = dt.datetime.now(dt.timezone.utc)
+          due = os.path.exists("PAUSE")
+          for p in glob.glob("data/batches/*.json"):
+              b = json.load(open(p))
+              for v in b["videos"]:
+                  if v["status"] in ("approved", "scheduled"):
+                      t = dt.datetime.fromisoformat(v["slot_utc"].replace("Z", "+00:00"))
+                      if -dt.timedelta(hours=2) <= now - t <= dt.timedelta(hours=3):
+                          due = True
+          print(f"due={'true' if due else 'false'}")
+          PY
+      - if: steps.due.outputs.due == 'true'
+        uses: ./.github/actions/setup
+      - if: steps.due.outputs.due == 'true'
+        name: Check secrets
+        run: python -m agents.producer check-secrets
+      - if: steps.due.outputs.due == 'true'
+        name: Kill switch sweep
+        run: python -m agents.producer guard
+      - if: steps.due.outputs.due == 'true'
+        name: Publish due Reels
+        run: python -m agents.producer publish
+      - if: always() && steps.due.outputs.due == 'true'
+        uses: ./.github/actions/commit-state
+        with:
+          message: "state: publish ${{ github.run_id }}"

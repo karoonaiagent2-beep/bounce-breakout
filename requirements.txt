@@ -1,0 +1,7 @@
+numpy>=1.26
+scipy>=1.11
+pycairo>=1.25
+opencv-python-headless>=4.9
+pyloudnorm>=0.1.1
+requests>=2.31
+pytest>=8.0

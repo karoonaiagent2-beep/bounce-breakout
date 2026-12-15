@@ -1,0 +1,12 @@
+{
+  "classic": {"name": "Classic escape", "rings": [7, 12], "balls": 1, "break_on_cross": true, "win": "escape_all"},
+  "named_stages": {"name": "Named stages", "rings": [5, 8], "balls": 1, "break_on_cross": true, "win": "escape_all", "per_ring_mechanic": true},
+  "race": {"name": "Race", "rings": [4, 7], "balls": [2, 4], "break_on_cross": false, "win": "first_out"},
+  "countdown": {"name": "Countdown", "rings": [7, 11], "balls": 1, "break_on_cross": true, "win": "beat_timer"},
+  "guess_winner": {"name": "Guess the winner", "rings": [4, 7], "balls": [3, 4], "break_on_cross": false, "win": "first_out", "question": true},
+  "chain_reaction": {"name": "Chain reaction", "rings": [6, 10], "balls": 1, "break_on_cross": true, "win": "escape_all", "spawn_on_escape": true},
+  "maze_rings": {"name": "Maze rings", "rings": [5, 9], "balls": 1, "break_on_cross": true, "win": "escape_all", "maze": true},
+  "gravity_flip": {"name": "Gravity flip", "rings": [6, 10], "balls": 1, "break_on_cross": true, "win": "escape_all", "gravity_flip": true},
+  "shrinking_arena": {"name": "Shrinking arena", "rings": [6, 10], "balls": 1, "break_on_cross": true, "win": "escape_all", "shrink": true},
+  "boss_ring": {"name": "Boss ring", "rings": [5, 8], "balls": 1, "break_on_cross": true, "win": "escape_all", "boss": true}
+}

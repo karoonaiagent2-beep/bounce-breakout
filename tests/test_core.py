@@ -1,0 +1,164 @@
+import copy
+import json
+import math
+import random
+
+import pytest
+
+from agents import copywriter, format_planner, level_designer, mailer, publisher
+from agents.contracts import ContractError, validate
+from engine import music
+from engine.fingerprint import cosine, features, fingerprint
+from engine.physics import SUBSTEPS, Sim
+
+
+def simple_level(n=6, gw=0.5):
+    rings = [{"radius": 110 + i * 50, "thickness": 10, "gaps": [[0.0, gw]],
+              "law": {"type": "constant", "speed": 0.8 + 0.1 * i, "dir": 1 if i % 2 else -1}} for i in range(n)]
+    return {"format": "classic", "mechanics": ["constant_spin"], "rings": rings,
+            "balls": {"count": 1, "radius": 12, "restitution": 1.0}, "gravity": [0, 1400],
+            "arena": {"shape": "circle", "size": 450}, "win": "escape_all", "break_on_cross": True}
+
+
+def test_substeps_at_least_10():
+    assert SUBSTEPS >= 10
+
+
+def test_physics_is_deterministic():
+    a, b = Sim(simple_level(), 42), Sim(simple_level(), 42)
+    a.run(15); b.run(15)
+    assert a.events == b.events and a.n_bounces == b.n_bounces
+    assert [(x.x, x.y) for x in a.balls] == [(x.x, x.y) for x in b.balls]
+
+
+def test_ball_actually_escapes_through_gaps():
+    sim = Sim(simple_level(gw=1.4), 3)
+    sim.run(60)
+    assert sim.events, "no escape at all with wide gaps"
+    assert all(e["how"] in ("gap", "hp") for e in sim.events)
+
+
+def test_fingerprint_rounding():
+    l1 = simple_level()
+    l2 = copy.deepcopy(l1)
+    l2["rings"][0]["radius"] += 2          # below 10 px rounding
+    l2["rings"][1]["law"]["speed"] += 0.02  # below 0.1 rad/s
+    assert fingerprint(l1) == fingerprint(l2)
+    l2["rings"][2]["gaps"][0][1] += 0.1     # above 0.02 rad
+    assert fingerprint(l1) != fingerprint(l2)
+
+
+def test_registry_rejects_duplicates(sandbox):
+    lv = simple_level()
+    fp, ft = fingerprint(lv), features(lv)
+    ok, _ = level_designer.check_unique(lv, fp, ft, "2027-01-10")
+    assert ok
+    level_designer.register(lv, fp, ft, "2027-01-09", "v1", 1)
+    ok, why = level_designer.check_unique(lv, fp, ft, "2027-01-10")
+    assert not ok and "collision" in why
+    lv2 = copy.deepcopy(lv)
+    lv2["rings"][0]["radius"] += 30
+    ok, why = level_designer.check_unique(lv2, fingerprint(lv2), features(lv2), "2027-01-10")
+    assert not ok and ("near-duplicate" in why or "mechanics" in why)
+
+
+def test_cosine_distinguishes_formats():
+    a = simple_level()
+    b = copy.deepcopy(a); b["format"] = "race"; b["mechanics"] = ["blink", "swing"]; b["balls"]["count"] = 3
+    assert cosine(features(a), features(b)) < 0.92
+
+
+def test_parse_commands():
+    p = mailer.parse_commands
+    assert p("APPROVE", 3) == [{"cmd": "APPROVE", "numbers": [1, 2, 3]}]
+    assert p("approve 1 3", 3) == [{"cmd": "APPROVE", "numbers": [1, 3]}]
+    assert p("REJECT 2 too dark\nAPPROVE 1 3", 3) == [{"cmd": "REJECT", "numbers": [2], "reason": "too dark"},
+                                                      {"cmd": "APPROVE", "numbers": [1, 3]}]
+    assert p("REGEN 2", 3) == [{"cmd": "REGEN", "numbers": [2], "reason": ""}]
+    assert p("Thanks!\n> APPROVE", 3) == []
+
+
+def test_strip_quoted():
+    t = "APPROVE 1\n\nOn Mon, Jan 4, 2027 at 16:30 Studio wrote:\n> REJECT 2\n> APPROVE"
+    assert mailer.strip_quoted(t).strip() == "APPROVE 1"
+
+
+def test_blocklist_catches_known_tune():
+    bl = json.load(open("libraries/melody_blocklist.json"))["tunes"]
+    twinkle = [60, 60, 67, 67, 69, 69, 67, 65, 65, 64, 64, 62, 62, 60]
+    assert music.blocklist_hit(twinkle, bl) == "twinkle"
+    assert music.blocklist_hit([p + 5 for p in twinkle], bl) == "twinkle"   # any key
+
+
+def test_melodies_are_distinct():
+    mels = [music.compose(s)["melody"] for s in range(30)]
+    fps = {music.melody_fingerprint(m) for m in mels}
+    assert len(fps) == 30
+
+
+def test_mastering_hits_loudness_targets():
+    song = music.compose(5)
+    bounces = [(0.3 * i, 0, 0) for i in range(150)]
+    x = music.render_track(song, 20.0, bounces, [{"t": 5.0, "ring": 0}], 15.0, 5)
+    y, lufs, tp = music.master(x)
+    assert abs(lufs + 14) < 0.5 and tp <= -1.0
+
+
+def test_planner_distinct_and_explores():
+    out = format_planner.run({"date": "2027-01-04", "count": 3, "seed": 1})
+    assert len(set(out["formats"])) == 3
+    assert min(out["probabilities"].values()) >= 0.2 / len(out["probabilities"]) - 1e-9
+
+
+def test_copywriter_titles_unique_and_short():
+    lv = simple_level()
+    phys = {"bounces": 321, "final_t": 48.7, "winner": None}
+    seen = set()
+    for i in range(20):
+        out = copywriter.run({"level": lv, "physics": phys, "art": {"ball_names": []}, "seed": i, "number": i})
+        assert len(out["title"]) <= 60
+        assert out["title"].lower() not in seen
+        assert "#shorts" in out["hashtags_youtube"] and 3 <= len(out["hashtags_youtube"]) <= 5
+        assert len(out["description"].splitlines()) == 2
+        assert "like if" not in out["title"].lower()
+        seen.add(out["title"].lower())
+        copywriter.register(out["title"], f"v{i}", "2027-01-04")
+
+
+def test_contract_validation():
+    validate({"a": 1, "b": "x"}, {"a": "int", "b": "str", "c": "?list"})
+    with pytest.raises(ContractError):
+        validate({"a": "1"}, {"a": "int"})
+    with pytest.raises(ContractError):
+        validate({}, {"a": "int"})
+
+
+def test_pause_blocks_publisher(tmp_path, monkeypatch):
+    from agents import contracts
+    monkeypatch.setattr(publisher, "ROOT", tmp_path)
+    (tmp_path / "PAUSE").write_text("")
+    r = publisher.run({"video": {"video_id": "x"}, "action": "facebook_post"})
+    assert not r["ok"] and "PAUSE" in r["detail"]
+
+
+def test_missing_secret_fails_loudly():
+    with pytest.raises(mailer.MissingSecret) as e:
+        mailer.require("FB_PAGE_TOKEN", "OWNER_EMAIL")
+    assert "FB_PAGE_TOKEN" in str(e.value)
+    from agents import producer
+    with pytest.raises(mailer.MissingSecret):
+        producer.check_secrets(["YT_REFRESH_TOKEN"])
+
+
+def test_safe_zone_check_flags_text_outside():
+    from engine.render import Renderer
+    lv = simple_level()
+    art = {"bg": ["#000000", "#000000"], "bg_style": "gradient", "glow": 0, "stroke": "round", "font": "DejaVu Sans",
+           "text": "#ffffff", "accent": "#ff0000", "palette": ["#ff0000"], "ball_colors": ["#ffffff"],
+           "ball_names": [], "hook": ["x"], "outro": {"title": "ESCAPED!", "lines": [], "cta": "Follow for more"}}
+    r = Renderer(lv, [], [], art, {"final_t": 1.0, "total_s": 2.0, "bounces": 0}, 1)
+    r.text("inside", 300, 500, 40)
+    assert r.violations == []
+    r.text("bottom zone", 300, 1700, 40)
+    r.text("right zone", 1000, 500, 40)
+    assert len(r.violations) == 2

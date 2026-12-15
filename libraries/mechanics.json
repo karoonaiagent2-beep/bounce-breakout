@@ -1,0 +1,17 @@
+{
+  "constant_spin":    {"label": "SPIN",       "kind": "law"},
+  "swing":            {"label": "SWING",      "kind": "law"},
+  "blink":            {"label": "BLINK",      "kind": "gap"},
+  "twin_gaps":        {"label": "TWIN GAPS",  "kind": "gap"},
+  "triple_gaps":      {"label": "TRIPLE GAPS","kind": "gap"},
+  "tiny_gap":         {"label": "TINY GAP",   "kind": "gap"},
+  "turbo_spin":       {"label": "TURBO",      "kind": "law"},
+  "reverse_every":    {"label": "REVERSE",    "kind": "law"},
+  "accelerating":     {"label": "SPEED UP",   "kind": "law"},
+  "spiral_alignment": {"label": "SPIRAL",     "kind": "global"},
+  "moving_walls":     {"label": "MOVING WALL","kind": "gap"},
+  "bouncy_sticky":    {"label": "BOUNCY/STICKY","kind": "surface"},
+  "gravity_per_ring": {"label": "GRAVITY SHIFT","kind": "global"},
+  "ball_splits":      {"label": "SPLIT",      "kind": "global"},
+  "ring_hp":          {"label": "HIT POINTS", "kind": "surface"}
+}

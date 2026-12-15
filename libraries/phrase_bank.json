@@ -1,0 +1,184 @@
+{
+ "hooks": {
+  "classic": [
+   "Can it escape {n} rings?",
+   "{n} rings. 1 ball. Pure physics.",
+   "Will this ball break all {n} rings?",
+   "{n} spinning rings vs 1 ball",
+   "Escape all {n} rings!",
+   "How long to break {n} rings?",
+   "Every gap is a way out. {n} rings.",
+   "One ball, {n} walls, zero help"
+  ],
+  "named_stages": [
+   "{n} stages. Each ring has a rule.",
+   "Can it clear all {n} stages?",
+   "Stage by stage: {n} ring rules",
+   "{n} rings, {n} different rules",
+   "Beat every stage: {n} rings"
+  ],
+  "race": [
+   "{balls} balls race out. Who wins?",
+   "First ball out wins!",
+   "Race: {balls} colors, {n} rings",
+   "{balls}-ball escape race",
+   "Who escapes {n} rings first?"
+  ],
+  "countdown": [
+   "Escape {n} rings in {timer}s?",
+   "Beat the clock: {timer} seconds",
+   "{n} rings. {timer}s on the clock.",
+   "Can it beat {timer} seconds?",
+   "Race the timer: {n} rings"
+  ],
+  "guess_winner": [
+   "Which ball escapes first?",
+   "Guess the winner! {balls} balls",
+   "Pick a color. Who gets out first?",
+   "Your pick: which ball wins?",
+   "Guess before it starts!"
+  ],
+  "chain_reaction": [
+   "Every escape adds a ball!",
+   "Chain reaction: {n} rings",
+   "Each break spawns a new ball",
+   "How many balls by the end?",
+   "{n} rings, growing chaos"
+  ],
+  "maze_rings": [
+   "{n} maze rings. Find the way out.",
+   "Moving walls in every ring",
+   "Can it solve {n} maze rings?",
+   "Doors, walls and {n} rings",
+   "A maze made of {n} rings"
+  ],
+  "gravity_flip": [
+   "Gravity flips every {flip}s!",
+   "Escape with flipping gravity",
+   "Up is down every {flip}s",
+   "{n} rings + gravity flips",
+   "Gravity keeps switching!"
+  ],
+  "shrinking_arena": [
+   "The rings are shrinking!",
+   "Escape before it closes in",
+   "{n} rings closing in",
+   "Shrinking arena: get out!",
+   "Less room every second"
+  ],
+  "boss_ring": [
+   "Final ring: {hp} HP boss",
+   "Beat the boss ring!",
+   "{n} rings + a boss with {hp} HP",
+   "Can it break the boss ring?",
+   "Boss fight: {hp} hits to win"
+  ]
+ },
+ "title_templates": [
+  "Can 1 ball escape {n} {mech_adj} rings?",
+  "{n} rings vs 1 ball: {format_name}",
+  "{format_name}: {n} rings, {bounces_r} bounces",
+  "{n} {mech_adj} rings and one bouncing ball",
+  "Ball escape: {n} rings with {mech_name}",
+  "{mech_name} rings! Can it get out?",
+  "{format_name} #{num}: {n} rings",
+  "Escape {n} rings ({mech_name})",
+  "{n}-ring escape with {mech_name} and {mech2}",
+  "{bounces_r} bounces to escape {n} rings",
+  "Physics escape: {mech_name} x{n}",
+  "One ball, {n} rings, {mech_name}",
+  "{format_name} with {mech_name} rings",
+  "Satisfying escape: {n} {mech_adj} rings",
+  "The {mech_name} challenge: {n} rings",
+  "{n} rings, {secs}s, one ball",
+  "Ball vs {n} rings: {mech_name} edition",
+  "{format_name}: {mech_name} + {mech2}"
+ ],
+ "title_race": [
+  "{balls}-ball race through {n} rings",
+  "Who wins? {balls} balls, {n} rings",
+  "{format_name}: {balls} colors, {n} rings",
+  "{balls} balls race out of {mech_adj} rings",
+  "Escape race #{num}: {n} rings"
+ ],
+ "desc_line1": [
+  "An original physics simulation: {n} rings with {mechs}. The ball is never steered.",
+  "Every bounce is simulated. {n} rings, {mechs}, one result.",
+  "Pure simulation, no edits: {n} rings with {mechs}.",
+  "Real-time physics: {n} rings using {mechs}."
+ ],
+ "desc_line2": [
+  "It took {bounces} bounces and {secs} seconds.",
+  "Final escape after {bounces} bounces at {secs}s.",
+  "{bounces} bounces, {secs} seconds, {n} rings broken.",
+  "Time: {secs}s. Bounces: {bounces}."
+ ],
+ "desc_line2_race": [
+  "{winner} got out first after {secs}s.",
+  "Winner: {winner} at {secs}s.",
+  "{winner} escaped first. {bounces} bounces in total."
+ ],
+ "pinned": [
+  "How many bounces did you guess?",
+  "Which ring was the hardest?",
+  "Should the next one have more rings?",
+  "What mechanic should we try next?",
+  "Did you call it before the end?",
+  "Which color did you pick?",
+  "Faster rings or tinier gaps next time?",
+  "Would you add gravity flips to this one?",
+  "Which ring almost trapped it?",
+  "What should the boss ring have next time?"
+ ],
+ "hashtags_pool": [
+  "#physics",
+  "#simulation",
+  "#satisfying",
+  "#ballescape",
+  "#oddlysatisfying",
+  "#bouncingball",
+  "#physicssimulation",
+  "#marblerace",
+  "#escape",
+  "#asmr"
+ ],
+ "outro_cta": [
+  "Follow for more",
+  "Follow for more escapes",
+  "Follow for more"
+ ],
+ "mech_adj": {
+  "constant_spin": "spinning",
+  "swing": "swinging",
+  "blink": "blinking",
+  "twin_gaps": "two-door",
+  "triple_gaps": "three-door",
+  "tiny_gap": "tiny-gap",
+  "turbo_spin": "turbo",
+  "reverse_every": "reversing",
+  "accelerating": "speeding",
+  "spiral_alignment": "spiral",
+  "moving_walls": "walled",
+  "bouncy_sticky": "sticky",
+  "gravity_per_ring": "gravity-shifting",
+  "ball_splits": "splitting",
+  "ring_hp": "armored"
+ },
+ "mech_name": {
+  "constant_spin": "spin",
+  "swing": "swing",
+  "blink": "blink",
+  "twin_gaps": "twin gaps",
+  "triple_gaps": "triple gaps",
+  "tiny_gap": "tiny gap",
+  "turbo_spin": "turbo spin",
+  "reverse_every": "reverse",
+  "accelerating": "speed-up",
+  "spiral_alignment": "spiral",
+  "moving_walls": "moving walls",
+  "bouncy_sticky": "bouncy vs sticky",
+  "gravity_per_ring": "gravity shift",
+  "ball_splits": "ball split",
+  "ring_hp": "hit points"
+ }
+}

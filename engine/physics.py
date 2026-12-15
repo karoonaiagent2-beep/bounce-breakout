@@ -446,7 +446,8 @@ class Sim:
         return True, "ok"
 
 
-PACING = {"first_min": 2.0, "gap_min": 1.5, "gap_max": 14.0, "final_min": 47.0, "final_max": 51.0}
+# final escape window is 47-51 s; with a 5-7 s outro and a 55-59 s total the usable window is 48-51 s
+PACING = {"first_min": 2.0, "gap_min": 1.5, "gap_max": 14.0, "final_min": 48.0, "final_max": 51.0}
 
 
 def search_seed(level: dict, base_seed: int, max_tries: int = 3000, pacing: dict = PACING, log=None):

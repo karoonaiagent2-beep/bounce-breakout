@@ -22,13 +22,14 @@ def used_titles() -> set:
 def facts(level, phys, art, number):
     pb = load_lib("phrase_bank.json")
     mechs = level["mechanics"] or ["constant_spin"]
+    adj_mech = next((m for m in mechs if m in pb["mech_adj"]), "constant_spin")
     fmt_names = {k: v["name"] for k, v in load_lib("formats.json").items()}
     winner = None
     if art.get("ball_names") and phys.get("winner") is not None:
         winner = art["ball_names"][phys["winner"]].title()
     return {
         "n": len(level["rings"]), "balls": level["balls"]["count"],
-        "mech_adj": pb["mech_adj"][mechs[0]], "mech_name": pb["mech_name"][mechs[0]],
+        "mech_adj": pb["mech_adj"][adj_mech], "mech_name": pb["mech_name"][mechs[0]],
         "mech2": pb["mech_name"][mechs[1 % len(mechs)]],
         "mechs": ", ".join(pb["mech_name"][m] for m in mechs),
         "format_name": fmt_names[level["format"]], "bounces": f"{phys['bounces']:,}",
@@ -43,7 +44,12 @@ def run(inp: dict) -> dict:
     pb = load_lib("phrase_bank.json")
     f = facts(level, phys, art, inp["number"])
     race = level["format"] in ("race", "guess_winner")
-    templates = (pb["title_race"] + pb["title_templates"][:6]) if race else pb["title_templates"]
+    if race:   # several balls: never say "1 ball" / "one ball"
+        templates = pb["title_race"] + [t for t in pb["title_templates"]
+                                        if "1 ball" not in t.lower() and "one ball" not in t.lower()
+                                        and "one bouncing ball" not in t.lower()]
+    else:
+        templates = pb["title_templates"]
     used = used_titles()
     order = templates[:]
     rng.shuffle(order)

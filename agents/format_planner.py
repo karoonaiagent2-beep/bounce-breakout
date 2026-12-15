@@ -25,9 +25,14 @@ def probabilities(on_date: str, exclude: list) -> dict:
     w = load_weights().get("formats", {})
     eps = max(0.2, config().get("exploration", 0.2))
     d0 = date.fromisoformat(on_date)
-    yesterday = {r["format"] for r in read_jsonl(data_dir() / "history.jsonl")
-                 if (d0 - date.fromisoformat(r["date"])).days == 1}
-    raw = {f: max(0.05, w.get(f, 1.0)) * (0.5 if f in yesterday else 1.0) for f in formats}
+    # rotation: formats used in the last 3 days are less likely (yesterday x0.3, 2 days x0.55, 3 days x0.8)
+    damp = {1: 0.3, 2: 0.55, 3: 0.8}
+    recent: dict[str, float] = {}
+    for r in read_jsonl(data_dir() / "history.jsonl"):
+        age = (d0 - date.fromisoformat(r["date"])).days
+        if age in damp:
+            recent[r["format"]] = min(recent.get(r["format"], 1.0), damp[age])
+    raw = {f: max(0.05, w.get(f, 1.0)) * recent.get(f, 1.0) for f in formats}
     tot = sum(raw.values())
     return {f: (1 - eps) * raw[f] / tot + eps / len(formats) for f in formats}
 

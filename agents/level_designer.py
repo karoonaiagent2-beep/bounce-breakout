@@ -247,6 +247,7 @@ def tune(level: dict, rounds: int = 8, k: int = 32, procs: int = 4) -> dict:
                     w["amp"] = round(ring["gaps"][w["gap"]][1] * 0.4, 3)
             if rd >= 3 and worst < 0.35:
                 break
+    level["_tune_error"] = round(worst, 3)
     return level
 
 
@@ -289,6 +290,9 @@ def run(inp: dict) -> dict:
     for attempt in range(25):
         level = build(inp["format"], rng, avoid)
         tune(level)
+        if level.pop("_tune_error") > 0.8 and attempt < 6:
+            last_reason = "tuning did not converge"
+            continue
         fp = fingerprint(level)
         feats = features(level)
         ok, why = check_unique(level, fp, feats, inp["date"])

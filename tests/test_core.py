@@ -162,3 +162,12 @@ def test_safe_zone_check_flags_text_outside():
     r.text("bottom zone", 300, 1700, 40)
     r.text("right zone", 1000, 500, 40)
     assert len(r.violations) == 2
+
+
+def test_race_titles_never_claim_one_ball():
+    lv = simple_level()
+    lv["format"] = "race"; lv["balls"]["count"] = 3
+    for i in range(30):
+        out = copywriter.run({"level": lv, "physics": {"bounces": 10, "final_t": 49.0, "winner": 1},
+                              "art": {"ball_names": ["RED", "BLUE", "YELLOW"]}, "seed": i, "number": i})
+        assert "1 ball" not in out["title"].lower() and "one ball" not in out["title"].lower()

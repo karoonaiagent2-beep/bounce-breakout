@@ -161,7 +161,6 @@
   "moving_walls": "walled",
   "bouncy_sticky": "sticky",
   "gravity_per_ring": "gravity-shifting",
-  "ball_splits": "splitting",
   "ring_hp": "armored"
  },
  "mech_name": {

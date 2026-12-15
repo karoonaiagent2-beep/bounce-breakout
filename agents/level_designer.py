@@ -81,13 +81,14 @@ def build(fmt_key: str, rng: random.Random, avoid_sets: set) -> dict:
             break
     mechs = list(dict.fromkeys(mechs))
 
-    r_in = rng.uniform(95, 125)
+    nballs_hint = fmt["balls"] if isinstance(fmt["balls"], int) else max(fmt["balls"])
+    r_in = rng.uniform(95, 125) if nballs_hint == 1 else rng.uniform(165, 190)   # room for several balls
     r_out = rng.uniform(370, 400)
     thick = round(rng.uniform(8, 14), 1)
     shrink = rng.uniform(0.004, 0.007) if fmt.get("shrink") else 0.0
     shrink_min = 0.62 if shrink else 1.0
     spacing = (r_out - r_in) / (n - 1) * (shrink_min if shrink else 1.0)
-    ball_r = round(max(9.0, min(17.0, (spacing - thick) * (0.42 if fmt["break_on_cross"] else 0.26))), 1)
+    ball_r = round(max(9.0, min(17.0, (spacing - thick) * (0.42 if nballs_hint == 1 else 0.28))), 1)
 
     nballs = fmt["balls"] if isinstance(fmt["balls"], int) else rng.randint(*fmt["balls"])
     g_mag = rng.uniform(1100, 1900)
@@ -167,6 +168,16 @@ def build(fmt_key: str, rng: random.Random, avoid_sets: set) -> dict:
             ring["shrink_min"] = shrink_min
         rings.append(ring)
 
+    if nballs > 1:
+        # several balls: doors open on a timer (blink) so the race keeps a steady rhythm
+        if "blink" not in mechs:
+            mechs.append("blink")
+        per = 48.0 / n
+        for ring in rings:
+            if ring.get("gaps") and not ring.get("blink"):
+                ring["blink"] = {"period": round(rng.uniform(0.8, 1.15) * per, 1),
+                                 "duty": round(rng.uniform(0.16, 0.26), 2), "phase": round(rng.uniform(0, per), 2)}
+                ring["gaps"] = [[g[0], round(g[1] * 1.6, 3)] for g in ring["gaps"]]
     if fmt.get("boss"):
         boss = rings[-1]
         boss.update({"gaps": [], "hp": rng.randint(15, 30), "label": "BOSS", "mechanic": "ring_hp",
@@ -228,8 +239,9 @@ def tune(level: dict, rounds: int = 8, k: int = 32, procs: int = 4) -> dict:
                 if len(xs) < 4:
                     continue
                 m = statistics.median(xs)
-                f = min(1.8, max(0.55, (m / target) ** 0.6))
-                worst = max(worst, abs(math.log(m / target)))
+                tgt = target * (0.6 if ring.get("blink") and level["balls"]["count"] > 1 else 1.0)
+                f = min(1.8, max(0.55, (m / tgt) ** 0.6))
+                worst = max(worst, abs(math.log(m / tgt)))
                 if ring.get("hp"):
                     ring["hp"] = max(3, int(round(ring["hp"] / f)))
                     continue

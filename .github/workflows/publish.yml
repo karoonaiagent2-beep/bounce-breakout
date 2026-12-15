@@ -1,10 +1,14 @@
 name: publish
 # :40 every hour = kill-switch sweep (PAUSE -> pull back YouTube schedules before the slot).
-# :02 every hour = post approved Reels whose slot has arrived (slots can move weekly).
+# :02 every hour = catch-up for approved Reels whose slot has arrived.
+# Exact slot runs: 11:22, 11:55, 12:17 UTC = 18:22, 18:55, 19:17 Bangkok.
 on:
   schedule:
     - cron: "40 * * * *"
     - cron: "2 * * * *"
+    - cron: "22 11 * * *"
+    - cron: "55 11 * * *"
+    - cron: "17 12 * * *"
   workflow_dispatch:
 permissions:
   contents: write

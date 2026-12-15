@@ -2,7 +2,7 @@
 failed step once, logs each step to runs/DATE.json and emails the owner on failure.
 
 CLI:
-  python -m agents.producer generate [--date YYYY-MM-DD]     # 16:00 UTC: make tomorrow's batch + approval email
+  python -m agents.producer generate [--date YYYY-MM-DD]     # 20:00 UTC (03:00 Bangkok): make today's batch; email at 00:30 UTC (07:30 Bangkok)
   python -m agents.producer poll                              # every 15 min: read replies, schedule / regenerate
   python -m agents.producer publish [--slot HH:MM]            # at each slot: post the approved Reel
   python -m agents.producer guard                             # kill switch sweep (PAUSE -> unschedule YouTube)
@@ -108,6 +108,32 @@ def notify_failure(kind: str, err: BaseException):
 def slots_for(day: str) -> list[str]:
     sched = analyst.current_schedule()
     return [f"{day}T{s}:00Z" for s in sched["slots_utc"]]
+
+
+def default_batch_day(now: datetime) -> str:
+    """The Bangkok date whose slots are still ahead: generate runs 03:00 Bangkok for that same day."""
+    local = now.astimezone(BKK)
+    last = max(slots_for(local.date().isoformat()))
+    if now >= datetime.fromisoformat(last.replace("Z", "+00:00")):
+        local += timedelta(days=1)
+    return local.date().isoformat()
+
+
+def email_time(day: str) -> str:
+    """Approval email time for a batch: approval_email_utc on the slots' UTC date (07:30 Bangkok)."""
+    return f"{day}T{config()['approval_email_utc']}:00Z"
+
+
+def send_pending_approval(batch: dict) -> bool:
+    if batch.get("email_sent", True):
+        return False
+    if utcnow() < datetime.fromisoformat(batch["email_at_utc"].replace("Z", "+00:00")):
+        return False
+    approval_email(batch, [v for v in batch["videos"] if v["status"] != "replaced"])
+    batch["email_sent"] = True
+    batch["log"].append({"t": utcnow().isoformat(), "event": "approval email sent"})
+    save_batch(batch)
+    return True
 
 
 def bkk(iso: str) -> str:
@@ -304,7 +330,7 @@ def approval_email(batch: dict, videos: list[dict], replacement: bool = False):
 # ------------------------------------------------------------------ jobs
 def job_generate(day: str | None = None, dry: bool = False, preset: str = "medium", seed_salt: str = "") -> dict:
     now = utcnow()
-    day = day or (now.date() + timedelta(days=1)).isoformat()
+    day = day or default_batch_day(now)
     log = RunLog(day, "generate")
     try:
         if not dry:
@@ -319,9 +345,9 @@ def job_generate(day: str | None = None, dry: bool = False, preset: str = "mediu
         slots = slots_for(day)
         n = config()["videos_per_day"]
         plan = step(log, format_planner, {"date": day, "count": n, "seed": base_seed})
-        deadline_day = (date.fromisoformat(day) - timedelta(days=1)).isoformat()
         batch = {"batch_id": batch_id, "date": day, "created": now.isoformat(), "status": "awaiting",
-                 "deadline_utc": f"{deadline_day}T{config()['approval_deadline_utc']}:00Z",
+                 "email_at_utc": email_time(day), "email_sent": False,
+                 "deadline_utc": f"{day}T{config()['approval_deadline_utc']}:00Z",
                  "videos": [], "processed_messages": [], "log": []}
         used_themes: list[str] = []
         for i, fmt in enumerate(plan["formats"]):
@@ -337,9 +363,7 @@ def job_generate(day: str | None = None, dry: bool = False, preset: str = "mediu
             for v in batch["videos"]:
                 v["preview_url"] = f"file://{v['mp4']}"
         save_batch(batch)
-        approval_email(batch, batch["videos"])
-        batch["log"].append({"t": utcnow().isoformat(), "event": "approval email sent"})
-        save_batch(batch)
+        send_pending_approval(batch)   # waits for email_at_utc (07:30 Bangkok); poll sends it then
         log.finish("ok", batch_id=batch_id)
         return batch
     except Exception as e:
@@ -411,6 +435,7 @@ def job_poll(dry_replies: dict | None = None) -> list[dict]:
             check_secrets(["GMAIL_ADDRESS", "GMAIL_APP_PASSWORD", "OWNER_EMAIL"])
         touched = []
         for b in load_batches("awaiting"):
+            send_pending_approval(b)
             deadline = datetime.fromisoformat(b["deadline_utc"].replace("Z", "+00:00"))
             if dry:
                 msgs = [{"message_id": f"dry-{i}", "text": t} for i, t in enumerate(dry_replies.get(b["batch_id"], []))]

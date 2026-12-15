@@ -38,7 +38,7 @@ def main():
     timings = []
     for k in range(a.days):
         day = (start + timedelta(days=k)).isoformat()
-        gen_time = f"{(start + timedelta(days=k - 1)).isoformat()}T16:00:00Z"
+        gen_time = f"{(start + timedelta(days=k - 1)).isoformat()}T20:00:00Z"  # 03:00 Bangkok
         os.environ["BB_NOW"] = gen_time
         t0 = time.time()
         b = producer.job_generate(day, dry=True, preset=a.preset)
@@ -46,7 +46,7 @@ def main():
         print(f"[{day}] batch {b['batch_id']} in {timings[-1]}s: " +
               " | ".join(f"{v['format']}/{v['theme']}" for v in b["videos"]), flush=True)
         # simulated owner replies before the deadline
-        os.environ["BB_NOW"] = f"{(start + timedelta(days=k - 1)).isoformat()}T18:00:00Z"
+        os.environ["BB_NOW"] = f"{day}T00:45:00Z"  # after the 07:30 Bangkok email
         if k == 2:
             replies = {b["batch_id"]: ["REJECT 2 too similar to yesterday\nAPPROVE 1 3"]}
         elif k == 4:
@@ -55,10 +55,10 @@ def main():
             replies = {b["batch_id"]: ["APPROVE"]}
         producer.job_poll(dry_replies=replies)
         if k in (2, 4):  # approve the replacement in a second reply
-            os.environ["BB_NOW"] = f"{(start + timedelta(days=k - 1)).isoformat()}T20:00:00Z"
+            os.environ["BB_NOW"] = f"{day}T02:00:00Z"
             replies[b["batch_id"]].append("APPROVE")
             producer.job_poll(dry_replies=replies)
-        os.environ["BB_NOW"] = f"{(start + timedelta(days=k - 1)).isoformat()}T23:45:00Z"
+        os.environ["BB_NOW"] = f"{day}T11:15:00Z"  # after the 18:00 Bangkok deadline
         producer.job_poll(dry_replies=replies)
     os.environ.pop("BB_NOW", None)
     rep = acceptance(out)

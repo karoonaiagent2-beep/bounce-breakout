@@ -160,7 +160,7 @@ const A=[
  {k:'qa_inspector',n:'Lens',th:'ตรวจคุณภาพ',r:'เช็กความยาว เสียง เฟรมดำ และลูกหลุดจริง',c:'#3fcf6e',c2:'#a8f0c0',head:'eye',x:'beam'},
  {k:'copywriter',n:'Quill',th:'ก๊อปปี้ไรเตอร์',r:'ตั้งชื่อคลิป คำบรรยาย แฮชแท็ก',c:'#ffd23f',c2:'#fff0a8',head:'tall',x:'quill'},
  {k:'publisher',n:'Jet',th:'ผู้เผยแพร่',r:'อัปขึ้น YouTube Shorts และ Facebook Reels',c:'#ff4757',c2:'#ffb0b8',head:'square',x:'jet'},
- {k:'analyst',n:'Graph',th:'นักวิเคราะห์',r:'ดูยอดวิว ปรับน้ำหนักฟอร์แมตและเวลา',c:'#2fc4ff',c2:'#aee8ff',head:'round',x:'chart'},
+ {k:'analyst',n:'Graph',th:'นักวิเคราะห์',r:'ดูยอดวิว ปรับน้ำหนักฟอร์แมตและธีม',c:'#2fc4ff',c2:'#aee8ff',head:'round',x:'chart'},
 ];
 const TEAM={generate:['producer','format_planner','level_designer','physics_engineer','art_director','composer','renderer','qa_inspector','copywriter'],
  approve_poll:['producer','publisher'],publish:['producer','publisher'],analyst:['producer','analyst'],e2e:['producer','publisher'],tests:[]};
@@ -286,7 +286,7 @@ function render(d){
  else if(nb)h+=` <small>ชุด ${esc(nb.batch_id)} ปิดรอบอนุมัติแล้ว</small>`;
  h+='</h2>';
  h+=vids.length?`<div class="vids">${vids.map(x=>`<div class="vid s-${esc(x.status)}"><b>${esc(x.title)}</b><div class="meta">${esc(hm(t(x.slot_utc)))} น. · ${esc(x.format_name||x.format)} · ธีม ${esc(String(x.theme||'').replace(/_/g,' '))}</div><span class="tag">${esc(VS[x.status]||x.status)}</span>${x.preview_url&&/^https:/.test(x.preview_url)?` <a class="tag" href="${esc(x.preview_url)}">ดูพรีวิว</a>`:''}</div>`).join('')}</div>`
-  :`<p class="empty">${bs.length?'ยังไม่มีคลิปที่รอโพสต์ใน 24 ชั่วโมงนี้':'ยังไม่มีชุดคลิป ทีมจะเริ่มสร้างชุดแรกตอน 23:00 น. หลังเปิดตารางอัตโนมัติ'}</p>`;
+  :`<p class="empty">${bs.length?'ยังไม่มีคลิปที่รอโพสต์ใน 24 ชั่วโมงนี้':'ยังไม่มีชุดคลิป ทีมจะเริ่มสร้างชุดแรกตอน 03:00 น. หลังเปิดตารางอัตโนมัติ (ส่งอีเมลอนุมัติ 07:30 น. โพสต์ 18:22, 18:55, 19:17 น.)'}</p>`;
  $('#today').innerHTML=h;
 
  // desks

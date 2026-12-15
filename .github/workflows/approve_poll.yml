@@ -1,9 +1,10 @@
 name: approve_poll
-# Every 15 min from 16:00 to 23:45 UTC: read the owner's reply, schedule approved videos,
-# regenerate rejected ones; after the 23:30 deadline skip what is unapproved (and say so).
+# Every 15 min from 00:00 to 11:45 UTC (07:00-18:45 Bangkok): send the 07:30 approval email,
+# read the owner's reply, schedule approved videos, regenerate rejected ones;
+# after the 11:00 UTC (18:00 Bangkok) deadline skip what is unapproved (and say so).
 on:
   schedule:
-    - cron: "*/15 16-23 * * *"
+    - cron: "*/15 0-11 * * *"
   workflow_dispatch:
 permissions:
   contents: write

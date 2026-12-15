@@ -1,12 +1,13 @@
 name: generate
-# 16:00 UTC: make tomorrow's 3 videos, QA them, upload previews, send the approval email.
+# 20:00 UTC (03:00 Bangkok): make today's 3 videos, QA them, upload previews.
+# The approval email goes out at 00:30 UTC (07:30 Bangkok) from approve_poll.
 on:
   schedule:
-    - cron: "0 16 * * *"
+    - cron: "0 20 * * *"
   workflow_dispatch:
     inputs:
       date:
-        description: "Publish date YYYY-MM-DD (default: tomorrow)"
+        description: "Publish date YYYY-MM-DD (default: today in Bangkok)"
         required: false
 permissions:
   contents: write

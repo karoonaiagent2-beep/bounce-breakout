@@ -110,6 +110,8 @@ def choose_slots(weights: dict, current: list[str], explore: float, rng_seed: in
 
 
 def current_schedule() -> dict:
+    if config().get("slots_locked"):  # owner-chosen slots: never moved automatically
+        return {"slots_utc": config()["slots_utc"], "changed_on": None, "locked": True}
     p = data_dir() / "schedule.json"
     if p.exists():
         return json.loads(p.read_text())
@@ -158,7 +160,7 @@ def run(inp: dict) -> dict:
     (data_dir() / "weights.json").write_text(json.dumps(w, indent=1))
     sched = current_schedule()
     is_monday = now.weekday() == 0
-    if is_monday and w["samples"] >= 12 and sched.get("changed_on") != now.date().isoformat():
+    if is_monday and not sched.get("locked") and w["samples"] >= 12 and sched.get("changed_on") != now.date().isoformat():
         new = choose_slots(w["slots"], sched["slots_utc"], cfg.get("exploration", 0.2), int(now.strftime("%Y%m%d")))
         if new != sched["slots_utc"]:
             sched = {"slots_utc": new, "changed_on": now.date().isoformat(), "previous": sched["slots_utc"]}

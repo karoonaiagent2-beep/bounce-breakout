@@ -1,21 +1,21 @@
 # RUNBOOK
 
 ## Approve
-Every day around 16:30 UTC (23:30 Bangkok) you get
+Every day at about 07:30 Bangkok (00:30 UTC) you get
 **"[Bounce Breakout] Approve 3 videos for YYYY-MM-DD #BATCH_ID"**.
 Reply to it (keep `#BATCH_ID` in the subject or body), one command per line:
 
 | Reply | Effect |
 |---|---|
-| `APPROVE` | approve all three |
+| `APPROVE` or `อนุมัติ` | approve all three |
 | `APPROVE 1 3` | approve #1 and #3 only |
-| `REJECT 2 too dark` | drop #2, make a replacement, email only the replacement |
-| `REGEN 2` | same as reject, no reason |
+| `REJECT 2 too dark` or `ปฏิเสธ 2 มืดไป` | drop #2, make a replacement, email only the replacement |
+| `REGEN 2` or `ทำใหม่ 2` | same as reject, no reason |
 
 You can send several replies; each is read once. Replacements need their own `APPROVE`
 (reply to the replacement email or the original, both carry the batch ID).
 
-**Deadline: 23:30 UTC (06:30 Bangkok next morning).** No reply = nothing is posted; you get a
+**Deadline: 18:00 Bangkok (11:00 UTC) the same day.** Posts go out at 18:22, 18:55 and 19:17 Bangkok. No reply = nothing is posted; you get a
 "Skipped unapproved videos" email after the deadline.
 
 ## Pause everything (kill switch)

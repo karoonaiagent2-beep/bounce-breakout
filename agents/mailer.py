@@ -102,7 +102,7 @@ def fetch_replies(batch_id: str, since_days: int = 3) -> list[dict]:
     found = []
     with imaplib.IMAP4_SSL(IMAP_HOST, timeout=60) as im:
         im.login(s["GMAIL_ADDRESS"], s["GMAIL_APP_PASSWORD"])
-        for box in ("INBOX", '"[Gmail]/Spam"'):
+        for box in ["INBOX"] + _junk_boxes(im):
             try:
                 typ, _ = im.select(box, readonly=True)
             except imaplib.IMAP4.error:
@@ -111,6 +111,22 @@ def fetch_replies(batch_id: str, since_days: int = 3) -> list[dict]:
                 continue
             found.extend(_scan(im, since, owner, batch_id))
     return found
+
+
+def _junk_boxes(im) -> list[str]:
+    """Spam folder name(s); Gmail localizes them (e.g. [Gmail]/สแปม), so find them by the \\Junk flag."""
+    try:
+        typ, rows = im.list()
+    except imaplib.IMAP4.error:
+        return []
+    out = []
+    for row in rows or []:
+        line = row.decode("utf-8", "replace") if isinstance(row, bytes) else str(row)
+        if "\\Junk" in line:
+            m = re.search(r'"([^"]+)"\s*$', line) or re.search(r"(\S+)\s*$", line)
+            if m:
+                out.append('"' + m.group(1) + '"')
+    return out
 
 
 def _scan(im, since: str, owner: str, batch_id: str) -> list[dict]:

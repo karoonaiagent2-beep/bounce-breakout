@@ -282,7 +282,8 @@ function render(d){
  const nb=bs[0];
  const vids=bs.flatMap(b=>(b.videos||[]).filter(x=>x.status!=='replaced')).filter(x=>t(x.slot_utc)>Date.now()-36e5*20).sort((a,b)=>t(a.slot_utc)-t(b.slot_utc));
  let h='<h2>คลิปรอบนี้';
- if(nb&&nb.status==='awaiting')h+=` <small>ชุด ${esc(nb.batch_id)} รอคุณตอบอีเมล · ปิดรับ ${esc(hm(t(nb.deadline_utc)))} น. (${esc(left(t(nb.deadline_utc)))})</small>`;
+ if(nb&&nb.status==='awaiting'&&nb.email_sent===false)h+=` <small>ชุด ${esc(nb.batch_id)} พร้อมแล้ว · อีเมลอนุมัติจะส่ง ${esc(hm(t(nb.email_at_utc)))} น.</small>`;
+ else if(nb&&nb.status==='awaiting')h+=` <small>ชุด ${esc(nb.batch_id)} รอคุณตอบอีเมล · ปิดรับ ${esc(hm(t(nb.deadline_utc)))} น. (${esc(left(t(nb.deadline_utc)))})</small>`;
  else if(nb)h+=` <small>ชุด ${esc(nb.batch_id)} ปิดรอบอนุมัติแล้ว</small>`;
  h+='</h2>';
  h+=vids.length?`<div class="vids">${vids.map(x=>`<div class="vid s-${esc(x.status)}"><b>${esc(x.title)}</b><div class="meta">${esc(hm(t(x.slot_utc)))} น. · ${esc(x.format_name||x.format)} · ธีม ${esc(String(x.theme||'').replace(/_/g,' '))}</div><span class="tag">${esc(VS[x.status]||x.status)}</span>${x.preview_url&&/^https:/.test(x.preview_url)?` <a class="tag" href="${esc(x.preview_url)}">ดูพรีวิว</a>`:''}</div>`).join('')}</div>`

@@ -102,24 +102,37 @@ def fetch_replies(batch_id: str, since_days: int = 3) -> list[dict]:
     found = []
     with imaplib.IMAP4_SSL(IMAP_HOST, timeout=60) as im:
         im.login(s["GMAIL_ADDRESS"], s["GMAIL_APP_PASSWORD"])
-        im.select("INBOX", readonly=True)
-        typ, data = im.search(None, "SINCE", since, "FROM", f'"{owner}"')
-        for num in (data[0].split() if data and data[0] else []):
-            typ, msg_data = im.fetch(num, "(RFC822)")
-            msg = email.message_from_bytes(msg_data[0][1])
-            sender = parseaddr(msg.get("From", ""))[1].lower()
-            if sender != owner:
+        for box in ("INBOX", '"[Gmail]/Spam"'):
+            try:
+                typ, _ = im.select(box, readonly=True)
+            except imaplib.IMAP4.error:
                 continue
-            subject = str(email.header.make_header(email.header.decode_header(msg.get("Subject", ""))))
-            body = _body_text(msg)
-            if batch_id not in subject and batch_id not in body:
+            if typ != "OK":
                 continue
-            found.append({"message_id": msg.get("Message-ID", f"num-{num.decode()}"), "date": msg.get("Date", ""),
-                          "subject": subject, "text": strip_quoted(body)})
+            found.extend(_scan(im, since, owner, batch_id))
     return found
 
 
-CMD_RE = re.compile(r"^\s*(APPROVE|REJECT|REGEN)\b(.*)$", re.IGNORECASE)
+def _scan(im, since: str, owner: str, batch_id: str) -> list[dict]:
+    found = []
+    typ, data = im.search(None, "SINCE", since, "FROM", f'"{owner}"')
+    for num in (data[0].split() if data and data[0] else []):
+        typ, msg_data = im.fetch(num, "(RFC822)")
+        msg = email.message_from_bytes(msg_data[0][1])
+        sender = parseaddr(msg.get("From", ""))[1].lower()
+        if sender != owner:
+            continue
+        subject = str(email.header.make_header(email.header.decode_header(msg.get("Subject", ""))))
+        body = _body_text(msg)
+        if batch_id not in subject and batch_id not in body:
+            continue
+        found.append({"message_id": msg.get("Message-ID", f"num-{num.decode()}"), "date": msg.get("Date", ""),
+                      "subject": subject, "text": strip_quoted(body)})
+    return found
+
+
+CMD_RE = re.compile(r"^\s*(APPROVE|REJECT|REGEN|อนุมัติ|ปฏิเสธ|ทำใหม่)(?![A-Za-z])(.*)$", re.IGNORECASE)
+THAI_CMDS = {"อนุมัติ": "APPROVE", "ปฏิเสธ": "REJECT", "ทำใหม่": "REGEN"}
 
 
 def parse_commands(text: str, n_videos: int) -> list[dict]:
@@ -129,7 +142,7 @@ def parse_commands(text: str, n_videos: int) -> list[dict]:
         m = CMD_RE.match(line)
         if not m:
             continue
-        verb, rest = m.group(1).upper(), m.group(2).strip()
+        verb, rest = THAI_CMDS.get(m.group(1), m.group(1).upper()), m.group(2).strip()
         if verb == "APPROVE":
             nums = [int(x) for x in re.findall(r"\b\d+\b", rest)]
             nums = nums or list(range(1, n_videos + 1))

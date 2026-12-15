@@ -171,3 +171,11 @@ def test_race_titles_never_claim_one_ball():
         out = copywriter.run({"level": lv, "physics": {"bounces": 10, "final_t": 49.0, "winner": 1},
                               "art": {"ball_names": ["RED", "BLUE", "YELLOW"]}, "seed": i, "number": i})
         assert "1 ball" not in out["title"].lower() and "one ball" not in out["title"].lower()
+
+
+def test_thai_commands():
+    from agents.mailer import parse_commands
+    assert parse_commands("อนุมัติ", 3) == [{"cmd": "APPROVE", "numbers": [1, 2, 3]}]
+    assert parse_commands("approve 1 3", 3)[0]["numbers"] == [1, 3]
+    c = parse_commands("ปฏิเสธ 2 too fast", 3)
+    assert c[0]["cmd"] == "REJECT" and c[0]["numbers"] == [2]

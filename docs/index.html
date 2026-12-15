@@ -257,10 +257,11 @@ function derive(d){
  for(const r of runs)if(r.status==='error'||r.status==='ok'||r.status==='paused'){const p=st.producer;p.last={agent:'producer',status:r.status==='error'?'error':'ok',kind:r.kind,at:t(r.finished),note:r.error||r.note||r.reason||''};p.steps.push(p.last)}
  const DAY=36e5*20;
  for(const a of A){const x=st[a.k];if(x.last&&Date.now()-x.last.at<DAY)x.s=x.last.status==='error'?'error':'done'}
- const live=d.actions.filter(r=>r.status==='in_progress'||r.status==='queued');
+ const ours=d.actions.filter(r=>WF[r.name]);
+ const live=ours.filter(r=>r.status==='in_progress'||r.status==='queued');
  for(const r of live)for(const k of TEAM[r.name]||[])st[k].s='working';
  const lastRun=runs[runs.length-1];
- const lastAct=d.actions.find(r=>r.status==='completed');
+ const lastAct=ours.find(r=>r.status==='completed');
  return {st,live,lastRun,lastAct};
 }
 

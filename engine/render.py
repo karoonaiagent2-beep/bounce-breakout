@@ -414,14 +414,25 @@ class Renderer:
             self.text(f"{max(1, 3 - int(t))}", CX, 800, 96, alpha=a)
 
     def legend(self, y):
+        """Dot + name per ball, measured so names never overlap; shrinks to fit the safe band."""
         names = self.art["ball_names"]
         nb = self.level["balls"]["count"]
+        c = self.ctx
         span = BAND_W - 2 * MARGIN
+        dot, pad, gap = 14, 10, 34
+        for size in (36, 32, 28, 24, 21, 18):
+            c.select_font_face(self.font, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
+            c.set_font_size(size)
+            widths = [c.text_extents(names[j]).x_advance for j in range(nb)]
+            total = sum(widths) + nb * (2 * dot + pad) + (nb - 1) * gap
+            if total <= span:
+                break
+        x = BAND_L + MARGIN + (span - total) / 2
         for j in range(nb):
-            x = BAND_L + MARGIN + span * (j + 0.5) / nb
-            c = self.ctx
-            c.arc(x - 60, y, 14, 0, TAU); c.set_source_rgb(*self.ball_cols[j]); c.fill()
-            self.text(names[j], x + 12, y + 14, 36, align="center", rgb=self.ball_cols[j])
+            c.arc(x + dot, y, dot, 0, TAU); c.set_source_rgb(*self.ball_cols[j]); c.fill()
+            x += 2 * dot + pad
+            self.text(names[j], x, y + size * 0.38, size, align="left", rgb=self.ball_cols[j])
+            x += widths[j] + gap
 
     def arrow(self, x, y, ang):
         c = self.ctx

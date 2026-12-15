@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Agent Office</title>
+<meta name="description" content="ออฟฟิศของทีม agent ทั้ง 11 ตัวของ Bounce Breakout พร้อมสถานะสดจาก repo">
+<meta name="theme-color" content="#17122a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Agent Office">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#17122a;--floor:#211a3b;--desk:#2c2350;--line:#3d3270;--ink:#f4efff;--dim:#b3a8d6;--ball:#ffd23f;--work:#4fd8ff;--ok:#5fe39a;--err:#ff5d73;--wait:#ffa94d;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Kanit,system-ui,sans-serif;overflow-x:clip;
+ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+ background-image:radial-gradient(circle at 20% -10%,#3a2a7a 0,transparent 55%),radial-gradient(circle at 110% 30%,#5a1f5e 0,transparent 45%)}
+a{color:var(--ball)}
+button{font:inherit;color:inherit;cursor:pointer}
+header{display:flex;align-items:center;gap:12px;padding:14px 16px 6px;max-width:1100px;margin:auto}
+header svg{width:40px;height:40px;flex:none}
+h1{font-size:30px;line-height:1.05;margin:0;font-weight:700;letter-spacing:.2px}
+.sub{color:var(--dim);font-size:14px}
+.hgrow{flex:1}
+#refresh{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--desk);display:grid;place-items:center}
+#refresh.spin svg{animation:spin 1s linear infinite}
+main{max-width:1100px;margin:auto;padding:0 16px 32px}
+.strip{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:var(--desk);border:1px solid var(--line);font-size:14px}
+.pill i{width:9px;height:9px;border-radius:50%;background:var(--dim);flex:none}
+.pill.live i{background:var(--work);box-shadow:0 0 10px var(--work);animation:blink 1.2s infinite}
+.pill.ok i{background:var(--ok)}.pill.err i{background:var(--err)}.pill.wait i{background:var(--wait)}
+.pill.pause{background:#4a1626;border-color:var(--err)}
+.pill.pause i{background:var(--err)}
+.panel{background:var(--floor);border:1px solid var(--line);border-radius:22px;padding:14px;margin-bottom:16px}
+.panel h2{font-size:19px;margin:0 0 10px;font-weight:500;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.panel h2 small{color:var(--dim);font-size:13px;font-weight:400}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.vid{background:var(--desk);border-radius:16px;padding:10px 12px;border-left:4px solid var(--dim)}
+.vid b{display:block;font-weight:500;line-height:1.3}
+.vid .meta{color:var(--dim);font-size:13px}
+.vid.s-posted,.vid.s-scheduled{border-color:var(--ok)}.vid.s-approved{border-color:var(--work)}
+.vid.s-pending{border-color:var(--wait)}.vid.s-skipped,.vid.s-paused{border-color:var(--err)}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:#0003;margin-top:6px}
+.empty{color:var(--dim);font-size:15px;margin:0}
+/* office */
+.office{position:relative;background:
+ repeating-linear-gradient(90deg,#ffffff06 0 1px,transparent 1px 56px),repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 56px),var(--floor)}
+.desks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,170px),1fr));gap:12px}
+.desk{position:relative;background:linear-gradient(180deg,transparent 0 58%,var(--desk) 58%);border:0;border-radius:18px;padding:0 6px 10px;text-align:center}
+.desk svg{width:100%;max-width:150px;height:auto;display:block;margin:0 auto -4px;overflow:visible}
+.desk .nm{font-weight:500;font-size:16px;line-height:1.15}
+.desk .rl{color:var(--dim);font-size:13px;line-height:1.2}
+.chip{display:inline-flex;align-items:center;gap:5px;margin-top:6px;font-size:13px;padding:2px 10px;border-radius:99px;background:#0004}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--dim)}
+.desk.working .chip i{background:var(--work);box-shadow:0 0 8px var(--work);animation:blink .8s infinite}
+.desk.done .chip i{background:var(--ok)}.desk.error .chip i{background:var(--err)}
+.desk:focus-visible,#refresh:focus-visible,.btn:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+/* character motion */
+.ch{transform-origin:60px 150px}
+.desk.idle .ch{animation:bob 3.2s ease-in-out infinite}
+.desk.working .ch{animation:bob .7s ease-in-out infinite}
+.desk.working .arm{animation:type .25s ease-in-out infinite alternate}
+.desk.working .arm.r{animation-delay:.12s}
+.desk.working .prop{animation:hop .6s ease-in-out infinite alternate}
+.desk.working .scr{fill:var(--work)}
+.desk.done .ch{animation:bob 2.4s ease-in-out infinite}
+.desk.error .ch{animation:shake .4s ease-in-out infinite}
+.desk.error .eye{fill:var(--err)}
+.eye{animation:look 5s infinite;transform-box:fill-box;transform-origin:center}
+.spinr{animation:spin 2.4s linear infinite;transform-box:fill-box;transform-origin:center}
+.desk.working .spinr{animation-duration:.5s}
+.orbit{animation:spin 6s linear infinite;transform-origin:60px 40px}
+.desk.working .orbit{animation-duration:1.4s}
+.note{animation:float 2.6s ease-in infinite;opacity:0}
+.note.n2{animation-delay:1.3s}
+.desk.working .note{animation-duration:1.2s}
+.hue{animation:hue 4s linear infinite}
+.beam{animation:scan 1.8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center top}
+.flame{animation:flick .15s infinite alternate;transform-box:fill-box;transform-origin:center top}
+.ballb{animation:ballb .9s cubic-bezier(.4,0,.6,1) infinite alternate}
+@keyframes bob{50%{transform:translateY(-4px)}}
+@keyframes type{to{transform:translateY(3px)}}
+@keyframes hop{to{transform:translateY(-5px) rotate(-6deg)}}
+@keyframes shake{25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}
+@keyframes look{0%,44%,56%,100%{transform:scaleY(1)}50%{transform:scaleY(.1)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(8px,-26px)}}
+@keyframes hue{to{filter:hue-rotate(360deg)}}
+@keyframes scan{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+@keyframes flick{to{transform:scaleY(1.35)}}
+@keyframes ballb{from{transform:translateY(0)}to{transform:translateY(-16px)}}
+@keyframes blink{50%{opacity:.35}}
+/* posts */
+.posts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.posts li{display:flex;gap:10px;align-items:center;background:var(--desk);border-radius:14px;padding:8px 12px}
+.posts .pf{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:13px}
+.pf.yt{background:#ff3b3b}.pf.fb{background:#3b6dff}
+.posts div{flex:1}
+.posts small{color:var(--dim);display:block}
+/* sheet */
+#sheet{position:fixed;inset:0;background:#0009;display:none;align-items:flex-end;justify-content:center;z-index:9}
+#sheet.on{display:flex}
+#sheet .in{background:var(--floor);border:1px solid var(--line);border-radius:24px 24px 0 0;width:min(640px,100%);max-height:82vh;overflow:auto;padding:16px 18px calc(18px + env(safe-area-inset-bottom))}
+#sheet .top{display:flex;gap:12px;align-items:center}
+#sheet .top svg{width:96px}
+#sheet h3{margin:0;font-size:24px;line-height:1.1}
+#sheet ol{padding-left:20px;margin:8px 0}
+#sheet li{margin:4px 0;font-size:15px}
+#sheet li small{color:var(--dim)}
+.btn{min-height:44px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--desk)}
+.err-t{color:var(--err)}
+footer{color:var(--dim);font-size:13px;text-align:center;padding:4px 16px 24px}
+footer button{background:none;border:0;text-decoration:underline;color:var(--dim);min-height:44px}
+#demo-note{display:none;background:var(--ball);color:#241a00;border-radius:12px;padding:6px 12px;font-size:14px;margin:6px 0}
+body.demo #demo-note{display:block}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#ffd23f" stroke-width="3" stroke-dasharray="80 27"/><circle cx="20" cy="20" r="10" fill="none" stroke="#4fd8ff" stroke-width="3" stroke-dasharray="40 23"/><circle cx="31" cy="9" r="4" fill="#ff5d73"/></svg>
+ <div class="hgrow"><h1>Agent Office</h1><div class="sub">Bounce Breakout · <span id="clock">--:--</span> น. (กรุงเทพฯ)</div></div>
+ <button id="refresh" aria-label="รีเฟรช"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg></button>
+</header>
+<main>
+ <div id="demo-note">โหมดตัวอย่าง: ข้อมูลในหน้านี้สมมติขึ้นเพื่อให้เห็นตอนทีมทำงาน</div>
+ <div class="strip" id="strip"><span class="pill"><i></i>กำลังโหลด…</span></div>
+ <section class="panel" id="today"><h2>คลิปรอบนี้</h2><p class="empty">กำลังโหลด…</p></section>
+ <section class="panel office"><h2>ออฟฟิศ <small id="officeSub">แตะที่ตัว agent เพื่อดูงานล่าสุด</small></h2><div class="desks" id="desks"></div></section>
+ <section class="panel" id="postsP"><h2>โพสต์ล่าสุด</h2><ul class="posts" id="posts"></ul></section>
+</main>
+<footer><span id="upd">ยังไม่ได้อัปเดต</span><br>ข้อมูลอ่านจาก repo สาธารณะบน GitHub ไม่มีรหัสลับใดๆ ในหน้านี้<br><button id="demoBtn">ดูโหมดตัวอย่าง</button></footer>
+<div id="sheet" role="dialog" aria-modal="true"><div class="in" id="sheetIn"></div></div>
+<script>
+{
+const OWNER='karoonaiagent2-beep',REPO='bounce-breakout',BR='main';
+const API=`https://api.github.com/repos/${OWNER}/${REPO}`;
+const TZ='Asia/Bangkok';
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- the team: original characters ---------- */
+const A=[
+ {k:'producer',n:'Captain',th:'โปรดิวเซอร์',r:'คุมตาราง รีทราย บันทึก ส่งอีเมลอนุมัติ',c:'#ff6b57',c2:'#ffb199',head:'round',x:'cap'},
+ {k:'format_planner',n:'Dice',th:'วางฟอร์แมต',r:'เลือก 3 ฟอร์แมตต่อวัน',c:'#9b6bff',c2:'#cdb6ff',head:'cube',x:'cards'},
+ {k:'level_designer',n:'Ringo',th:'ออกแบบด่าน',r:'สร้างด่านใหม่ ไม่ซ้ำของเก่า',c:'#21c7b5',c2:'#9df2e6',head:'round',x:'orbit'},
+ {k:'physics_engineer',n:'Tick',th:'ฟิสิกส์และจังหวะ',r:'หา seed ให้ลูกหลุดตรงจังหวะ 47–51 วิ',c:'#ff9a2e',c2:'#ffd29a',head:'square',x:'goggles'},
+ {k:'art_director',n:'Hue',th:'อาร์ตไดเรกเตอร์',r:'เลือกธีม พาเลต และฮุก',c:'#ff5fa8',c2:'#ffb6d8',head:'round',x:'beret'},
+ {k:'composer',n:'Bassline',th:'นักแต่งเพลง',r:'แต่งทำนองใหม่ หนึ่งโน้ตต่อการเด้ง',c:'#5b6bff',c2:'#b3bbff',head:'round',x:'phones'},
+ {k:'renderer',n:'Forge',th:'เรนเดอร์',r:'วาดทุกเฟรมแล้วเข้ารหัสเป็นวิดีโอ',c:'#5a8bb0',c2:'#b9d4e8',head:'screen',x:'fan'},
+ {k:'qa_inspector',n:'Lens',th:'ตรวจคุณภาพ',r:'เช็กความยาว เสียง เฟรมดำ และลูกหลุดจริง',c:'#3fcf6e',c2:'#a8f0c0',head:'eye',x:'beam'},
+ {k:'copywriter',n:'Quill',th:'ก๊อปปี้ไรเตอร์',r:'ตั้งชื่อคลิป คำบรรยาย แฮชแท็ก',c:'#ffd23f',c2:'#fff0a8',head:'tall',x:'quill'},
+ {k:'publisher',n:'Jet',th:'ผู้เผยแพร่',r:'อัปขึ้น YouTube Shorts และ Facebook Reels',c:'#ff4757',c2:'#ffb0b8',head:'square',x:'jet'},
+ {k:'analyst',n:'Graph',th:'นักวิเคราะห์',r:'ดูยอดวิว ปรับน้ำหนักฟอร์แมตและเวลา',c:'#2fc4ff',c2:'#aee8ff',head:'round',x:'chart'},
+];
+const TEAM={generate:['producer','format_planner','level_designer','physics_engineer','art_director','composer','renderer','qa_inspector','copywriter'],
+ approve_poll:['producer','publisher'],publish:['producer','publisher'],analyst:['producer','analyst'],e2e:['producer','publisher'],tests:[]};
+
+function heads(a){
+ const c=a.c,c2=a.c2;
+ switch(a.head){
+  case 'cube':return `<rect x="32" y="16" width="56" height="50" rx="10" fill="${c}"/><rect x="40" y="26" width="40" height="22" rx="8" fill="#140f24"/>${eyes(50,37)}<circle cx="38" cy="58" r="2.5" fill="${c2}"/><circle cx="82" cy="58" r="2.5" fill="${c2}"/><circle cx="60" cy="58" r="2.5" fill="${c2}"/>`;
+  case 'square':return `<rect x="30" y="18" width="60" height="46" rx="14" fill="${c}"/><rect x="38" y="28" width="44" height="22" rx="10" fill="#140f24"/>${eyes(50,39)}`;
+  case 'screen':return `<rect x="26" y="14" width="68" height="50" rx="8" fill="${c}"/><rect x="32" y="20" width="56" height="36" rx="4" class="scr" fill="#1d3a52"/><rect x="38" y="30" width="10" height="10" rx="2" class="eye" fill="#e8fbff"/><rect x="72" y="30" width="10" height="10" rx="2" class="eye" fill="#e8fbff"/><rect x="50" y="46" width="20" height="3" rx="1.5" fill="#e8fbff"/><rect x="54" y="64" width="12" height="6" fill="${c2}"/>`;
+  case 'eye':return `<circle cx="60" cy="40" r="27" fill="${c}"/><circle cx="60" cy="40" r="17" fill="#e9fff1"/><circle cx="60" cy="40" r="9" class="eye" fill="#103a20"/><circle cx="64" cy="36" r="3" fill="#fff"/>`;
+  case 'tall':return `<rect x="38" y="8" width="44" height="58" rx="20" fill="${c}"/><rect x="44" y="24" width="32" height="20" rx="9" fill="#2a2108"/>${eyes(52,34,'#fff7c8')}`;
+  default:return `<circle cx="60" cy="40" r="27" fill="${c}"/><rect x="40" y="28" width="40" height="22" rx="11" fill="#140f24"/>${eyes(50,39)}`;
+ }
+}
+function eyes(x,y,col='#e8fbff'){return `<ellipse class="eye" cx="${x}" cy="${y}" rx="4" ry="5" fill="${col}"/><ellipse class="eye" cx="${x+20}" cy="${y}" rx="4" ry="5" fill="${col}"/>`}
+function extra(a){
+ const c=a.c,c2=a.c2;
+ switch(a.x){
+  case 'cap':return {top:`<path d="M33 30a27 27 0 0 1 54 0z" fill="#241a44"/><rect x="30" y="27" width="62" height="6" rx="3" fill="#241a44"/><path d="M60 15l2 4 4.5.5-3.3 3 1 4.4-4.2-2.3-4.2 2.3 1-4.4-3.3-3 4.5-.5z" fill="${c2}"/><path d="M33 44q-8 0-8 10" stroke="#241a44" stroke-width="3" fill="none"/><circle cx="25" cy="55" r="3.5" fill="#241a44"/>`,
+   prop:`<g class="prop"><rect x="88" y="84" width="22" height="28" rx="3" fill="#f6f1ff"/><rect x="94" y="81" width="10" height="6" rx="2" fill="#241a44"/><path d="M92 94h14M92 100h14M92 106h9" stroke="${c}" stroke-width="2"/></g>`};
+  case 'cards':return {top:``,prop:`<g class="prop"><rect x="88" y="82" width="16" height="22" rx="3" fill="#fff" transform="rotate(-18 96 93)"/><rect x="94" y="80" width="16" height="22" rx="3" fill="${c2}" transform="rotate(6 102 91)"/><circle cx="102" cy="90" r="2.5" fill="${c}"/><circle cx="102" cy="97" r="2.5" fill="${c}"/></g>`};
+  case 'orbit':return {top:`<g class="orbit"><ellipse cx="60" cy="40" rx="40" ry="12" fill="none" stroke="${c2}" stroke-width="3" stroke-dasharray="40 10"/><circle cx="100" cy="40" r="5" fill="#ffd23f"/></g>`,
+   prop:`<g class="prop"><circle cx="99" cy="96" r="11" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="54 15"/><circle cx="99" cy="96" r="3" fill="${c2}"/></g>`};
+  case 'goggles':return {top:`<rect x="28" y="22" width="64" height="8" rx="4" fill="#3b2a12"/><circle cx="46" cy="26" r="8" fill="#ffe7b8" stroke="#3b2a12" stroke-width="3"/><circle cx="74" cy="26" r="8" fill="#ffe7b8" stroke="#3b2a12" stroke-width="3"/><circle class="ballb" cx="60" cy="2" r="5" fill="#ffd23f"/>`,
+   prop:`<g class="prop"><circle cx="99" cy="97" r="11" fill="#fff" stroke="#3b2a12" stroke-width="3"/><rect x="97" y="82" width="4" height="5" fill="#3b2a12"/><path d="M99 97V90" stroke="${c}" stroke-width="2.5" stroke-linecap="round" class="spinr"/></g>`};
+  case 'beret':return {top:`<ellipse cx="56" cy="16" rx="26" ry="9" fill="#2a1830"/><circle cx="58" cy="7" r="3" fill="#2a1830"/>`,
+   prop:`<g class="prop"><rect x="96" y="76" width="5" height="30" rx="2" fill="#7a4a2a" transform="rotate(20 98 91)"/><path d="M102 72q6 4 1 10q-6-2-1-10z" class="hue" fill="${c}"/></g>`};
+  case 'phones':return {top:`<path d="M30 40a30 30 0 0 1 60 0" stroke="#1d1a3a" stroke-width="6" fill="none"/><rect x="24" y="34" width="12" height="20" rx="5" fill="#1d1a3a"/><rect x="84" y="34" width="12" height="20" rx="5" fill="#1d1a3a"/><text class="note" x="96" y="20" fill="${c2}" font-size="16">♪</text><text class="note n2" x="16" y="22" fill="#ffd23f" font-size="14">♫</text>`,
+   prop:`<g class="prop"><rect x="88" y="84" width="24" height="16" rx="3" fill="#1d1a3a"/><path d="M91 88v8M95 88v8M99 88v8M103 88v8M107 88v8" stroke="#fff" stroke-width="2"/></g>`};
+  case 'fan':return {top:``,chest:`<circle cx="60" cy="98" r="10" fill="#1d3a52"/><g class="spinr"><path d="M60 98l0-8a4 4 0 0 1 4 4zM60 98l8 0a4 4 0 0 1-4 4zM60 98l0 8a4 4 0 0 1-4-4zM60 98l-8 0a4 4 0 0 1 4-4z" fill="${c2}"/></g>`,
+   prop:`<g class="prop"><rect x="88" y="86" width="22" height="16" rx="3" fill="#20202c"/><circle cx="99" cy="94" r="5" fill="#4fd8ff"/><rect x="104" y="82" width="6" height="5" fill="#20202c"/></g>`};
+  case 'beam':return {top:`<path class="beam" d="M60 52 L44 140 L76 140 Z" fill="#5fe39a" opacity=".14"/>`,
+   prop:`<g class="prop"><circle cx="98" cy="92" r="9" fill="#e9fff1" fill-opacity=".5" stroke="#fff" stroke-width="3"/><rect x="104" y="98" width="5" height="14" rx="2" fill="#2a3a2e" transform="rotate(-35 106 105)"/></g>`};
+  case 'quill':return {top:`<path d="M66 8q14-14 26-6q-12 2-22 14z" fill="#fff"/><path d="M68 10q10-8 20-6" stroke="${c}" stroke-width="1.5" fill="none"/>`,
+   prop:`<g class="prop"><rect x="96" y="74" width="5" height="32" rx="2" fill="#2a2108" transform="rotate(25 98 90)"/><path d="M104 74l3-6" stroke="${c2}" stroke-width="3"/></g>`};
+  case 'jet':return {back:`<rect x="16" y="76" width="14" height="34" rx="6" fill="#d9d4e6"/><rect x="90" y="76" width="14" height="34" rx="6" fill="#d9d4e6"/><path class="flame" d="M18 110h10l-5 14z" fill="#ffd23f"/><path class="flame" d="M92 110h10l-5 14z" fill="#ffd23f"/>`,
+   top:`<rect x="56" y="4" width="8" height="12" rx="4" fill="${c2}"/>`,
+   prop:`<g class="prop"><path d="M86 92l26-10-10 24-4-9z" fill="#fff"/><path d="M98 97l14-15" stroke="${c}" stroke-width="1.5"/></g>`};
+  case 'chart':return {top:`<rect x="58" y="0" width="4" height="14" fill="${c2}"/><rect x="50" y="-12" width="22" height="14" rx="3" fill="#0c2a3a"/><rect x="53" y="-5" width="3" height="5" fill="#5fe39a"/><rect x="58" y="-8" width="3" height="8" fill="#ffd23f"/><rect x="63" y="-10" width="3" height="10" fill="#ff5d73"/><circle cx="48" cy="39" r="9" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="72" cy="39" r="9" fill="none" stroke="#fff" stroke-width="2.5"/><path d="M57 39h6" stroke="#fff" stroke-width="2.5"/>`,
+   prop:`<g class="prop"><rect x="86" y="82" width="26" height="20" rx="3" fill="#0c2a3a"/><path d="M89 98l6-6 5 3 8-9" stroke="#5fe39a" stroke-width="2.5" fill="none"/></g>`};
+ }
+ return {};
+}
+function charSVG(a){
+ const x=extra(a),c=a.c,c2=a.c2;
+ return `<svg viewBox="0 -14 120 168" aria-hidden="true"><ellipse cx="60" cy="150" rx="34" ry="5" fill="#0005"/><g class="ch">${x.back||''}
+ <rect x="48" y="128" width="9" height="18" rx="4" fill="${c}"/><rect x="63" y="128" width="9" height="18" rx="4" fill="${c}"/>
+ <rect x="34" y="70" width="52" height="62" rx="18" fill="${c}"/><rect x="42" y="80" width="36" height="40" rx="12" fill="${c2}" opacity=".35"/>${x.chest||''}
+ <g class="arm"><rect x="22" y="80" width="12" height="32" rx="6" fill="${c}"/></g>
+ <g class="arm r"><rect x="86" y="80" width="12" height="32" rx="6" fill="${c}"/></g>
+ ${x.prop||''}${heads(a)}${x.top||''}</g></svg>`;
+}
+
+/* ---------- time helpers ---------- */
+const fmtT=new Intl.DateTimeFormat('th-TH',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hour12:false});
+const fmtD=new Intl.DateTimeFormat('th-TH',{timeZone:TZ,day:'numeric',month:'short'});
+const t=s=>s?new Date(String(s).replace(/(\.\d{3})\d+/,'$1')):null;
+const hm=d=>d?fmtT.format(d):'';
+const when=d=>{if(!d)return '';const m=Math.round((Date.now()-d)/60000);
+ if(m<1)return 'เมื่อกี้';if(m<60)return m+' นาทีที่แล้ว';if(m<1440)return Math.round(m/60)+' ชม.ที่แล้ว';return fmtD.format(d)+' '+hm(d)};
+const left=d=>{const m=Math.round((d-Date.now())/60000);if(m<=0)return 'หมดเวลาแล้ว';return m<60?`อีก ${m} นาที`:`อีก ${Math.floor(m/60)} ชม. ${m%60} นาที`};
+const VS={pending:'รออนุมัติ',approved:'อนุมัติแล้ว',scheduled:'ตั้งเวลาแล้ว',posted:'โพสต์แล้ว',skipped:'ข้าม',replaced:'ถูกแทนที่',paused:'หยุดไว้'};
+const KIND={generate:'สร้างคลิป',poll:'เช็กอีเมลอนุมัติ',publish:'โพสต์',guard:'ตรวจสวิตช์หยุด',analyst:'วิเคราะห์ยอด'};
+const WF={generate:'สร้างคลิป',approve_poll:'เช็กอีเมลอนุมัติ',publish:'โพสต์',analyst:'วิเคราะห์ยอด',e2e:'ทดสอบระบบ',tests:'เทสต์โค้ด'};
+
+/* ---------- data ---------- */
+async function j(url,txt){const r=await fetch(url,{cache:'no-store'});if(!r.ok){const e=new Error(r.status);e.status=r.status;throw e}return txt?r.text():r.json()}
+const jsonl=s=>s.split('\n').filter(Boolean).map(l=>{try{return JSON.parse(l)}catch{return null}}).filter(Boolean);
+
+async function load(){
+ const sha=(await j(`${API}/commits/${BR}`)).sha;
+ const [tree,act]=await Promise.all([j(`${API}/git/trees/${sha}?recursive=1`),j(`${API}/actions/runs?per_page=20`).catch(()=>({workflow_runs:[]}))]);
+ const paths=tree.tree.map(x=>x.path);
+ const raw=p=>j(`https://raw.githubusercontent.com/${OWNER}/${REPO}/${sha}/${p}`,1);
+ const runs=paths.filter(p=>/^runs\/\d{4}-\d\d-\d\d\.json$/.test(p)).sort().slice(-3);
+ const bats=paths.filter(p=>/^data\/batches\/.+\.json$/.test(p)).sort().slice(-3);
+ const [rd,bd,posts]=await Promise.all([
+  Promise.all(runs.map(p=>raw(p).then(JSON.parse).catch(()=>null))),
+  Promise.all(bats.map(p=>raw(p).then(JSON.parse).catch(()=>null))),
+  paths.includes('data/posts.jsonl')?raw('data/posts.jsonl').then(jsonl).catch(()=>[]):[]]);
+ return {pause:paths.includes('PAUSE'),runs:rd.filter(Boolean).flatMap(d=>d.runs||[]),batches:bd.filter(Boolean),posts,actions:act.workflow_runs||[],sha};
+}
+
+/* ---------- derive state ---------- */
+function derive(d){
+ const runs=[...d.runs].sort((a,b)=>t(a.started)-t(b.started));
+ const st={};A.forEach(a=>st[a.k]={s:'idle',steps:[],last:null});
+ for(const r of runs)for(const s of r.steps||[]){
+  const k=String(s.agent||'').split('[')[0];if(!st[k])continue;
+  const e={...s,label:(String(s.agent).match(/\[(.+)\]/)||[])[1]||'',kind:r.kind,at:t(r.finished||r.started)};
+  st[k].steps.push(e);st[k].last=e;
+ }
+ for(const r of runs)if(r.status==='error'||r.status==='ok'||r.status==='paused'){const p=st.producer;p.last={agent:'producer',status:r.status==='error'?'error':'ok',kind:r.kind,at:t(r.finished),note:r.error||r.note||r.reason||''};p.steps.push(p.last)}
+ const DAY=36e5*20;
+ for(const a of A){const x=st[a.k];if(x.last&&Date.now()-x.last.at<DAY)x.s=x.last.status==='error'?'error':'done'}
+ const live=d.actions.filter(r=>r.status==='in_progress'||r.status==='queued');
+ for(const r of live)for(const k of TEAM[r.name]||[])st[k].s='working';
+ const lastRun=runs[runs.length-1];
+ const lastAct=d.actions.find(r=>r.status==='completed');
+ return {st,live,lastRun,lastAct};
+}
+
+/* ---------- render ---------- */
+let S=null,DATA=null;
+function render(d){
+ DATA=d;const v=derive(d);S=v.st;
+ const pills=[];
+ if(d.pause)pills.push(`<span class="pill pause"><i></i>หยุดโพสต์อยู่ (มีไฟล์ PAUSE)</span>`);
+ if(v.live.length)pills.push(...v.live.map(r=>`<span class="pill live"><i></i>กำลัง${esc(WF[r.name]||r.name)}</span>`));
+ else pills.push(`<span class="pill"><i></i>ตอนนี้ทีมพักอยู่</span>`);
+ if(v.lastRun)pills.push(`<span class="pill ${v.lastRun.status==='error'?'err':v.lastRun.status?'ok':'wait'}"><i></i>รอบล่าสุด: ${esc(KIND[v.lastRun.kind]||v.lastRun.kind)} ${v.lastRun.status==='error'?'ล้มเหลว':v.lastRun.status==='paused'?'หยุดไว้':v.lastRun.status==='skipped'?'ข้าม':'สำเร็จ'} · ${esc(when(t(v.lastRun.finished||v.lastRun.started)))}</span>`);
+ else if(v.lastAct)pills.push(`<span class="pill ${v.lastAct.conclusion==='success'?'ok':'err'}"><i></i>${esc(WF[v.lastAct.name]||v.lastAct.name)} ${v.lastAct.conclusion==='success'?'ผ่าน':'ไม่ผ่าน'} · ${esc(when(t(v.lastAct.updated_at)))}</span>`);
+ $('#strip').innerHTML=pills.join('');
+
+ // videos
+ const bs=[...d.batches].sort((a,b)=>a.date<b.date?1:-1);
+ const nb=bs[0];
+ const vids=bs.flatMap(b=>(b.videos||[]).filter(x=>x.status!=='replaced')).filter(x=>t(x.slot_utc)>Date.now()-36e5*20).sort((a,b)=>t(a.slot_utc)-t(b.slot_utc));
+ let h='<h2>คลิปรอบนี้';
+ if(nb&&nb.status==='awaiting')h+=` <small>ชุด ${esc(nb.batch_id)} รอคุณตอบอีเมล · ปิดรับ ${esc(hm(t(nb.deadline_utc)))} น. (${esc(left(t(nb.deadline_utc)))})</small>`;
+ else if(nb)h+=` <small>ชุด ${esc(nb.batch_id)} ปิดรอบอนุมัติแล้ว</small>`;
+ h+='</h2>';
+ h+=vids.length?`<div class="vids">${vids.map(x=>`<div class="vid s-${esc(x.status)}"><b>${esc(x.title)}</b><div class="meta">${esc(hm(t(x.slot_utc)))} น. · ${esc(x.format_name||x.format)} · ธีม ${esc(String(x.theme||'').replace(/_/g,' '))}</div><span class="tag">${esc(VS[x.status]||x.status)}</span>${x.preview_url&&/^https:/.test(x.preview_url)?` <a class="tag" href="${esc(x.preview_url)}">ดูพรีวิว</a>`:''}</div>`).join('')}</div>`
+  :`<p class="empty">${bs.length?'ยังไม่มีคลิปที่รอโพสต์ใน 24 ชั่วโมงนี้':'ยังไม่มีชุดคลิป ทีมจะเริ่มสร้างชุดแรกตอน 23:00 น. หลังเปิดตารางอัตโนมัติ'}</p>`;
+ $('#today').innerHTML=h;
+
+ // desks
+ const lab={idle:'พักอยู่',working:'กำลังทำงาน',done:'เสร็จแล้ว',error:'มีปัญหา'};
+ $('#desks').innerHTML=A.map(a=>{const x=S[a.k];return `<button class="desk ${x.s}" data-k="${a.k}" aria-label="${esc(a.n)} ${esc(a.th)}">${charSVG(a)}<div class="nm">${esc(a.n)}</div><div class="rl">${esc(a.th)}</div><span class="chip"><i></i>${lab[x.s]}${x.last&&x.s!=='working'&&x.s!=='idle'?' · '+esc(when(x.last.at)):''}</span></button>`}).join('');
+
+ // posts
+ const ps=d.posts.filter(p=>!p.test).slice(-8).reverse();
+ $('#posts').innerHTML=ps.length?ps.map(p=>{const yt=p.platform==='youtube';const url=yt?`https://youtube.com/shorts/${encodeURIComponent(p.post_id)}`:`https://www.facebook.com/reel/${encodeURIComponent(p.post_id)}`;
+  return `<li><span class="pf ${yt?'yt':'fb'}">${yt?'YT':'FB'}</span><div><a href="${url}">${esc(p.title||p.video_id)}</a><small>${esc(when(t(p.publish_at||p.slot_utc||p.recorded_at)))}</small></div></li>`}).join('')
+  :`<li><div><span class="empty">ยังไม่มีโพสต์</span></div></li>`;
+ $('#upd').textContent='อัปเดตล่าสุด '+hm(new Date())+' น.'+(d.sha?' · '+d.sha.slice(0,7):'');
+}
+
+function openSheet(k){
+ const a=A.find(x=>x.k===k),x=S[k];
+ const steps=x.steps.slice(-8).reverse();
+ const li=steps.map(s=>{const ok=s.status!=='error';const out=s.output||{};
+  const info=s.error||s.note||out.title||(out.passed!==undefined?(out.passed?'ผ่านทุกข้อ':'ไม่ผ่าน'):'')||(out.formats?out.formats.join(', '):'')||(out.theme?'ธีม '+out.theme:'')||(out.seed!==undefined?'seed '+out.seed:'')||'';
+  return `<li class="${ok?'':'err-t'}">${ok?'สำเร็จ':'ผิดพลาด'}${s.label?' · '+esc(s.label):''}${s.seconds!==undefined?' · '+esc(s.seconds)+' วิ':''}<br><small>${esc(KIND[s.kind]||s.kind||'')} · ${esc(when(s.at))}${info?' · '+esc(String(info).slice(0,160)):''}</small></li>`}).join('');
+ $('#sheetIn').innerHTML=`<div class="top"><div class="desk ${x.s}" style="background:none;padding:0;width:96px;flex:none">${charSVG(a)}</div><div><h3>${esc(a.n)}</h3><div>${esc(a.th)}</div><div class="sub">${esc(a.r)}</div></div></div>
+ <h2 style="font-size:17px;font-weight:500;margin:14px 0 4px">งานล่าสุด</h2>${li?`<ol>${li}</ol>`:'<p class="empty">ยังไม่มีบันทึกงาน</p>'}
+ <button class="btn" id="close">ปิด</button>`;
+ $('#sheet').className='on';$('#close').focus();
+}
+
+/* ---------- demo data ---------- */
+function demo(){
+ const now=Date.now(),iso=ms=>new Date(now+ms).toISOString(),H=36e5;
+ const day=iso(H*12).slice(0,10);
+ const mk=(ag,lab,sec,out)=>({agent:ag+(lab?`[${lab}]`:''),attempt:1,status:'ok',seconds:sec,output:out});
+ const steps=[mk('format_planner','',0.4,{formats:['race','countdown','maze_rings']})];
+ ['1','2','3'].forEach((n,i)=>steps.push(mk('level_designer',`D-${n}`,2.1),mk('physics_engineer',`D-${n}`,38,{seed:4812+i*77}),mk('art_director',`D-${n}`,0.3,{theme:['chalkboard','space','candy'][i]}),mk('composer',`D-${n}`,4.2),mk('renderer',`D-${n}`,212),mk('qa_inspector',`D-${n}`,9.8,{passed:true}),mk('copywriter',`D-${n}`,0.2,{title:['Which ball escapes first?','10 seconds to break out','Lost in the rings'][i]})));
+ const vids=[['Which ball escapes first?','Race','chalkboard','posted',-H*3],['10 seconds to break out','Countdown','space','scheduled',H*2],['Lost in the rings','Maze rings','candy','pending',H*9]].map(([title,fn,theme,status,o],i)=>({title,format_name:fn,theme,status,slot_utc:iso(o),video_id:'D-'+(i+1)}));
+ return {pause:false,sha:'',runs:[{kind:'generate',started:iso(-H*5),finished:iso(-H*4),status:'ok',steps},{kind:'publish',started:iso(-H*3),finished:iso(-H*3+6e4),status:'ok',steps:[mk('publisher','D-1',31)]}],
+  batches:[{batch_id:'DEMO',date:day,status:'awaiting',deadline_utc:iso(H*4),videos:vids}],
+  posts:[{platform:'youtube',post_id:'demo',title:'Which ball escapes first?',slot_utc:iso(-H*3)},{platform:'facebook',post_id:'demo',title:'Which ball escapes first?',slot_utc:iso(-H*3)}],
+  actions:[{name:'analyst',status:'in_progress'}]};
+}
+
+/* ---------- wiring ---------- */
+let isDemo=false,lastLoad=0,busy=false;
+async function refresh(){
+ if(isDemo){render(demo());return}
+ if(busy)return;busy=true;$('#refresh').classList.add('spin');
+ try{render(await load());lastLoad=Date.now()}
+ catch(e){
+  const msg=e.status===403||e.status===429?'GitHub จำกัดจำนวนครั้งที่อ่านได้ชั่วคราว จะลองใหม่อัตโนมัติ':'โหลดข้อมูลไม่สำเร็จ ลองกดรีเฟรชอีกครั้ง';
+  $('#strip').innerHTML=`<span class="pill err"><i></i>${msg}</span>`;
+  if(!DATA)render({pause:false,runs:[],batches:[],posts:[],actions:[],sha:''}),$('#strip').innerHTML=`<span class="pill err"><i></i>${msg}</span>`;
+ }
+ busy=false;$('#refresh').classList.remove('spin');
+}
+const tick=()=>{$('#clock').textContent=hm(new Date())};
+tick();setInterval(tick,15000);
+$('#refresh').addEventListener('click',refresh);
+$('#desks').addEventListener('click',e=>{const b=e.target.closest('.desk');if(b)openSheet(b.dataset.k)});
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet'||e.target.id==='close')$('#sheet').className=''});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#sheet').className=''});
+$('#demoBtn').addEventListener('click',()=>{isDemo=!isDemo;document.body.classList.toggle('demo',isDemo);$('#demoBtn').textContent=isDemo?'กลับไปดูข้อมูลจริง':'ดูโหมดตัวอย่าง';DATA=null;refresh()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastLoad>12e4)refresh()});
+setInterval(()=>{if(!document.hidden&&Date.now()-lastLoad>3e5)refresh()},6e4);
+refresh();
+}
+</script>
+</body>
+</html>

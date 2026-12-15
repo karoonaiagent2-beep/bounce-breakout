@@ -46,7 +46,7 @@
   "glow": 0.0,
   "stroke": "pixel",
   "font": "DejaVu Sans Mono",
-  "pixelate": 5,
+  "pixelate": 4,
   "palettes": [
    [
     "#ff004d",
@@ -319,7 +319,7 @@
    "#ffd36e"
   ],
   "bg_style": "stripes",
-  "glow": 0.3,
+  "glow": 0.15,
   "stroke": "candy",
   "font": "DejaVu Sans",
   "palettes": [

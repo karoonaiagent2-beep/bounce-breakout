@@ -18,7 +18,12 @@ FPS = 30
 SAFE_X = int(W * 0.85)   # 918: right 15 % kept clear
 SAFE_Y = int(H * 0.80)   # 1536: bottom 20 % kept clear
 MARGIN = 28
-CX, CY = 459, 840        # arena centre (centre of the safe area horizontally)
+# Content sits in a centred band [162, 918]: the right 15 % stays clear (platform buttons) and the
+# left side mirrors it, so the picture is visually centred on the phone screen.
+BAND_L, BAND_R = W - SAFE_X, SAFE_X
+BAND_W = BAND_R - BAND_L          # 756
+CX, CY = W // 2, 840              # arena centre = frame centre
+ARENA_SCALE = (BAND_W / 2 - 8) / 450.0   # simulation units -> pixels (arena size 450 fits the band)
 TAU = 2 * math.pi
 
 
@@ -182,7 +187,7 @@ class Renderer:
         c.move_to(tx, ty)
         c.set_source_rgba(*rgb, alpha)
         c.show_text(s)
-        if glow and self.glow > 0:
+        if glow and self.glow >= 0.8:   # text halo only on dark neon-like themes (keeps text crisp)
             g = self.gctx
             g.select_font_face(self.font, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD)
             g.set_font_size(size / 4)
@@ -361,7 +366,7 @@ class Renderer:
         size = size0 + (size1 - size0) * k
         y = 150 - 40 * k
         for j, line in enumerate(hook):
-            sz = self.fit_size(line, size, SAFE_X - 2 * MARGIN - 20)
+            sz = self.fit_size(line, size, BAND_W - 2 * MARGIN)
             self.text(line, CX, y + j * (sz * 1.18), sz, glow=True)
         y_info = 262   # fixed info row, below the hook, above the arena
         fmt = self.level["format"]
@@ -373,7 +378,7 @@ class Renderer:
         elif fmt == "named_stages":
             cur = next((r for r, st in zip(self.level["rings"], fr["rings"]) if not st[1]), None)
             if cur and t < self.final_t:
-                self.text(cur["label"], CX, y_info + 46, self.fit_size(cur["label"], 46, 840), rgb=self.accent)
+                self.text(cur["label"], CX, y_info + 46, self.fit_size(cur["label"], 46, BAND_W - 2 * MARGIN), rgb=self.accent)
         elif fmt == "gravity_flip" and t < self.final_t:
             gx, gy = fr["g"]
             self.arrow(CX, y_info + 40, math.atan2(gy, gx))
@@ -385,7 +390,7 @@ class Renderer:
             hp = fr["rings"][-1][2]
             if hp is not None and t < self.final_t + 0.5:
                 frac = max(0, hp) / boss["hp"]
-                x0, x1, yy = 160, SAFE_X - 160, y_info + 30
+                x0, x1, yy = BAND_L + 60, BAND_R - 60, y_info + 30
                 c = self.ctx
                 c.set_source_rgba(0, 0, 0, 0.35); c.rectangle(x0, yy, x1 - x0, 26); c.fill()
                 c.set_source_rgb(*self.ring_cols[-1]); c.rectangle(x0, yy, (x1 - x0) * frac, 26); c.fill()
@@ -394,11 +399,11 @@ class Renderer:
         esc = fr["escaped"]
         left = n - esc
         yb = 1405
-        col_w = (SAFE_X - 2 * MARGIN) / 3
+        col_w = (BAND_W - 2 * MARGIN) / 3
         labels = [("RINGS LEFT" if self.level.get("break_on_cross", True) else "RINGS PASSED", f"{left if self.level.get('break_on_cross', True) else esc}/{n}"),
                   ("BOUNCES", f"{(fr['bounces'] if t <= self.final_t else self.result['bounces']):,}"), ("TIME", f"{min(t, self.final_t):.1f}s")]
         for j, (lab, val) in enumerate(labels):
-            x = MARGIN + col_w * (j + 0.5)
+            x = BAND_L + MARGIN + col_w * (j + 0.5)
             self.text(lab, x, yb, 28, alpha=0.85)
             self.text(val, x, yb + 64, 58, glow=True)
         if fmt == "guess_winner" and t < 3.5:
@@ -411,9 +416,9 @@ class Renderer:
     def legend(self, y):
         names = self.art["ball_names"]
         nb = self.level["balls"]["count"]
-        span = SAFE_X - 2 * MARGIN
+        span = BAND_W - 2 * MARGIN
         for j in range(nb):
-            x = MARGIN + span * (j + 0.5) / nb
+            x = BAND_L + MARGIN + span * (j + 0.5) / nb
             c = self.ctx
             c.arc(x - 60, y, 14, 0, TAU); c.set_source_rgb(*self.ball_cols[j]); c.fill()
             self.text(names[j], x + 12, y + 14, 36, align="center", rgb=self.ball_cols[j])
@@ -438,7 +443,7 @@ class Renderer:
         if not self.confetti:
             rng = random.Random(self.seed + 99)
             for _ in range(140):
-                self.confetti.append([rng.uniform(40, SAFE_X - 40), rng.uniform(-400, 0), rng.uniform(-60, 60),
+                self.confetti.append([rng.uniform(40, W - 40), rng.uniform(-400, 0), rng.uniform(-60, 60),
                                       rng.uniform(150, 420), self.pal[rng.randrange(len(self.pal))], rng.uniform(0, TAU),
                                       rng.uniform(-6, 6)])
         for p in self.confetti:
@@ -450,13 +455,13 @@ class Renderer:
 
         o = self.art["outro"]
         pop = 1 + 0.25 * max(0.0, 1 - dt / 0.25)
-        sz = self.fit_size(o["title"], 120, (SAFE_X - 2 * MARGIN - 20) / 1.26) * pop
+        sz = self.fit_size(o["title"], 120, (BAND_W - 2 * MARGIN) / 1.26) * pop
         self.text(o["title"], CX, 700, sz, rgb=self.accent, alpha=a, glow=True)
         for j, line in enumerate(o["lines"]):
             la = min(1.0, max(0.0, (dt - 0.4 - 0.25 * j) / 0.3))
-            self.text(line, CX, 840 + j * 78, self.fit_size(line, 56, SAFE_X - 2 * MARGIN - 20), alpha=la)
+            self.text(line, CX, 840 + j * 78, self.fit_size(line, 56, BAND_W - 2 * MARGIN), alpha=la)
         ca = min(1.0, max(0.0, (dt - 1.4) / 0.4))
-        self.text(o["cta"], CX, 1180, self.fit_size(o["cta"], 64, SAFE_X - 2 * MARGIN), rgb=self.accent, alpha=ca, glow=True)
+        self.text(o["cta"], CX, 1180, self.fit_size(o["cta"], 64, BAND_W - 2 * MARGIN), rgb=self.accent, alpha=ca, glow=True)
     # ---------------------------------------------------------- frame
     def draw_frame(self, fi: int) -> cairo.ImageSurface:
         fr = self.frames[fi]
@@ -472,6 +477,13 @@ class Renderer:
         if self.glow > 0:
             g = self.gctx
             g.set_operator(cairo.OPERATOR_CLEAR); g.paint(); g.set_operator(cairo.OPERATOR_OVER)
+        k = ARENA_SCALE
+        c.save(); c.translate(CX * (1 - k), CY * (1 - k)); c.scale(k, k)
+        if self.art.get("pixelate"):
+            c.set_antialias(cairo.ANTIALIAS_NONE)
+        if self.glow > 0:
+            g = self.gctx
+            g.save(); g.translate(CX / 4 * (1 - k), CY / 4 * (1 - k)); g.scale(k, k)
         self.draw_arena()
         for i, st in enumerate(fr["rings"]):
             if st[1] and not self.prev_broken[i]:
@@ -480,11 +492,14 @@ class Renderer:
             self.draw_ring(i, st, t)
         self.step_fx(1 / FPS)
         self.draw_balls(fr)
+        c.restore()
+        if self.glow > 0:
+            self.gctx.restore()
         self.surface.flush()
         arr = np.ndarray((H, W, 4), np.uint8, self.surface.get_data())
         if self.art.get("pixelate"):
             p = self.art["pixelate"]
-            small = cv2.resize(arr, (W // p, H // p), interpolation=cv2.INTER_AREA)
+            small = cv2.resize(arr, (W // p, H // p), interpolation=cv2.INTER_NEAREST)
             arr[:] = cv2.resize(small, (W, H), interpolation=cv2.INTER_NEAREST)
         self.surface.mark_dirty()
         self.hud(fr, t)
@@ -506,13 +521,13 @@ class Renderer:
         return self.surface
 
 
-def render_video(renderer: Renderer, audio_wav: Path, out_mp4: Path, crf: int = 20, preset: str = "medium") -> dict:
+def render_video(renderer: Renderer, audio_wav: Path, out_mp4: Path, crf: int = 17, preset: str = "medium") -> dict:
     n = len(renderer.frames)
     cmd = ["ffmpeg", "-y", "-loglevel", "error",
            "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
            "-i", str(audio_wav),
            "-map", "0:v", "-map", "1:a",
-           "-c:v", "libx264", "-preset", preset, "-crf", str(crf), "-pix_fmt", "yuv420p", "-profile:v", "high",
+           "-c:v", "libx264", "-preset", preset, "-tune", "animation", "-crf", str(crf), "-pix_fmt", "yuv420p", "-profile:v", "high",
            "-r", str(FPS), "-g", str(FPS * 2),
            "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
            "-movflags", "+faststart", "-t", f"{n / FPS:.3f}", str(out_mp4)]

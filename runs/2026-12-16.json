@@ -443,6 +443,19 @@
     "M20261216-1",
     "M20261216-2"
    ]
+  },
+  {
+   "kind": "post_now",
+   "started": "2026-12-16T13:58:03.736100+00:00",
+   "steps": [
+    {
+     "agent": "producer",
+     "note": "M20261216-2: YouTube set public now"
+    }
+   ],
+   "status": "ok",
+   "finished": "2026-12-16T13:58:05.984995+00:00",
+   "posted": []
   }
  ]
 }

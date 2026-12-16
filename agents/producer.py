@@ -584,6 +584,8 @@ def job_post_now(batch_id: str) -> list[dict]:
     now = utcnow()
     log = RunLog(now.date().isoformat(), "post_now")
     b = json.loads(batch_path(batch_id).read_text())
+    if b.get("status") == "closed" and os.environ.get("BB_REOPEN"):
+        b["status"] = "manual"
     if b.get("status") != "manual":
         raise SystemExit(f"batch {batch_id} is not a manual post-now batch")
     if publisher.paused():
@@ -591,12 +593,21 @@ def job_post_now(batch_id: str) -> list[dict]:
     check_secrets(["YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN", "FB_PAGE_ID", "FB_PAGE_TOKEN"])
     done = []
     try:
+        now_iso = now.isoformat().replace("+00:00", "Z")
+        for v in b["videos"]:   # every clip goes out now: set all slots before any upload
+            if v["status"] != "posted" and not v.get("youtube_id"):
+                v["slot_utc"] = now_iso
+                v["status"] = "approved"
+        for v in b["videos"]:
+            if v.get("youtube_id"):  # already on YouTube: make sure it is public now, not scheduled
+                st = publisher.yt_status(v["youtube_id"]).get("status", {})
+                if st.get("privacyStatus") != "public":
+                    publisher.yt_make_public(v["youtube_id"])
+                    log.add({"agent": "producer", "note": f"{v['video_id']}: YouTube set public now"})
         for v in b["videos"]:
             if v["status"] == "posted":
                 continue
-            v["slot_utc"] = now.isoformat().replace("+00:00", "Z")
             if not v.get("youtube_id"):
-                v["status"] = "approved"
                 schedule_youtube(b, log)
             ensure_local(v)
             out = step(log, publisher, {"video": v, "action": "facebook_post"}, v["video_id"])

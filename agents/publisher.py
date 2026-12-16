@@ -86,6 +86,19 @@ def yt_unschedule(video_id: str) -> bool:
     return r.status_code == 200
 
 
+def yt_make_public(video_id: str) -> bool:
+    """Publish now: public, no publishAt."""
+    tok = yt_token()
+    r = requests.put(f"{YT_API}/videos?part=status", headers={"Authorization": f"Bearer {tok}"},
+                     json={"id": video_id, "status": {"privacyStatus": "public", "embeddable": True,
+                                                      "license": "youtube",
+                                                      "selfDeclaredMadeForKids": bool(config()["made_for_kids"])}},
+                     timeout=60)
+    if r.status_code != 200:
+        raise RuntimeError(f"YouTube make-public failed (HTTP {r.status_code}): {r.text[:300]}")
+    return True
+
+
 def yt_status(video_id: str) -> dict:
     tok = yt_token()
     r = requests.get(f"{YT_API}/videos", params={"part": "status,statistics", "id": video_id},

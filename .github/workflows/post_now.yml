@@ -6,6 +6,9 @@ on:
       batch:
         description: "batch id in data/batches (status must be 'manual')"
         required: true
+      media_branch:
+        description: "optional branch holding media/<video_id>.mp4 (deleted after a successful post)"
+        required: false
 permissions:
   contents: write
 concurrency:
@@ -29,9 +32,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
+      - name: Fetch media
+        if: github.event.inputs.media_branch != ''
+        run: |
+          git fetch -q origin "${{ github.event.inputs.media_branch }}"
+          git checkout FETCH_HEAD -- media
+          git reset -q media
+          mkdir -p work && mv media/*.mp4 work/ && rm -rf media
       - name: Post now
         run: python -m agents.producer post-now --batch "${{ github.event.inputs.batch }}"
       - if: always()
         uses: ./.github/actions/commit-state
         with:
           message: "state: post_now ${{ github.run_id }}"
+      - name: Delete media branch
+        if: success() && github.event.inputs.media_branch != ''
+        run: git push -q origin --delete "${{ github.event.inputs.media_branch }}"

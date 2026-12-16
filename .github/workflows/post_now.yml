@@ -1,0 +1,37 @@
+name: post_now
+# Manual only: post a batch the owner approved in chat to YouTube (public at once) and Facebook now.
+on:
+  workflow_dispatch:
+    inputs:
+      batch:
+        description: "batch id in data/batches (status must be 'manual')"
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: bb-state
+  cancel-in-progress: false
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      PYTHONUNBUFFERED: "1"
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+      FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+      GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+      GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+      OWNER_EMAIL: ${{ secrets.OWNER_EMAIL }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - name: Post now
+        run: python -m agents.producer post-now --batch "${{ github.event.inputs.batch }}"
+      - if: always()
+        uses: ./.github/actions/commit-state
+        with:
+          message: "state: post_now ${{ github.run_id }}"

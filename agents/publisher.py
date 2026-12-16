@@ -7,6 +7,8 @@ import os
 import time
 from pathlib import Path
 
+from datetime import datetime, timedelta, timezone
+
 import requests
 
 from agents.contracts import ROOT, append_jsonl, config, data_dir, read_jsonl
@@ -172,6 +174,11 @@ def run(inp: dict) -> dict:
         if posted(v["video_id"], "youtube"):
             return {"ok": True, "platform": "youtube", "post_id": posted(v["video_id"], "youtube")["post_id"],
                     "detail": "already scheduled"}
+        slot = datetime.fromisoformat(v["slot_utc"].replace("Z", "+00:00"))
+        if slot <= datetime.now(timezone.utc) + timedelta(minutes=10):   # "post now": go public at once
+            vid = yt_upload(v["mp4"], v["title"], caption(v, "youtube"), v["hashtags_youtube"], None, privacy="public")
+            record(v, "youtube", vid, {"publish_at": None, "made_for_kids": bool(config()["made_for_kids"])})
+            return {"ok": True, "platform": "youtube", "post_id": vid, "detail": "published now"}
         vid = yt_upload(v["mp4"], v["title"], caption(v, "youtube"), v["hashtags_youtube"], v["slot_utc"])
         record(v, "youtube", vid, {"publish_at": v["slot_utc"], "made_for_kids": bool(config()["made_for_kids"])})
         return {"ok": True, "platform": "youtube", "post_id": vid, "detail": f"scheduled for {v['slot_utc']}"}

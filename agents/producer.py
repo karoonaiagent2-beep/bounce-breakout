@@ -578,6 +578,49 @@ def job_publish(slot: str | None = None) -> list[dict]:
         raise
 
 
+def job_post_now(batch_id: str) -> list[dict]:
+    """Owner asked to post a batch right now (both platforms), skipping the slot wait.
+    Only for batches the owner approved in chat; the batch file must carry status 'manual'."""
+    now = utcnow()
+    log = RunLog(now.date().isoformat(), "post_now")
+    b = json.loads(batch_path(batch_id).read_text())
+    if b.get("status") != "manual":
+        raise SystemExit(f"batch {batch_id} is not a manual post-now batch")
+    if publisher.paused():
+        log.finish("paused"); print("PAUSE file present: nothing published"); return []
+    check_secrets(["YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN", "FB_PAGE_ID", "FB_PAGE_TOKEN"])
+    done = []
+    try:
+        for v in b["videos"]:
+            if v["status"] == "posted":
+                continue
+            v["slot_utc"] = now.isoformat().replace("+00:00", "Z")
+            if not v.get("youtube_id"):
+                v["status"] = "approved"
+                schedule_youtube(b, log)
+            ensure_local(v)
+            out = step(log, publisher, {"video": v, "action": "facebook_post"}, v["video_id"])
+            if out["ok"]:
+                v["facebook_id"] = out["post_id"]
+                if v.get("youtube_id"):
+                    v["status"] = "posted"
+                    done.append(v)
+            save_batch(b)
+        delete_stored_copies(b, log)
+        if all(v["status"] == "posted" for v in b["videos"]):
+            b["status"] = "closed"
+        save_batch(b)
+        log.finish("ok", posted=[v["video_id"] for v in done])
+        print(json.dumps([{"video": v["video_id"], "youtube": v.get("youtube_id"), "facebook": v.get("facebook_id")}
+                          for v in b["videos"]]))
+        return done
+    except Exception as e:
+        save_batch(b)
+        log.finish("error", error=str(e)[:800])
+        notify_failure("post_now", e)
+        raise
+
+
 def job_guard() -> int:
     """If PAUSE exists, pull every future YouTube schedule back to plain private."""
     if not publisher.paused():
@@ -628,6 +671,7 @@ def main(argv=None):
     g = sub.add_parser("generate"); g.add_argument("--date"); g.add_argument("--preset", default="medium")
     sub.add_parser("poll")
     pb = sub.add_parser("publish"); pb.add_argument("--slot")
+    pn = sub.add_parser("post-now"); pn.add_argument("--batch", required=True)
     sub.add_parser("guard")
     sub.add_parser("analyst")
     cs = sub.add_parser("check-secrets"); cs.add_argument("--only", nargs="*")
@@ -639,6 +683,8 @@ def main(argv=None):
         job_poll()
     elif a.cmd == "publish":
         print(json.dumps([v["video_id"] for v in job_publish(a.slot)]))
+    elif a.cmd == "post-now":
+        job_post_now(a.batch)
     elif a.cmd == "guard":
         print(f"unscheduled {job_guard()} video(s)")
     elif a.cmd == "analyst":

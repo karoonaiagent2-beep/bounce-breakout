@@ -2,7 +2,7 @@
  "batch_id": "M20261216",
  "date": "2026-12-16",
  "created": "2026-12-16T13:40:00Z",
- "status": "manual",
+ "status": "closed",
  "note": "Owner asked in chat to post these two sample clips now on both platforms.",
  "videos": [
   {
@@ -10,7 +10,7 @@
    "batch_id": "M20261216",
    "number": 1,
    "slot_index": 0,
-   "slot_utc": "2027-01-04T01:00:00Z",
+   "slot_utc": "2026-12-16T13:39:07.416091Z",
    "slot_hhmm": "01:00",
    "slot_bkk": "2027-01-04 08:00",
    "format": "race",
@@ -91,17 +91,20 @@
     "pacing_rules": true,
     "fingerprint_new": true
    },
-   "status": "approved",
-   "preview_url": "file:///home/claude/dryrun3/work/20270104D4EB/20270104-1.mp4",
+   "status": "posted",
+   "preview_url": null,
    "approved_at": "2027-01-03T18:00:00+00:00",
-   "source_sample": "20270104-1"
+   "source_sample": "20270104-1",
+   "youtube_id": "kBAsIQNiuw0",
+   "facebook_id": "1928692905156332",
+   "storage_freed": "2026-12-16T13:40:31.712360+00:00"
   },
   {
    "video_id": "M20261216-2",
    "batch_id": "M20261216",
    "number": 2,
    "slot_index": 2,
-   "slot_utc": "2027-01-10T18:00:00Z",
+   "slot_utc": "2026-12-16T13:39:07.416091Z",
    "slot_hhmm": "18:00",
    "slot_bkk": "2027-01-11 01:00",
    "format": "shrinking_arena",
@@ -185,10 +188,13 @@
     "pacing_rules": true,
     "fingerprint_new": true
    },
-   "status": "approved",
-   "preview_url": "file:///home/claude/dryrun3/work/20270110F45D/20270110-3.mp4",
+   "status": "posted",
+   "preview_url": null,
    "approved_at": "2027-01-09T18:00:00+00:00",
-   "source_sample": "20270110-3"
+   "source_sample": "20270110-3",
+   "youtube_id": "m_DZybq393M",
+   "facebook_id": "1319529893671658",
+   "storage_freed": "2026-12-16T13:40:31.712381+00:00"
   }
  ],
  "processed_messages": [],

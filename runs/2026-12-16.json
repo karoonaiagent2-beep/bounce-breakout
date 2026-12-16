@@ -7,6 +7,442 @@
    "steps": [],
    "status": "ok",
    "finished": "2026-12-16T12:13:46.935430+00:00"
+  },
+  {
+   "kind": "post_now",
+   "started": "2026-12-16T13:39:07.416252+00:00",
+   "steps": [
+    {
+     "agent": "publisher[M20261216-1]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 2.7,
+     "input": {
+      "video": {
+       "video_id": "M20261216-1",
+       "batch_id": "M20261216",
+       "number": 1,
+       "slot_index": 0,
+       "slot_utc": "2026-12-16T13:39:07.416091Z",
+       "slot_hhmm": "01:00",
+       "slot_bkk": "2027-01-04 08:00",
+       "format": "race",
+       "format_name": "Race",
+       "mechanics": [
+        "blink",
+        "constant_spin",
+        "gravity_per_ring",
+        "twin_gaps"
+       ],
+       "theme": "chalkboard",
+       "rings": 6,
+       "title": "Blink rings! Can it get out?",
+       "description": "Pure simulation, no edits: 6 rings with blink, spin, gravity shift, twin gaps.\nGreen escaped first. 507 bounces in total.",
+       "hashtags_youtube": [
+        "#shorts",
+        "#asmr",
+        "#physicssimulation"
+       ],
+       "hashtags_facebook": [
+        "#reels",
+        "#asmr",
+        "#physicssimulation"
+       ],
+       "pinned_comment": "Did your color win?",
+       "hook": [
+        "Race: 4 colors, 6 rings"
+       ],
+       "duration": 55.1,
+       "lufs": -14.0,
+       "true_peak": -1.7,
+       "final_escape_s": 49.0722,
+       "bounces": 507,
+       "fingerprint": "80433c904522546433b4c491f6995c39df56dc6deff5a0858023aefcc571c12e",
+       "melody_fp": "d203b806f873b73532097b794ee57528d301ea49a6177bca4b474b33f485ef09",
+       "melody": [
+        74,
+        76,
+        83,
+        88,
+        76,
+        78,
+        74,
+        66,
+        73,
+        71,
+        71,
+        62,
+        "... 4 more"
+       ],
+       "music": {
+        "mode": "lydian",
+        "tempo": 136,
+        "timbre": "warm_saw",
+        "root": 62
+       },
+       "seed": 2187802009,
+       "seed_tries": 10,
+       "mp4": "work/M20261216-1.mp4",
+       "contact_sheet": "/home/claude/dryrun3/work/20270104D4EB/20270104-1_sheet.jpg",
+       "qa": {
+        "duration_55_59": true,
+        "resolution_1080x1920": true,
+        "fps_30": true,
+        "video_h264": true,
+        "audio_aac_stereo_48k": true,
+        "audio_bitrate_192k": true,
+        "loudness_about_-14": true,
+        "true_peak_le_-1": true,
+        "no_black_frames": true,
+        "no_frozen_frames": true,
+        "text_in_safe_zones": true,
+        "file_size_ok": true,
+        "escape_happened": true,
+        "pacing_rules": true,
+        "fingerprint_new": true
+       },
+       "status": "approved",
+       "preview_url": "file:///home/claude/dryrun3/work/20270104D4EB/20270104-1.mp4",
+       "approved_at": "2027-01-03T18:00:00+00:00",
+       "source_sample": "20270104-1"
+      },
+      "action": "youtube_schedule"
+     },
+     "output": {
+      "ok": true,
+      "platform": "youtube",
+      "post_id": "kBAsIQNiuw0",
+      "detail": "published now"
+     }
+    },
+    {
+     "agent": "publisher[M20261216-2]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 2.8,
+     "input": {
+      "video": {
+       "video_id": "M20261216-2",
+       "batch_id": "M20261216",
+       "number": 2,
+       "slot_index": 2,
+       "slot_utc": "2027-01-10T18:00:00Z",
+       "slot_hhmm": "18:00",
+       "slot_bkk": "2027-01-11 01:00",
+       "format": "shrinking_arena",
+       "format_name": "Shrinking arena",
+       "mechanics": [
+        "blink",
+        "gravity_per_ring",
+        "swing"
+       ],
+       "theme": "neon_tubes",
+       "rings": 8,
+       "title": "8-ring escape with blink and gravity shift",
+       "description": "Every bounce is simulated. 8 rings, blink, gravity shift, swing, one result.\n174 bounces, 50.9 seconds, 8 rings broken.",
+       "hashtags_youtube": [
+        "#shorts",
+        "#physicssimulation",
+        "#physics",
+        "#marblerace",
+        "#escape"
+       ],
+       "hashtags_facebook": [
+        "#reels",
+        "#physicssimulation",
+        "#physics",
+        "#marblerace",
+        "#escape"
+       ],
+       "pinned_comment": "Should the next one have more rings?",
+       "hook": [
+        "The rings are shrinking!"
+       ],
+       "duration": 57.267,
+       "lufs": -14.2,
+       "true_peak": -1.5,
+       "final_escape_s": 50.8639,
+       "bounces": 174,
+       "fingerprint": "8b92e3a464a10a3139defe35746a8205dac0410ba13274d97f4041cc0e0aa434",
+       "melody_fp": "3fc3d78ff55394192063fb166439009e9b2d85dc4a4d442c11527ed7000d4c0a",
+       "melody": [
+        84,
+        89,
+        86,
+        89,
+        81,
+        86,
+        86,
+        86,
+        79,
+        71,
+        74,
+        74,
+        "... 4 more"
+       ],
+       "music": {
+        "mode": "phrygian",
+        "tempo": 105,
+        "timbre": "chip_pulse",
+        "root": 64
+       },
+       "seed": 9744076018,
+       "seed_tries": 19,
+       "mp4": "work/M20261216-2.mp4",
+       "contact_sheet": "/home/claude/dryrun3/work/20270110F45D/20270110-3_sheet.jpg",
+       "qa": {
+        "duration_55_59": true,
+        "resolution_1080x1920": true,
+        "fps_30": true,
+        "video_h264": true,
+        "audio_aac_stereo_48k": true,
+        "audio_bitrate_192k": true,
+        "loudness_about_-14": true,
+        "true_peak_le_-1": true,
+        "no_black_frames": true,
+        "no_frozen_frames": true,
+        "text_in_safe_zones": true,
+        "file_size_ok": true,
+        "escape_happened": true,
+        "pacing_rules": true,
+        "fingerprint_new": true
+       },
+       "status": "approved",
+       "preview_url": "file:///home/claude/dryrun3/work/20270110F45D/20270110-3.mp4",
+       "approved_at": "2027-01-09T18:00:00+00:00",
+       "source_sample": "20270110-3"
+      },
+      "action": "youtube_schedule"
+     },
+     "output": {
+      "ok": true,
+      "platform": "youtube",
+      "post_id": "m_DZybq393M",
+      "detail": "scheduled for 2027-01-10T18:00:00Z"
+     }
+    },
+    {
+     "agent": "publisher[M20261216-1]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 39.2,
+     "input": {
+      "video": {
+       "video_id": "M20261216-1",
+       "batch_id": "M20261216",
+       "number": 1,
+       "slot_index": 0,
+       "slot_utc": "2026-12-16T13:39:07.416091Z",
+       "slot_hhmm": "01:00",
+       "slot_bkk": "2027-01-04 08:00",
+       "format": "race",
+       "format_name": "Race",
+       "mechanics": [
+        "blink",
+        "constant_spin",
+        "gravity_per_ring",
+        "twin_gaps"
+       ],
+       "theme": "chalkboard",
+       "rings": 6,
+       "title": "Blink rings! Can it get out?",
+       "description": "Pure simulation, no edits: 6 rings with blink, spin, gravity shift, twin gaps.\nGreen escaped first. 507 bounces in total.",
+       "hashtags_youtube": [
+        "#shorts",
+        "#asmr",
+        "#physicssimulation"
+       ],
+       "hashtags_facebook": [
+        "#reels",
+        "#asmr",
+        "#physicssimulation"
+       ],
+       "pinned_comment": "Did your color win?",
+       "hook": [
+        "Race: 4 colors, 6 rings"
+       ],
+       "duration": 55.1,
+       "lufs": -14.0,
+       "true_peak": -1.7,
+       "final_escape_s": 49.0722,
+       "bounces": 507,
+       "fingerprint": "80433c904522546433b4c491f6995c39df56dc6deff5a0858023aefcc571c12e",
+       "melody_fp": "d203b806f873b73532097b794ee57528d301ea49a6177bca4b474b33f485ef09",
+       "melody": [
+        74,
+        76,
+        83,
+        88,
+        76,
+        78,
+        74,
+        66,
+        73,
+        71,
+        71,
+        62,
+        "... 4 more"
+       ],
+       "music": {
+        "mode": "lydian",
+        "tempo": 136,
+        "timbre": "warm_saw",
+        "root": 62
+       },
+       "seed": 2187802009,
+       "seed_tries": 10,
+       "mp4": "work/M20261216-1.mp4",
+       "contact_sheet": "/home/claude/dryrun3/work/20270104D4EB/20270104-1_sheet.jpg",
+       "qa": {
+        "duration_55_59": true,
+        "resolution_1080x1920": true,
+        "fps_30": true,
+        "video_h264": true,
+        "audio_aac_stereo_48k": true,
+        "audio_bitrate_192k": true,
+        "loudness_about_-14": true,
+        "true_peak_le_-1": true,
+        "no_black_frames": true,
+        "no_frozen_frames": true,
+        "text_in_safe_zones": true,
+        "file_size_ok": true,
+        "escape_happened": true,
+        "pacing_rules": true,
+        "fingerprint_new": true
+       },
+       "status": "scheduled",
+       "preview_url": "file:///home/claude/dryrun3/work/20270104D4EB/20270104-1.mp4",
+       "approved_at": "2027-01-03T18:00:00+00:00",
+       "source_sample": "20270104-1",
+       "youtube_id": "kBAsIQNiuw0"
+      },
+      "action": "facebook_post"
+     },
+     "output": {
+      "ok": true,
+      "platform": "facebook",
+      "post_id": "1928692905156332",
+      "detail": "published"
+     }
+    },
+    {
+     "agent": "publisher[M20261216-2]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 39.4,
+     "input": {
+      "video": {
+       "video_id": "M20261216-2",
+       "batch_id": "M20261216",
+       "number": 2,
+       "slot_index": 2,
+       "slot_utc": "2026-12-16T13:39:07.416091Z",
+       "slot_hhmm": "18:00",
+       "slot_bkk": "2027-01-11 01:00",
+       "format": "shrinking_arena",
+       "format_name": "Shrinking arena",
+       "mechanics": [
+        "blink",
+        "gravity_per_ring",
+        "swing"
+       ],
+       "theme": "neon_tubes",
+       "rings": 8,
+       "title": "8-ring escape with blink and gravity shift",
+       "description": "Every bounce is simulated. 8 rings, blink, gravity shift, swing, one result.\n174 bounces, 50.9 seconds, 8 rings broken.",
+       "hashtags_youtube": [
+        "#shorts",
+        "#physicssimulation",
+        "#physics",
+        "#marblerace",
+        "#escape"
+       ],
+       "hashtags_facebook": [
+        "#reels",
+        "#physicssimulation",
+        "#physics",
+        "#marblerace",
+        "#escape"
+       ],
+       "pinned_comment": "Should the next one have more rings?",
+       "hook": [
+        "The rings are shrinking!"
+       ],
+       "duration": 57.267,
+       "lufs": -14.2,
+       "true_peak": -1.5,
+       "final_escape_s": 50.8639,
+       "bounces": 174,
+       "fingerprint": "8b92e3a464a10a3139defe35746a8205dac0410ba13274d97f4041cc0e0aa434",
+       "melody_fp": "3fc3d78ff55394192063fb166439009e9b2d85dc4a4d442c11527ed7000d4c0a",
+       "melody": [
+        84,
+        89,
+        86,
+        89,
+        81,
+        86,
+        86,
+        86,
+        79,
+        71,
+        74,
+        74,
+        "... 4 more"
+       ],
+       "music": {
+        "mode": "phrygian",
+        "tempo": 105,
+        "timbre": "chip_pulse",
+        "root": 64
+       },
+       "seed": 9744076018,
+       "seed_tries": 19,
+       "mp4": "work/M20261216-2.mp4",
+       "contact_sheet": "/home/claude/dryrun3/work/20270110F45D/20270110-3_sheet.jpg",
+       "qa": {
+        "duration_55_59": true,
+        "resolution_1080x1920": true,
+        "fps_30": true,
+        "video_h264": true,
+        "audio_aac_stereo_48k": true,
+        "audio_bitrate_192k": true,
+        "loudness_about_-14": true,
+        "true_peak_le_-1": true,
+        "no_black_frames": true,
+        "no_frozen_frames": true,
+        "text_in_safe_zones": true,
+        "file_size_ok": true,
+        "escape_happened": true,
+        "pacing_rules": true,
+        "fingerprint_new": true
+       },
+       "status": "scheduled",
+       "preview_url": "file:///home/claude/dryrun3/work/20270110F45D/20270110-3.mp4",
+       "approved_at": "2027-01-09T18:00:00+00:00",
+       "source_sample": "20270110-3",
+       "youtube_id": "m_DZybq393M"
+      },
+      "action": "facebook_post"
+     },
+     "output": {
+      "ok": true,
+      "platform": "facebook",
+      "post_id": "1319529893671658",
+      "detail": "published"
+     }
+    },
+    {
+     "agent": "producer",
+     "note": "M20261216: freed storage for 2 clip(s)"
+    }
+   ],
+   "status": "ok",
+   "finished": "2026-12-16T13:40:31.713276+00:00",
+   "posted": [
+    "M20261216-1",
+    "M20261216-2"
+   ]
   }
  ]
 }

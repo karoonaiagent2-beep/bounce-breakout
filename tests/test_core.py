@@ -194,3 +194,14 @@ def test_storage_freed_only_after_both_posts(tmp_path, monkeypatch):
     producer.delete_stored_copies(b)
     assert not files[0].exists() and files[1].exists() and files[2].exists()
     assert b["videos"][0]["storage_freed"] and "storage_freed" not in b["videos"][1]
+
+
+def test_ensure_sheet_rebuilds_from_mp4(tmp_path):
+    import subprocess
+    from agents import producer
+    mp4 = tmp_path / "c.mp4"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "color=c=red:s=1080x1920:r=30:d=4",
+                    "-pix_fmt", "yuv420p", str(mp4)], check=True)
+    v = {"video_id": "x", "mp4": str(mp4), "duration": 4.0, "contact_sheet": str(tmp_path / "s" / "x.jpg")}
+    producer.ensure_sheet(v)
+    assert (tmp_path / "s" / "x.jpg").stat().st_size > 0

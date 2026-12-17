@@ -342,8 +342,19 @@ def cleanup_releases(keep_days: int = 10):
 
 
 # ------------------------------------------------------------------ approval email
+def ensure_sheet(v: dict) -> None:
+    """The contact sheet is made on the generate runner; a later run (07:30 email, replacements)
+    rebuilds it from the preview MP4."""
+    if Path(v["contact_sheet"]).exists():
+        return
+    ensure_local(v)
+    qa_inspector.contact_sheet(v["mp4"], float(v["duration"]), v["contact_sheet"])
+
+
 def approval_email(batch: dict, videos: list[dict], replacement: bool = False):
     day = batch["date"]
+    for v in videos:
+        ensure_sheet(v)
     subj = f"[Bounce Breakout] Approve 3 videos for {day} #{batch['batch_id']}" if not replacement else \
         f"[Bounce Breakout] Approve replacement video{'s' if len(videos) > 1 else ''} " \
         f"{' '.join(str(v['number']) for v in videos)} for {day} #{batch['batch_id']}"

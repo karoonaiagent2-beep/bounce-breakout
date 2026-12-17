@@ -6396,6 +6396,124 @@
    "steps": [],
    "status": "ok",
    "finished": "2026-12-17T12:04:13.383771+00:00"
+  },
+  {
+   "kind": "publish",
+   "started": "2026-12-17T12:12:54.414052+00:00",
+   "steps": [
+    {
+     "agent": "publisher[20261217-3]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 48.5,
+     "input": {
+      "video": {
+       "video_id": "20261217-3",
+       "batch_id": "202612173448",
+       "number": 3,
+       "slot_index": 2,
+       "slot_utc": "2026-12-17T12:17:00Z",
+       "slot_hhmm": "12:17",
+       "slot_bkk": "2026-12-17 19:17",
+       "format": "maze_rings",
+       "format_name": "Maze rings",
+       "mechanics": [
+        "moving_walls",
+        "swing"
+       ],
+       "theme": "paper_cut",
+       "rings": 5,
+       "title": "Ball escape: 5 rings with moving walls",
+       "description": "Every bounce is simulated. 5 rings, moving walls, swing, one result.\n185 bounces, 48.2 seconds, 5 rings broken.",
+       "hashtags_youtube": [
+        "#shorts",
+        "#satisfying",
+        "#simulation",
+        "#oddlysatisfying"
+       ],
+       "hashtags_facebook": [
+        "#reels",
+        "#satisfying",
+        "#simulation",
+        "#oddlysatisfying"
+       ],
+       "pinned_comment": "Which ring almost trapped it?",
+       "hook": [
+        "Moving walls in every ring"
+       ],
+       "duration": 55.167,
+       "lufs": -14.1,
+       "true_peak": -1.6,
+       "final_escape_s": 48.2472,
+       "bounces": 185,
+       "fingerprint": "79e6b685f1e5524dc9a753fcfec1028634fdb15d5bf4745382316adf9f0e183b",
+       "melody_fp": "8520583f3c5da27649f16a1f05dd9c77ec047f33a74241f325c0adb4fa0c2ba6",
+       "melody": [
+        68,
+        66,
+        71,
+        73,
+        82,
+        85,
+        83,
+        80,
+        76,
+        78,
+        80,
+        75,
+        "... 4 more"
+       ],
+       "music": {
+        "mode": "aeolian",
+        "tempo": 107,
+        "timbre": "marimba",
+        "root": 56
+       },
+       "seed": 7160085176,
+       "seed_tries": 177,
+       "mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/202612173448/20261217-3.mp4",
+       "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/202612173448/20261217-3_sheet.jpg",
+       "qa": {
+        "duration_55_59": true,
+        "resolution_1080x1920": true,
+        "fps_30": true,
+        "video_h264": true,
+        "audio_aac_stereo_48k": true,
+        "audio_bitrate_192k": true,
+        "loudness_about_-14": true,
+        "true_peak_le_-1": true,
+        "no_black_frames": true,
+        "no_frozen_frames": true,
+        "text_in_safe_zones": true,
+        "file_size_ok": true,
+        "escape_happened": true,
+        "pacing_rules": true,
+        "fingerprint_new": true
+       },
+       "status": "scheduled",
+       "preview_url": "https://github.com/karoonaiagent2-beep/bounce-breakout/releases/download/batch-202612173448/20261217-3.mp4",
+       "approved_at": "2026-12-17T03:11:36.194628+00:00",
+       "youtube_id": "e76On9tkQfY"
+      },
+      "action": "facebook_post"
+     },
+     "output": {
+      "ok": true,
+      "platform": "facebook",
+      "post_id": "1885099342624864",
+      "detail": "published"
+     }
+    },
+    {
+     "agent": "producer",
+     "note": "202612173448: freed storage for 1 clip(s)"
+    }
+   ],
+   "status": "ok",
+   "finished": "2026-12-17T12:13:45.301647+00:00",
+   "posted": [
+    "20261217-3"
+   ]
   }
  ]
 }

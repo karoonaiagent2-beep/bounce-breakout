@@ -3,3 +3,6 @@
 {"date": "2026-12-17", "format": "named_stages", "hook": ["6 stages. Each", "ring has a rule."], "mode": "mixolydian", "palette": 0, "slot": 0, "theme": "sunset_synth", "timbre": "marimba", "video_id": "20261217-1"}
 {"date": "2026-12-17", "format": "boss_ring", "hook": ["Beat the boss ring!"], "mode": "whole_tone", "palette": 1, "slot": 1, "theme": "retro_crt", "timbre": "kalimba", "video_id": "20261217-2"}
 {"date": "2026-12-17", "format": "maze_rings", "hook": ["Moving walls in every ring"], "mode": "aeolian", "palette": 2, "slot": 2, "theme": "paper_cut", "timbre": "marimba", "video_id": "20261217-3"}
+{"date": "2026-12-18", "format": "classic", "hook": ["One ball, 7", "walls, zero help"], "mode": "phrygian", "palette": 2, "slot": 0, "theme": "pastel", "timbre": "soft_square", "video_id": "20261218-1"}
+{"date": "2026-12-18", "format": "gravity_flip", "hook": ["Up is down every 3.1s"], "mode": "dorian", "palette": 1, "slot": 1, "theme": "ink_wash", "timbre": "marimba", "video_id": "20261218-2"}
+{"date": "2026-12-18", "format": "countdown", "hook": ["8 rings. 51s on the clock."], "mode": "mixolydian", "palette": 0, "slot": 2, "theme": "candy", "timbre": "warm_saw", "video_id": "20261218-3"}

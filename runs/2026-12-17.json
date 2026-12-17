@@ -6134,6 +6134,129 @@
    "status": "ok",
    "finished": "2026-12-17T10:34:58.074665+00:00",
    "posted": []
+  },
+  {
+   "kind": "publish",
+   "started": "2026-12-17T11:17:09.465462+00:00",
+   "steps": [
+    {
+     "agent": "publisher[20261217-1]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 39.2,
+     "input": {
+      "video": {
+       "video_id": "20261217-1",
+       "batch_id": "202612173448",
+       "number": 1,
+       "slot_index": 0,
+       "slot_utc": "2026-12-17T11:22:00Z",
+       "slot_hhmm": "11:22",
+       "slot_bkk": "2026-12-17 18:22",
+       "format": "named_stages",
+       "format_name": "Named stages",
+       "mechanics": [
+        "accelerating",
+        "moving_walls",
+        "swing",
+        "tiny_gap"
+       ],
+       "theme": "sunset_synth",
+       "rings": 6,
+       "title": "Named stages: 6 rings, 152 bounces",
+       "description": "An original physics simulation: 6 rings with speed-up, moving walls, swing, tiny gap. The ball is never steered.\nFinal escape after 152 bounces at 50.5s.",
+       "hashtags_youtube": [
+        "#shorts",
+        "#oddlysatisfying",
+        "#satisfying",
+        "#simulation",
+        "#ballescape"
+       ],
+       "hashtags_facebook": [
+        "#reels",
+        "#oddlysatisfying",
+        "#satisfying",
+        "#simulation",
+        "#ballescape"
+       ],
+       "pinned_comment": "Faster rings or tinier gaps next time?",
+       "hook": [
+        "6 stages. Each",
+        "ring has a rule."
+       ],
+       "duration": 56.367,
+       "lufs": -14.1,
+       "true_peak": -1.5,
+       "final_escape_s": 50.4806,
+       "bounces": 152,
+       "fingerprint": "5933aec58280c0329e5d7a40f1763fa2819f7cb220d17457389ed7784a7268ae",
+       "melody_fp": "5c63af16a78ed2b9f3f3433cc48732df0d7677f9bcb655fc39b1f05bdcd4cf73",
+       "melody": [
+        68,
+        75,
+        70,
+        72,
+        75,
+        84,
+        78,
+        78,
+        77,
+        73,
+        72,
+        77,
+        "... 4 more"
+       ],
+       "music": {
+        "mode": "mixolydian",
+        "tempo": 92,
+        "timbre": "marimba",
+        "root": 56
+       },
+       "seed": 7159883076,
+       "seed_tries": 77,
+       "mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/202612173448/20261217-1.mp4",
+       "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/202612173448/20261217-1_sheet.jpg",
+       "qa": {
+        "duration_55_59": true,
+        "resolution_1080x1920": true,
+        "fps_30": true,
+        "video_h264": true,
+        "audio_aac_stereo_48k": true,
+        "audio_bitrate_192k": true,
+        "loudness_about_-14": true,
+        "true_peak_le_-1": true,
+        "no_black_frames": true,
+        "no_frozen_frames": true,
+        "text_in_safe_zones": true,
+        "file_size_ok": true,
+        "escape_happened": true,
+        "pacing_rules": true,
+        "fingerprint_new": true
+       },
+       "status": "scheduled",
+       "preview_url": "https://github.com/karoonaiagent2-beep/bounce-breakout/releases/download/batch-202612173448/20261217-1.mp4",
+       "approved_at": "2026-12-17T03:11:36.194602+00:00",
+       "youtube_id": "yAkloT4OKyc"
+      },
+      "action": "facebook_post"
+     },
+     "output": {
+      "ok": true,
+      "platform": "facebook",
+      "post_id": "1824199788634826",
+      "detail": "published"
+     }
+    },
+    {
+     "agent": "producer",
+     "note": "202612173448: freed storage for 1 clip(s)"
+    }
+   ],
+   "status": "ok",
+   "finished": "2026-12-17T11:17:50.294760+00:00",
+   "posted": [
+    "20261217-1"
+   ]
   }
  ]
 }

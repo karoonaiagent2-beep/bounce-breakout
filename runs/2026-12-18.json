@@ -10929,6 +10929,124 @@
    "posted": [
     "20261218-1"
    ]
+  },
+  {
+   "kind": "publish",
+   "started": "2026-12-18T11:58:17.142985+00:00",
+   "steps": [
+    {
+     "agent": "publisher[20261218-2]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 41.2,
+     "input": {
+      "video": {
+       "video_id": "20261218-2",
+       "batch_id": "20261218952A",
+       "number": 2,
+       "slot_index": 1,
+       "slot_utc": "2026-12-18T11:55:00Z",
+       "slot_hhmm": "11:55",
+       "slot_bkk": "2026-12-18 18:55",
+       "format": "gravity_flip",
+       "format_name": "Gravity flip",
+       "mechanics": [
+        "constant_spin",
+        "tiny_gap"
+       ],
+       "theme": "ink_wash",
+       "rings": 9,
+       "title": "Satisfying escape: 9 spinning rings",
+       "description": "Real-time physics: 9 rings using spin, tiny gap.\nFinal escape after 169 bounces at 50.9s.",
+       "hashtags_youtube": [
+        "#shorts",
+        "#satisfying",
+        "#escape",
+        "#marblerace"
+       ],
+       "hashtags_facebook": [
+        "#reels",
+        "#satisfying",
+        "#escape",
+        "#marblerace"
+       ],
+       "pinned_comment": "How many bounces did you guess?",
+       "hook": [
+        "Up is down every 3.1s"
+       ],
+       "duration": 56.3,
+       "lufs": -14.2,
+       "true_peak": -1.7,
+       "final_escape_s": 50.9028,
+       "bounces": 169,
+       "fingerprint": "79ac762f2b538feaf6f93daaa59d58e559f12d8b06a0873daecfd659a17ef95d",
+       "melody_fp": "c47b341d3181f98f5660d67848f17b5bcd50c84480f1a120c427b8437c1114ab",
+       "melody": [
+        80,
+        78,
+        73,
+        80,
+        90,
+        92,
+        83,
+        87,
+        82,
+        82,
+        78,
+        80,
+        "... 4 more"
+       ],
+       "music": {
+        "mode": "dorian",
+        "tempo": 120,
+        "timbre": "marimba",
+        "root": 56
+       },
+       "seed": 2602887632,
+       "seed_tries": 633,
+       "mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261218952A/20261218-2.mp4",
+       "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261218952A/20261218-2_sheet.jpg",
+       "qa": {
+        "duration_55_59": true,
+        "resolution_1080x1920": true,
+        "fps_30": true,
+        "video_h264": true,
+        "audio_aac_stereo_48k": true,
+        "audio_bitrate_192k": true,
+        "loudness_about_-14": true,
+        "true_peak_le_-1": true,
+        "no_black_frames": true,
+        "no_frozen_frames": true,
+        "text_in_safe_zones": true,
+        "file_size_ok": true,
+        "escape_happened": true,
+        "pacing_rules": true,
+        "fingerprint_new": true
+       },
+       "status": "scheduled",
+       "preview_url": "https://github.com/karoonaiagent2-beep/bounce-breakout/releases/download/batch-20261218952A/20261218-2.mp4",
+       "approved_at": "2026-12-18T02:25:12.300398+00:00",
+       "youtube_id": "5dUmBV4GhH8"
+      },
+      "action": "facebook_post"
+     },
+     "output": {
+      "ok": true,
+      "platform": "facebook",
+      "post_id": "1179214951188813",
+      "detail": "published"
+     }
+    },
+    {
+     "agent": "producer",
+     "note": "20261218952A: freed storage for 1 clip(s)"
+    }
+   ],
+   "status": "ok",
+   "finished": "2026-12-18T11:59:00.523364+00:00",
+   "posted": [
+    "20261218-2"
+   ]
   }
  ]
 }

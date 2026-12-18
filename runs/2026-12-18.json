@@ -11054,6 +11054,128 @@
    "steps": [],
    "status": "ok",
    "finished": "2026-12-18T12:10:36.945534+00:00"
+  },
+  {
+   "kind": "publish",
+   "started": "2026-12-18T12:13:55.781297+00:00",
+   "steps": [
+    {
+     "agent": "publisher[20261218-3]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 41.1,
+     "input": {
+      "video": {
+       "video_id": "20261218-3",
+       "batch_id": "20261218952A",
+       "number": 3,
+       "slot_index": 2,
+       "slot_utc": "2026-12-18T12:17:00Z",
+       "slot_hhmm": "12:17",
+       "slot_bkk": "2026-12-18 19:17",
+       "format": "countdown",
+       "format_name": "Countdown",
+       "mechanics": [
+        "accelerating",
+        "bouncy_sticky",
+        "reverse_every",
+        "ring_hp"
+       ],
+       "theme": "candy",
+       "rings": 8,
+       "title": "Ball escape: 8 rings with speed-up",
+       "description": "An original physics simulation: 8 rings with speed-up, bouncy vs sticky, reverse, hit points. The ball is never steered.\n199 bounces, 50.5 seconds, 8 rings broken.",
+       "hashtags_youtube": [
+        "#shorts",
+        "#ballescape",
+        "#satisfying",
+        "#physics",
+        "#bouncingball"
+       ],
+       "hashtags_facebook": [
+        "#reels",
+        "#ballescape",
+        "#satisfying",
+        "#physics",
+        "#bouncingball"
+       ],
+       "pinned_comment": "Would you add gravity flips to this one?",
+       "hook": [
+        "8 rings. 51s on the clock."
+       ],
+       "duration": 56.667,
+       "lufs": -14.1,
+       "true_peak": -1.6,
+       "final_escape_s": 50.4556,
+       "bounces": 199,
+       "fingerprint": "f9d65ad27e733cc4b94d300ef5a19a2be1b8ce5493cb8e8b6a38d257e6c81bbf",
+       "melody_fp": "4d22d7080969bdf96bc88c8066fa2ef5348c3b67308d73d1c1adea09da5f7b25",
+       "melody": [
+        75,
+        80,
+        82,
+        85,
+        80,
+        84,
+        82,
+        89,
+        78,
+        80,
+        85,
+        89,
+        "... 4 more"
+       ],
+       "music": {
+        "mode": "mixolydian",
+        "tempo": 121,
+        "timbre": "warm_saw",
+        "root": 56
+       },
+       "seed": 2579657061,
+       "seed_tries": 62,
+       "mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261218952A/20261218-3.mp4",
+       "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261218952A/20261218-3_sheet.jpg",
+       "qa": {
+        "duration_55_59": true,
+        "resolution_1080x1920": true,
+        "fps_30": true,
+        "video_h264": true,
+        "audio_aac_stereo_48k": true,
+        "audio_bitrate_192k": true,
+        "loudness_about_-14": true,
+        "true_peak_le_-1": true,
+        "no_black_frames": true,
+        "no_frozen_frames": true,
+        "text_in_safe_zones": true,
+        "file_size_ok": true,
+        "escape_happened": true,
+        "pacing_rules": true,
+        "fingerprint_new": true
+       },
+       "status": "scheduled",
+       "preview_url": "https://github.com/karoonaiagent2-beep/bounce-breakout/releases/download/batch-20261218952A/20261218-3.mp4",
+       "approved_at": "2026-12-18T02:25:12.300405+00:00",
+       "youtube_id": "WQaqn1ZeGf4"
+      },
+      "action": "facebook_post"
+     },
+     "output": {
+      "ok": true,
+      "platform": "facebook",
+      "post_id": "2438108367005685",
+      "detail": "published"
+     }
+    },
+    {
+     "agent": "producer",
+     "note": "20261218952A: freed storage for 1 clip(s)"
+    }
+   ],
+   "status": "ok",
+   "finished": "2026-12-18T12:14:40.614990+00:00",
+   "posted": [
+    "20261218-3"
+   ]
   }
  ]
 }

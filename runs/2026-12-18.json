@@ -10810,6 +10810,125 @@
    "status": "ok",
    "finished": "2026-12-18T11:16:31.131799+00:00",
    "posted": []
+  },
+  {
+   "kind": "publish",
+   "started": "2026-12-18T11:29:37.943688+00:00",
+   "steps": [
+    {
+     "agent": "publisher[20261218-1]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 38.4,
+     "input": {
+      "video": {
+       "video_id": "20261218-1",
+       "batch_id": "20261218952A",
+       "number": 1,
+       "slot_index": 0,
+       "slot_utc": "2026-12-18T11:22:00Z",
+       "slot_hhmm": "11:22",
+       "slot_bkk": "2026-12-18 18:22",
+       "format": "classic",
+       "format_name": "Classic escape",
+       "mechanics": [
+        "ball_splits",
+        "constant_spin",
+        "gravity_per_ring",
+        "turbo_spin"
+       ],
+       "theme": "pastel",
+       "rings": 7,
+       "title": "Classic escape: ball split + spin",
+       "description": "Every bounce is simulated. 7 rings, ball split, spin, gravity shift, turbo spin, one result.\n583 bounces, 48.9 seconds, 7 rings broken.",
+       "hashtags_youtube": [
+        "#shorts",
+        "#bouncingball",
+        "#oddlysatisfying"
+       ],
+       "hashtags_facebook": [
+        "#reels",
+        "#bouncingball",
+        "#oddlysatisfying"
+       ],
+       "pinned_comment": "Would you add gravity flips to this one?",
+       "hook": [
+        "One ball, 7",
+        "walls, zero help"
+       ],
+       "duration": 55.3,
+       "lufs": -14.0,
+       "true_peak": -1.9,
+       "final_escape_s": 48.9361,
+       "bounces": 583,
+       "fingerprint": "23ceb2bef31ab697e9b4030efa2659977974cd5e7543c59c6b9777f5e76935f5",
+       "melody_fp": "141fb821f29033fa5426ddad524d51038e5d37e84c9b8de28cf0215361d58757",
+       "melody": [
+        75,
+        78,
+        75,
+        70,
+        83,
+        90,
+        80,
+        82,
+        80,
+        83,
+        83,
+        75,
+        "... 4 more"
+       ],
+       "music": {
+        "mode": "phrygian",
+        "tempo": 109,
+        "timbre": "soft_square",
+        "root": 63
+       },
+       "seed": 2571678167,
+       "seed_tries": 168,
+       "mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261218952A/20261218-1.mp4",
+       "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261218952A/20261218-1_sheet.jpg",
+       "qa": {
+        "duration_55_59": true,
+        "resolution_1080x1920": true,
+        "fps_30": true,
+        "video_h264": true,
+        "audio_aac_stereo_48k": true,
+        "audio_bitrate_192k": true,
+        "loudness_about_-14": true,
+        "true_peak_le_-1": true,
+        "no_black_frames": true,
+        "no_frozen_frames": true,
+        "text_in_safe_zones": true,
+        "file_size_ok": true,
+        "escape_happened": true,
+        "pacing_rules": true,
+        "fingerprint_new": true
+       },
+       "status": "scheduled",
+       "preview_url": "https://github.com/karoonaiagent2-beep/bounce-breakout/releases/download/batch-20261218952A/20261218-1.mp4",
+       "approved_at": "2026-12-18T02:25:12.300371+00:00",
+       "youtube_id": "M5qe33InLzE"
+      },
+      "action": "facebook_post"
+     },
+     "output": {
+      "ok": true,
+      "platform": "facebook",
+      "post_id": "1729559688873538",
+      "detail": "published"
+     }
+    },
+    {
+     "agent": "producer",
+     "note": "20261218952A: freed storage for 1 clip(s)"
+    }
+   ],
+   "status": "ok",
+   "finished": "2026-12-18T11:30:17.964000+00:00",
+   "posted": [
+    "20261218-1"
+   ]
   }
  ]
 }

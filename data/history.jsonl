@@ -6,3 +6,6 @@
 {"date": "2026-12-18", "format": "classic", "hook": ["One ball, 7", "walls, zero help"], "mode": "phrygian", "palette": 2, "slot": 0, "theme": "pastel", "timbre": "soft_square", "video_id": "20261218-1"}
 {"date": "2026-12-18", "format": "gravity_flip", "hook": ["Up is down every 3.1s"], "mode": "dorian", "palette": 1, "slot": 1, "theme": "ink_wash", "timbre": "marimba", "video_id": "20261218-2"}
 {"date": "2026-12-18", "format": "countdown", "hook": ["8 rings. 51s on the clock."], "mode": "mixolydian", "palette": 0, "slot": 2, "theme": "candy", "timbre": "warm_saw", "video_id": "20261218-3"}
+{"date": "2026-12-19", "format": "maze_rings", "hook": ["A maze made of 8 rings"], "mode": "whole_tone", "palette": 1, "slot": 0, "theme": "space", "timbre": "marimba", "video_id": "20261219-1"}
+{"date": "2026-12-19", "format": "gravity_flip", "hook": ["Escape with", "flipping gravity"], "mode": "harmonic_minor", "palette": 1, "slot": 1, "theme": "sunset_synth", "timbre": "soft_square", "video_id": "20261219-2"}
+{"date": "2026-12-19", "format": "classic", "hook": ["How long to break 9 rings?"], "mode": "aeolian", "palette": 0, "slot": 2, "theme": "chalkboard", "timbre": "pluck", "video_id": "20261219-3"}

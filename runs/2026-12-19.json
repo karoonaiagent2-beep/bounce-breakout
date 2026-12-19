@@ -7970,6 +7970,128 @@
    "steps": [],
    "status": "ok",
    "finished": "2026-12-19T12:16:03.984045+00:00"
+  },
+  {
+   "kind": "publish",
+   "started": "2026-12-19T12:19:03.586638+00:00",
+   "steps": [
+    {
+     "agent": "publisher[20261219-3]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 38.7,
+     "input": {
+      "video": {
+       "video_id": "20261219-3",
+       "batch_id": "20261219CEF8",
+       "number": 3,
+       "slot_index": 2,
+       "slot_utc": "2026-12-19T12:17:00Z",
+       "slot_hhmm": "12:17",
+       "slot_bkk": "2026-12-19 19:17",
+       "format": "classic",
+       "format_name": "Classic escape",
+       "mechanics": [
+        "constant_spin",
+        "gravity_per_ring",
+        "reverse_every",
+        "triple_gaps"
+       ],
+       "theme": "chalkboard",
+       "rings": 9,
+       "title": "Classic escape with spin rings",
+       "description": "An original physics simulation: 9 rings with spin, gravity shift, reverse, triple gaps. The ball is never steered.\nIt took 169 bounces and 49.2 seconds.",
+       "hashtags_youtube": [
+        "#shorts",
+        "#oddlysatisfying",
+        "#simulation",
+        "#ballescape",
+        "#physics"
+       ],
+       "hashtags_facebook": [
+        "#reels",
+        "#oddlysatisfying",
+        "#simulation",
+        "#ballescape",
+        "#physics"
+       ],
+       "pinned_comment": "Would you add gravity flips to this one?",
+       "hook": [
+        "How long to break 9 rings?"
+       ],
+       "duration": 55.4,
+       "lufs": -14.2,
+       "true_peak": -1.1,
+       "final_escape_s": 49.1833,
+       "bounces": 169,
+       "fingerprint": "375dc5cfe34d729c07252d934ff0dce399c31677a59dba6c8ce3feee5147c45f",
+       "melody_fp": "170d05ea171667418138a28ab321ed2bed75f6b73bc5235c1947c4aa8007f12f",
+       "melody": [
+        74,
+        73,
+        74,
+        76,
+        76,
+        71,
+        69,
+        74,
+        76,
+        83,
+        83,
+        78,
+        "... 4 more"
+       ],
+       "music": {
+        "mode": "aeolian",
+        "tempo": 121,
+        "timbre": "pluck",
+        "root": 59
+       },
+       "seed": 2391345917,
+       "seed_tries": 1918,
+       "mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261219CEF8/20261219-3.mp4",
+       "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261219CEF8/20261219-3_sheet.jpg",
+       "qa": {
+        "duration_55_59": true,
+        "resolution_1080x1920": true,
+        "fps_30": true,
+        "video_h264": true,
+        "audio_aac_stereo_48k": true,
+        "audio_bitrate_192k": true,
+        "loudness_about_-14": true,
+        "true_peak_le_-1": true,
+        "no_black_frames": true,
+        "no_frozen_frames": true,
+        "text_in_safe_zones": true,
+        "file_size_ok": true,
+        "escape_happened": true,
+        "pacing_rules": true,
+        "fingerprint_new": true
+       },
+       "status": "scheduled",
+       "preview_url": "https://github.com/karoonaiagent2-beep/bounce-breakout/releases/download/batch-20261219CEF8/20261219-3.mp4",
+       "approved_at": "2026-12-19T08:07:14.706739+00:00",
+       "youtube_id": "L97RWd8039A"
+      },
+      "action": "facebook_post"
+     },
+     "output": {
+      "ok": true,
+      "platform": "facebook",
+      "post_id": "1207159778659445",
+      "detail": "published"
+     }
+    },
+    {
+     "agent": "producer",
+     "note": "20261219CEF8: freed storage for 1 clip(s)"
+    }
+   ],
+   "status": "ok",
+   "finished": "2026-12-19T12:19:44.974937+00:00",
+   "posted": [
+    "20261219-3"
+   ]
   }
  ]
 }

@@ -7708,6 +7708,127 @@
    "steps": [],
    "status": "ok",
    "finished": "2026-12-19T11:13:01.378390+00:00"
+  },
+  {
+   "kind": "publish",
+   "started": "2026-12-19T11:24:03.617040+00:00",
+   "steps": [
+    {
+     "agent": "publisher[20261219-1]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 38.6,
+     "input": {
+      "video": {
+       "video_id": "20261219-1",
+       "batch_id": "20261219CEF8",
+       "number": 1,
+       "slot_index": 0,
+       "slot_utc": "2026-12-19T11:22:00Z",
+       "slot_hhmm": "11:22",
+       "slot_bkk": "2026-12-19 18:22",
+       "format": "maze_rings",
+       "format_name": "Maze rings",
+       "mechanics": [
+        "accelerating",
+        "blink",
+        "constant_spin",
+        "moving_walls",
+        "triple_gaps"
+       ],
+       "theme": "space",
+       "rings": 8,
+       "title": "8 rings vs 1 ball: Maze rings",
+       "description": "Real-time physics: 8 rings using speed-up, blink, spin, moving walls, triple gaps.\nTime: 48.7s. Bounces: 158.",
+       "hashtags_youtube": [
+        "#shorts",
+        "#ballescape",
+        "#asmr",
+        "#escape"
+       ],
+       "hashtags_facebook": [
+        "#reels",
+        "#ballescape",
+        "#asmr",
+        "#escape"
+       ],
+       "pinned_comment": "Faster rings or tinier gaps next time?",
+       "hook": [
+        "A maze made of 8 rings"
+       ],
+       "duration": 55.367,
+       "lufs": -14.2,
+       "true_peak": -1.6,
+       "final_escape_s": 48.6944,
+       "bounces": 158,
+       "fingerprint": "fb99190f7bc6d99313da0c8e115602f3fa753965b5e6d0c833e23b1eba7dea35",
+       "melody_fp": "c74c6603a73e6875f7dea07e770bc9645e10e958f8ce2ed3eb1a83552bb8e77d",
+       "melody": [
+        69,
+        71,
+        69,
+        75,
+        77,
+        71,
+        83,
+        79,
+        79,
+        81,
+        79,
+        81,
+        "... 4 more"
+       ],
+       "music": {
+        "mode": "whole_tone",
+        "tempo": 125,
+        "timbre": "marimba",
+        "root": 57
+       },
+       "seed": 2391142213,
+       "seed_tries": 214,
+       "mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261219CEF8/20261219-1.mp4",
+       "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261219CEF8/20261219-1_sheet.jpg",
+       "qa": {
+        "duration_55_59": true,
+        "resolution_1080x1920": true,
+        "fps_30": true,
+        "video_h264": true,
+        "audio_aac_stereo_48k": true,
+        "audio_bitrate_192k": true,
+        "loudness_about_-14": true,
+        "true_peak_le_-1": true,
+        "no_black_frames": true,
+        "no_frozen_frames": true,
+        "text_in_safe_zones": true,
+        "file_size_ok": true,
+        "escape_happened": true,
+        "pacing_rules": true,
+        "fingerprint_new": true
+       },
+       "status": "scheduled",
+       "preview_url": "https://github.com/karoonaiagent2-beep/bounce-breakout/releases/download/batch-20261219CEF8/20261219-1.mp4",
+       "approved_at": "2026-12-19T08:07:14.706684+00:00",
+       "youtube_id": "4UbzsWVBXNU"
+      },
+      "action": "facebook_post"
+     },
+     "output": {
+      "ok": true,
+      "platform": "facebook",
+      "post_id": "1814274339833161",
+      "detail": "published"
+     }
+    },
+    {
+     "agent": "producer",
+     "note": "20261219CEF8: freed storage for 1 clip(s)"
+    }
+   ],
+   "status": "ok",
+   "finished": "2026-12-19T11:24:44.955567+00:00",
+   "posted": [
+    "20261219-1"
+   ]
   }
  ]
 }

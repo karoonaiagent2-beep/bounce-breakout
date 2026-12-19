@@ -7836,6 +7836,125 @@
    "steps": [],
    "status": "ok",
    "finished": "2026-12-19T11:44:38.424358+00:00"
+  },
+  {
+   "kind": "publish",
+   "started": "2026-12-19T11:52:23.504856+00:00",
+   "steps": [
+    {
+     "agent": "publisher[20261219-2]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 38.5,
+     "input": {
+      "video": {
+       "video_id": "20261219-2",
+       "batch_id": "20261219CEF8",
+       "number": 2,
+       "slot_index": 1,
+       "slot_utc": "2026-12-19T11:55:00Z",
+       "slot_hhmm": "11:55",
+       "slot_bkk": "2026-12-19 18:55",
+       "format": "gravity_flip",
+       "format_name": "Gravity flip",
+       "mechanics": [
+        "blink",
+        "swing"
+       ],
+       "theme": "sunset_synth",
+       "rings": 6,
+       "title": "6 rings vs 1 ball: Gravity flip",
+       "description": "Real-time physics: 6 rings using blink, swing.\nTime: 49.0s. Bounces: 175.",
+       "hashtags_youtube": [
+        "#shorts",
+        "#physics",
+        "#asmr",
+        "#physicssimulation"
+       ],
+       "hashtags_facebook": [
+        "#reels",
+        "#physics",
+        "#asmr",
+        "#physicssimulation"
+       ],
+       "pinned_comment": "Did you call it before the end?",
+       "hook": [
+        "Escape with",
+        "flipping gravity"
+       ],
+       "duration": 55.567,
+       "lufs": -14.1,
+       "true_peak": -1.6,
+       "final_escape_s": 48.9722,
+       "bounces": 175,
+       "fingerprint": "61122f0229446e81128104c1f8d68f3c75bedd305abefaa80e6f6aa78d6d9a65",
+       "melody_fp": "0b40e9fd43344c95152c1ee8680cabacb79edb1e2ad26b0e66ff2c524f18289f",
+       "melody": [
+        69,
+        76,
+        68,
+        72,
+        76,
+        69,
+        77,
+        72,
+        81,
+        84,
+        80,
+        77,
+        "... 4 more"
+       ],
+       "music": {
+        "mode": "harmonic_minor",
+        "tempo": 93,
+        "timbre": "soft_square",
+        "root": 57
+       },
+       "seed": 2391243024,
+       "seed_tries": 25,
+       "mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261219CEF8/20261219-2.mp4",
+       "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261219CEF8/20261219-2_sheet.jpg",
+       "qa": {
+        "duration_55_59": true,
+        "resolution_1080x1920": true,
+        "fps_30": true,
+        "video_h264": true,
+        "audio_aac_stereo_48k": true,
+        "audio_bitrate_192k": true,
+        "loudness_about_-14": true,
+        "true_peak_le_-1": true,
+        "no_black_frames": true,
+        "no_frozen_frames": true,
+        "text_in_safe_zones": true,
+        "file_size_ok": true,
+        "escape_happened": true,
+        "pacing_rules": true,
+        "fingerprint_new": true
+       },
+       "status": "scheduled",
+       "preview_url": "https://github.com/karoonaiagent2-beep/bounce-breakout/releases/download/batch-20261219CEF8/20261219-2.mp4",
+       "approved_at": "2026-12-19T08:07:14.706728+00:00",
+       "youtube_id": "JyDuLyviWUo"
+      },
+      "action": "facebook_post"
+     },
+     "output": {
+      "ok": true,
+      "platform": "facebook",
+      "post_id": "1703431311447020",
+      "detail": "published"
+     }
+    },
+    {
+     "agent": "producer",
+     "note": "20261219CEF8: freed storage for 1 clip(s)"
+    }
+   ],
+   "status": "ok",
+   "finished": "2026-12-19T11:53:03.895281+00:00",
+   "posted": [
+    "20261219-2"
+   ]
   }
  ]
 }

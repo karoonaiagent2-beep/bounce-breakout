@@ -9,3 +9,6 @@
 {"date": "2026-12-19", "format": "maze_rings", "hook": ["A maze made of 8 rings"], "mode": "whole_tone", "palette": 1, "slot": 0, "theme": "space", "timbre": "marimba", "video_id": "20261219-1"}
 {"date": "2026-12-19", "format": "gravity_flip", "hook": ["Escape with", "flipping gravity"], "mode": "harmonic_minor", "palette": 1, "slot": 1, "theme": "sunset_synth", "timbre": "soft_square", "video_id": "20261219-2"}
 {"date": "2026-12-19", "format": "classic", "hook": ["How long to break 9 rings?"], "mode": "aeolian", "palette": 0, "slot": 2, "theme": "chalkboard", "timbre": "pluck", "video_id": "20261219-3"}
+{"date": "2026-12-20", "format": "boss_ring", "hook": ["Final ring: 15 HP boss"], "mode": "aeolian", "palette": 0, "slot": 0, "theme": "ink_wash", "timbre": "chip_pulse", "video_id": "20261220-1"}
+{"date": "2026-12-20", "format": "chain_reaction", "hook": ["Chain reaction: 9 rings"], "mode": "minor_pent", "palette": 0, "slot": 1, "theme": "paper_cut", "timbre": "fm_bell", "video_id": "20261220-2"}
+{"date": "2026-12-20", "format": "shrinking_arena", "hook": ["Less room every second"], "mode": "minor_pent", "palette": 0, "slot": 2, "theme": "glass", "timbre": "soft_square", "video_id": "20261220-3"}

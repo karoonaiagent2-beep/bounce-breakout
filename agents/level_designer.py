@@ -10,7 +10,7 @@ from multiprocessing import Pool
 
 from agents.contracts import append_jsonl, data_dir, load_lib, read_jsonl
 from engine.fingerprint import cosine, features, fingerprint
-from engine.physics import Sim
+from engine.physics import new_sim
 
 NAME = "level_designer"
 INPUT = {"date": "str", "format": "str", "seed": "int", "avoid_mechanic_sets": "?list", "attempt": "?int"}
@@ -58,9 +58,66 @@ def _swing_speed(law):  # swing has no constant speed; record peak speed for the
     return law
 
 
+def build_crowd(fmt_key: str, fmt: dict, rng: random.Random, avoid_sets: set) -> dict:
+    """Overflow / Saw vs split: solid rings with hit points, one ball that splits on every hit."""
+    n = rng.randint(*fmt["rings"])
+    for _ in range(50):
+        mechs = ["ball_splits", "ring_hp"] + rng.sample(LAW_MECHS, rng.randint(1, 2))
+        if fmt.get("saws"):
+            mechs.append("saw")
+        if tuple(sorted(set(mechs))) not in avoid_sets:
+            break
+    mechs = list(dict.fromkeys(mechs))
+    law_mechs = [m for m in mechs if m in LAW_MECHS]
+    r_in = rng.uniform(140, 175)
+    r_out = rng.uniform(380, 410)
+    thick = round(rng.uniform(10, 15), 1)
+    rings = []
+    for i in range(n):
+        R = r_in + i * (r_out - r_in) / (n - 1)
+        m = law_mechs[i % len(law_mechs)]
+        law = _swing_speed(_law(m, rng))
+        if i % 2 and rng.random() < 0.6:
+            law["dir"] = -law["dir"]
+        rings.append({"radius": round(R, 1), "thickness": thick, "gaps": [], "law": law,
+                      "mechanic": "ring_hp", "label": "", "hp": None})
+    g_mag = rng.uniform(550, 900)
+    g_dir = math.pi / 2 + rng.uniform(-0.35, 0.35)
+    level = {
+        "format": fmt_key,
+        "crowd": True,
+        "sim_seed": rng.randrange(1, 10 ** 9),
+        "mechanics": sorted(mechs),
+        "rings": rings,
+        "balls": {"count": 1, "radius": round(rng.uniform(5.5, 7.0), 1), "restitution": 1.0},
+        "colors": 6,
+        "gravity": [round(g_mag * math.cos(g_dir), 1), round(g_mag * math.sin(g_dir), 1)],
+        "arena": {"shape": rng.choice(["circle", "circle", "square"]), "size": 450},
+        "win": fmt["win"],
+        "break_on_cross": True,
+        "spawn_on_escape": False,
+        "split_on_escape": False,
+        "spiral": False,
+        "vmin": round(rng.uniform(120, 200)),
+        "vmax": round(rng.uniform(1150, 1400)),
+        "friction": round(rng.uniform(0.05, 0.12), 3),
+    }
+    if fmt.get("saws"):
+        k = rng.choice([1, 1, 2])
+        ph = rng.uniform(0, TAU)
+        level["saws"] = [{"orbit": round(rng.uniform(0.35, 0.55), 2), "phase": round(ph + j * math.pi, 3),
+                          "speed": round(rng.uniform(0.6, 1.3) * rng.choice([-1, 1]), 2),
+                          "radius": round(rng.uniform(32, 46) / k ** 0.3, 1), "spin": round(rng.uniform(5, 9), 1)}
+                         for j in range(k)]
+        level["saw_start"] = round(rng.uniform(3.0, 5.0), 1)
+    return level
+
+
 def build(fmt_key: str, rng: random.Random, avoid_sets: set) -> dict:
     formats = load_lib("formats.json")
     fmt = formats[fmt_key]
+    if fmt.get("crowd"):
+        return build_crowd(fmt_key, fmt, rng, avoid_sets)
     lo, hi = fmt["rings"]
     n = rng.randint(lo, hi)
     pool = COMPAT.get(fmt_key, LAW_MECHS + GAP_MECHS + GLOBAL_MECHS)
@@ -210,7 +267,7 @@ def build(fmt_key: str, rng: random.Random, avoid_sets: set) -> dict:
 # ------------------------------------------------------------------ tuning
 def _probe(args):
     level, seed = args
-    sim = Sim(level, seed)
+    sim = new_sim(level, seed)
     sim.run(62.0)
     out, last = {}, 0.0
     for ev in sim.events:
@@ -301,8 +358,14 @@ def run(inp: dict) -> dict:
     last_reason = ""
     for attempt in range(25):
         level = build(inp["format"], rng, avoid)
-        tune(level)
-        if level.pop("_tune_error") > 0.8 and attempt < 6:
+        if level.get("crowd"):
+            from engine.crowd import solve_hp
+            if not solve_hp(level):     # crowd died out (saw) or a ring was never reached: new design
+                last_reason = "crowd run could not reach every ring"
+                continue
+        else:
+            tune(level)
+        if level.pop("_tune_error", 0.0) > 0.8 and attempt < 6:
             last_reason = "tuning did not converge"
             continue
         fp = fingerprint(level)

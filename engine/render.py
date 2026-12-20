@@ -276,9 +276,61 @@ class Renderer:
         if hp_left is not None and ring.get("hp"):
             x, y = CX, CY - r_now - width / 2 - 6
             if y > 70:
-                self.text(f"{max(0, hp_left)}", x, y, 30 if not ring.get("label") == "BOSS" else 40, rgb=col)
+                self.text(f"{max(0, hp_left):,}", x, y, 30 if not ring.get("label") == "BOSS" else 40, rgb=col)
+
+    def draw_crowd(self, fr):
+        """Thousands of balls: one path per colour, no trails."""
+        c = self.ctx
+        r = self.level["balls"]["radius"]
+        xy, col = fr["crowd"]
+        dark = self.art.get("ball_dark")
+        for k in range(len(self.ball_cols)):
+            pts = xy[col == k]
+            if not len(pts):
+                continue
+            rgb = self.ball_cols[k]
+            c.new_path()
+            for x, y in pts:
+                c.new_sub_path(); c.arc(CX + x, CY + y, r, 0, TAU)
+            c.set_source_rgb(*rgb); c.fill_preserve()
+            c.set_source_rgba(*((1, 1, 1) if dark else (0, 0, 0)), 0.28); c.set_line_width(1.2); c.stroke()
+            c.new_path()
+            for x, y in pts:
+                c.new_sub_path(); c.arc(CX + x - r * 0.3, CY + y - r * 0.3, r * 0.32, 0, TAU)
+            c.set_source_rgba(1, 1, 1, 0.5); c.fill()
+            if self.glow > 0:
+                g = self.gctx
+                g.new_path()
+                for x, y in pts:
+                    g.new_sub_path(); g.arc((CX + x) / 4, (CY + y) / 4, r / 4 * 1.5, 0, TAU)
+                g.set_source_rgba(*rgb, 0.7); g.fill()
+
+    def draw_saws(self, fr, t):
+        c = self.ctx
+        armed = t >= self.level.get("saw_start", 4.0)
+        metal = (0.80, 0.82, 0.86)
+        for (x, y, sr, spin) in fr.get("saws", []):
+            c.save(); c.translate(CX + x, CY + y); c.rotate(spin)
+            teeth = 14
+            c.new_path()
+            for k in range(teeth * 2):
+                a = k * math.pi / teeth
+                rr = sr if k % 2 == 0 else sr * 0.78
+                c.line_to(rr * math.cos(a), rr * math.sin(a))
+            c.close_path()
+            c.set_source_rgba(*metal, 1.0 if armed else 0.45); c.fill_preserve()
+            c.set_source_rgba(0.15, 0.15, 0.18, 0.9); c.set_line_width(2); c.stroke()
+            c.arc(0, 0, sr * 0.42, 0, TAU); c.set_source_rgba(*self.accent, 0.9 if armed else 0.4); c.fill()
+            c.arc(0, 0, sr * 0.14, 0, TAU); c.set_source_rgb(0.1, 0.1, 0.12); c.fill()
+            c.restore()
+            if self.glow > 0 and armed:
+                g = self.gctx
+                g.arc((CX + x) / 4, (CY + y) / 4, sr / 4 * 1.3, 0, TAU)
+                g.set_source_rgba(1.0, 0.25, 0.2, 0.5); g.fill()
 
     def draw_balls(self, fr):
+        if "crowd" in fr:
+            return self.draw_crowd(fr)
         c = self.ctx
         r = self.level["balls"]["radius"]
         alive = set()
@@ -402,10 +454,26 @@ class Renderer:
         col_w = (BAND_W - 2 * MARGIN) / 3
         labels = [("RINGS LEFT" if self.level.get("break_on_cross", True) else "RINGS PASSED", f"{left if self.level.get('break_on_cross', True) else esc}/{n}"),
                   ("BOUNCES", f"{(fr['bounces'] if t <= self.final_t else self.result['bounces']):,}"), ("TIME", f"{min(t, self.final_t):.1f}s")]
+        # ball counter whenever the number of balls can change (crowd, chain reaction, splits)
+        count = fr["count"] if "count" in fr else len(fr["balls"])
+        killed = fr.get("killed", 0)
+        if t > self.final_t:   # freeze at the moment the last ring broke, like the outro says
+            count = self.result.get("balls_end", count)
+            killed = self.result.get("killed", killed)
+        if self.level.get("crowd") or self.level.get("spawn_on_escape") or self.level.get("split_on_escape"):
+            labels[1] = ("BALLS", f"{count:,}")
+            if self.level.get("saws"):
+                labels[2] = ("SAWED", f"{killed:,}")
+        if count != getattr(self, "_last_count", count):
+            self._count_pop = t
+        self._last_count = count
         for j, (lab, val) in enumerate(labels):
             x = BAND_L + MARGIN + col_w * (j + 0.5)
             self.text(lab, x, yb, 28, alpha=0.85)
-            self.text(val, x, yb + 64, 58, glow=True)
+            pop = 1.0
+            if lab == "BALLS":
+                pop = 1 + 0.18 * max(0.0, 1 - (t - getattr(self, "_count_pop", -9)) / 0.25)
+            self.text(val, x, yb + 64, self.fit_size(val, 58 * pop, col_w - 8), glow=True)
         if fmt == "guess_winner" and t < 3.5:
             a = 1.0 if t < 3.0 else (3.5 - t) / 0.5
             c = self.ctx
@@ -448,7 +516,7 @@ class Renderer:
             return
         a = min(1.0, dt / 0.4)
         c = self.ctx
-        c.set_source_rgba(0, 0, 0, 0.5 * a)
+        c.set_source_rgba(0, 0, 0, (0.72 if self.level.get("crowd") else 0.5) * a)   # crowds are busy: darker
         c.rectangle(0, 0, W, H); c.fill()
         # confetti (behind the text)
         if not self.confetti:
@@ -503,6 +571,8 @@ class Renderer:
             self.draw_ring(i, st, t)
         self.step_fx(1 / FPS)
         self.draw_balls(fr)
+        if fr.get("saws"):
+            self.draw_saws(fr, t)
         c.restore()
         if self.glow > 0:
             self.gctx.restore()

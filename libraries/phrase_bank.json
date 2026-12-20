@@ -72,6 +72,20 @@
    "{n} rings + a boss with {hp} HP",
    "Can it break the boss ring?",
    "Boss fight: {hp} hits to win"
+  ],
+  "overflow": [
+   "Every hit splits a ball. Will it overflow?",
+   "1 ball. Every hit makes 2.",
+   "Will it break all {n} rings?",
+   "Every bounce splits it in two",
+   "How many balls by the end?"
+  ],
+  "saw_split": [
+   "Splits on every hit. The saw eats them.",
+   "Split vs saw: who wins?",
+   "Can they outgrow the saw?",
+   "{n} rings, 1 ball, {saws} hungry saw(s)",
+   "Splitting faster than the saw?"
   ]
  },
  "title_templates": [
@@ -161,7 +175,8 @@
   "moving_walls": "walled",
   "bouncy_sticky": "sticky",
   "gravity_per_ring": "gravity-shifting",
-  "ring_hp": "armored"
+  "ring_hp": "armored",
+  "saw": "saw-guarded"
  },
  "mech_name": {
   "constant_spin": "spin",
@@ -178,6 +193,43 @@
   "bouncy_sticky": "bouncy vs sticky",
   "gravity_per_ring": "gravity shift",
   "ball_splits": "ball split",
-  "ring_hp": "hit points"
- }
+  "ring_hp": "hit points",
+  "saw": "saw"
+ },
+ "title_crowd": [
+  "Every hit splits a ball: {n} rings",
+  "1 ball became {balls_end}: {format_name}",
+  "{format_name}: {balls_end} balls vs {n} rings",
+  "Will it overflow? {n} rings of splitting balls",
+  "{balls_end} balls from one: {n}-ring breakout",
+  "Splitting balls vs {n} armored rings",
+  "{format_name} #{num}: {balls_end} balls"
+ ],
+ "title_saw": [
+  "Split vs saw: {balls_end} balls survived",
+  "The saw ate {killed}. Did they escape?",
+  "{format_name}: {killed} balls sawed, {n} rings",
+  "Can splitting balls beat the saw?",
+  "Saw vs split #{num}: {n} rings"
+ ],
+ "desc_line1_crowd": [
+  "An original physics simulation: every hard wall hit splits a ball and costs the ring 1 HP. Nothing is steered.",
+  "Every bounce is simulated. One ball splits on every hard hit, {n} rings with hit points.",
+  "Pure simulation, no edits: balls split on every hard hit until the last of {n} rings breaks."
+ ],
+ "desc_line2_crowd": [
+  "{balls_end} balls by the end, {bounces} hits, {secs} seconds.",
+  "Last ring broke at {secs}s after {bounces} hits.",
+  "{bounces} hits, {secs} seconds, {balls_end} balls."
+ ],
+ "desc_line2_saw": [
+  "The saw destroyed {killed} balls; {balls_end} were left at the end.",
+  "{killed} balls sawed, last ring broke at {secs}s."
+ ],
+ "pinned_crowd": [
+  "How many balls did you guess?",
+  "Should the next one have a saw?",
+  "Would it overflow with one more ring?",
+  "What should split the balls next time?"
+ ]
 }

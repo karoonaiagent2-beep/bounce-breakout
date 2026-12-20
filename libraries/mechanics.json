@@ -13,5 +13,6 @@
   "bouncy_sticky":    {"label": "BOUNCY/STICKY","kind": "surface"},
   "gravity_per_ring": {"label": "GRAVITY SHIFT","kind": "global"},
   "ball_splits":      {"label": "SPLIT",      "kind": "global"},
-  "ring_hp":          {"label": "HIT POINTS", "kind": "surface"}
+  "ring_hp":          {"label": "HIT POINTS", "kind": "surface"},
+  "saw":              {"label": "SAW",        "kind": "global"}
 }

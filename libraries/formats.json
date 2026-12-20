@@ -111,5 +111,28 @@
   "break_on_cross": true,
   "win": "escape_all",
   "boss": true
+ },
+ "overflow": {
+  "name": "Overflow",
+  "rings": [
+   4,
+   6
+  ],
+  "balls": 1,
+  "break_on_cross": true,
+  "win": "escape_all",
+  "crowd": true
+ },
+ "saw_split": {
+  "name": "Saw vs split",
+  "rings": [
+   4,
+   6
+  ],
+  "balls": 1,
+  "break_on_cross": true,
+  "win": "escape_all",
+  "crowd": true,
+  "saws": true
  }
 }

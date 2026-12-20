@@ -7,7 +7,7 @@ from __future__ import annotations
 import random
 from multiprocessing import Pool
 
-from engine.physics import FPS, PACING, SUBSTEPS, Sim
+from engine.physics import FPS, PACING, SUBSTEPS, new_sim
 
 NAME = "physics_engineer"
 INPUT = {"level": "dict", "base_seed": "int", "max_tries": "?int"}
@@ -17,7 +17,7 @@ OUTPUT = {"ok": "bool", "seed": "?int", "tries": "int", "events": "?list", "fina
 
 def _try(args):
     level, seed = args
-    sim = Sim(level, seed)
+    sim = new_sim(level, seed)
     ok, why = sim.run(PACING["final_max"] + 0.1, pacing=PACING)
     return seed, ok, why
 
@@ -42,27 +42,36 @@ def outro_length(final_t: float, seed: int) -> float:
 
 
 def record(level: dict, seed: int, total_s: float) -> Sim:
-    sim = Sim(level, seed)
+    sim = new_sim(level, seed)
     sim.run(total_s, record=True)
     return sim
 
 
 def run(inp: dict) -> dict:
     level = inp["level"]
-    seed, tries, reasons = search(level, inp["base_seed"], inp.get("max_tries") or 3000)
+    # crowd levels are fixed by their own sim_seed (pacing is solved at design time): one try is enough
+    max_tries = 1 if level.get("crowd") else (inp.get("max_tries") or 3000)
+    if level.get("crowd"):
+        seed, tries, reasons = inp["base_seed"], 1, {}
+        ok, why = _try((level, seed))[1:]
+        if not ok:
+            seed, reasons = None, {why.split(" (")[0]: 1}
+    else:
+        seed, tries, reasons = search(level, inp["base_seed"], max_tries)
     if seed is None:
         return {"ok": False, "seed": None, "tries": tries, "reasons": reasons}
-    probe = Sim(level, seed)
+    probe = new_sim(level, seed)
     probe.run(PACING["final_max"] + 0.1, pacing=PACING)
     final_t = probe.final_t
     outro = outro_length(final_t, seed)
     # whole frames only
     total = round(round((final_t + outro) * FPS) / FPS, 4)
-    full = Sim(level, seed)
+    full = new_sim(level, seed)
     full.run(total)
     bounce_count = probe.n_bounces
     return {"ok": True, "seed": seed, "tries": tries, "events": probe.events, "final_t": round(final_t, 4),
             "total_s": total, "outro_s": round(total - final_t, 4), "reasons": reasons,
             "substeps": SUBSTEPS, "winner": probe.winner, "bounces": bounce_count,
             "bounce_notes": [list(b) for b in full.bounces], "balls_end": len(probe.balls),
+            "killed": getattr(probe, "killed", 0), "splits": getattr(probe, "splits", 0),
             "first_escape_t": probe.events[0]["t"]}

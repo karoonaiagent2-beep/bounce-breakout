@@ -35,7 +35,8 @@ def hook_text(level: dict, rng: random.Random) -> list[str]:
     bank = load_lib("phrase_bank.json")["hooks"][level["format"]]
     hist = {tuple(r.get("hook", [])) for r in read_jsonl(data_dir() / "history.jsonl")[-9:]}
     vals = {"n": len(level["rings"]), "balls": level["balls"]["count"], "timer": f"{level.get('timer_s', 0):.0f}",
-            "flip": f"{level.get('gravity_flip_period', 0):g}", "hp": level["rings"][-1].get("hp") or 0}
+            "flip": f"{level.get('gravity_flip_period', 0):g}", "hp": level["rings"][-1].get("hp") or 0,
+            "saws": len(level.get("saws", []))}
     opts = bank[:]
     rng.shuffle(opts)
     for tpl in opts:
@@ -90,6 +91,9 @@ def run(inp: dict) -> dict:
     if fmt in ("race", "guess_winner"):
         ball_colors = [c for _, c in RACE_COLORS[:nb]]
         ball_names = [n for n, _ in RACE_COLORS[:nb]]
+    elif level.get("crowd"):
+        ball_colors = palette[:6]        # colour changes on every split: cycle through the palette
+        ball_names = []
     else:
         base = "#1b1b1b" if th.get("ball_dark") else "#ffffff"
         ball_colors = [base] + palette[:5]
@@ -113,6 +117,12 @@ def run(inp: dict) -> dict:
     elif fmt == "boss_ring":
         title = "BOSS DEFEATED!"
         lines = [f"ESCAPED in {final_t:.1f}s", f"{bounces:,} bounces"]
+    elif fmt == "overflow":
+        title = "OVERFLOW!"
+        lines = [f"1 ball became {phys.get('balls_end', 1):,}", f"{n} rings broken in {final_t:.1f}s"]
+    elif fmt == "saw_split":
+        title = "THEY OUTGREW THE SAW!"
+        lines = [f"The saw destroyed {phys.get('killed', 0):,}", f"{phys.get('balls_end', 1):,} balls broke out"]
     elif fmt == "chain_reaction":
         title = "ESCAPED!"
         lines = [f"{phys.get('balls_end', 1)} balls by the end", f"{bounces:,} bounces"]

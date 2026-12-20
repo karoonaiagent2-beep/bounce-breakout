@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from engine.physics import Sim
+from engine.physics import new_sim
 from engine.render import Renderer, render_video
 
 NAME = "renderer"
@@ -16,7 +16,7 @@ OUTPUT = {"mp4": "str", "frames": "int", "violation_count": "int", "safe_zone_vi
 
 def run(inp: dict) -> dict:
     phys = inp["physics"]
-    sim = Sim(inp["level"], inp["seed"])
+    sim = new_sim(inp["level"], inp["seed"])
     sim.run(phys["total_s"], record=True)
     ev_a = [(e["ring"], round(e["t"], 4)) for e in sim.events]
     ev_b = [(e["ring"], round(e["t"], 4)) for e in phys["events"]]

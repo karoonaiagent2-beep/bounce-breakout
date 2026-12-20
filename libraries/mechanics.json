@@ -14,5 +14,7 @@
   "gravity_per_ring": {"label": "GRAVITY SHIFT","kind": "global"},
   "ball_splits":      {"label": "SPLIT",      "kind": "global"},
   "ring_hp":          {"label": "HIT POINTS", "kind": "surface"},
-  "saw":              {"label": "SAW",        "kind": "global"}
+  "saw":              {"label": "SAW",        "kind": "global"},
+  "polygon_rings":    {"label": "SHAPES",     "kind": "surface"},
+  "gears":            {"label": "GEARS",      "kind": "global"}
 }

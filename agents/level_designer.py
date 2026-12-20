@@ -61,26 +61,52 @@ def _swing_speed(law):  # swing has no constant speed; record peak speed for the
 def build_crowd(fmt_key: str, fmt: dict, rng: random.Random, avoid_sets: set) -> dict:
     """Overflow / Saw vs split: solid rings with hit points, one ball that splits on every hit."""
     n = rng.randint(*fmt["rings"])
+    sides = rng.choice([0, 0, 5, 6, 6, 8])          # circle, or a rotating pentagon / hexagon / octagon
+    want_gears = rng.random() < (0.5 if not fmt.get("saws") else 0.3)
     for _ in range(50):
         mechs = ["ball_splits", "ring_hp"] + rng.sample(LAW_MECHS, rng.randint(1, 2))
         if fmt.get("saws"):
             mechs.append("saw")
+        if sides:
+            mechs.append("polygon_rings")
+        if want_gears:
+            mechs.append("gears")
         if tuple(sorted(set(mechs))) not in avoid_sets:
             break
     mechs = list(dict.fromkeys(mechs))
     law_mechs = [m for m in mechs if m in LAW_MECHS]
-    r_in = rng.uniform(140, 175)
-    r_out = rng.uniform(380, 410)
     thick = round(rng.uniform(10, 15), 1)
+    ball_r = round(rng.uniform(5.5, 7.0), 1)
+    r_out_max = rng.uniform(380, 410)
+    if sides:
+        # nested polygons: each one must clear the corners of the one inside it
+        c = math.cos(math.pi / sides)
+        radii = [rng.uniform(125, 150)]
+        while len(radii) < n:
+            nxt = max(radii[-1] + 40, (radii[-1] + thick + 5 * ball_r) / c)
+            if nxt > r_out_max + 20:
+                break
+            radii.append(nxt)
+        n = len(radii)
+        if n < 3:
+            sides, radii, n = 0, [], max(4, n)
+            mechs.remove("polygon_rings")
+    if not sides:
+        r_in = rng.uniform(140, 175)
+        radii = [r_in + i * (r_out_max - r_in) / (n - 1) for i in range(n)]
     rings = []
-    for i in range(n):
-        R = r_in + i * (r_out - r_in) / (n - 1)
+    for i, R in enumerate(radii):
         m = law_mechs[i % len(law_mechs)]
         law = _swing_speed(_law(m, rng))
+        if sides:   # polygons look best turning slowly
+            law["speed"] = round(min(law["speed"], 1.2), 2)
         if i % 2 and rng.random() < 0.6:
             law["dir"] = -law["dir"]
-        rings.append({"radius": round(R, 1), "thickness": thick, "gaps": [], "law": law,
-                      "mechanic": "ring_hp", "label": "", "hp": None})
+        ring = {"radius": round(R, 1), "thickness": thick, "gaps": [], "law": law,
+                "mechanic": "ring_hp", "label": "", "hp": None}
+        if sides:
+            ring["sides"] = sides
+        rings.append(ring)
     g_mag = rng.uniform(550, 900)
     g_dir = math.pi / 2 + rng.uniform(-0.35, 0.35)
     level = {
@@ -89,7 +115,7 @@ def build_crowd(fmt_key: str, fmt: dict, rng: random.Random, avoid_sets: set) ->
         "sim_seed": rng.randrange(1, 10 ** 9),
         "mechanics": sorted(mechs),
         "rings": rings,
-        "balls": {"count": 1, "radius": round(rng.uniform(5.5, 7.0), 1), "restitution": 1.0},
+        "balls": {"count": 1, "radius": ball_r, "restitution": 1.0},
         "colors": 6,
         "gravity": [round(g_mag * math.cos(g_dir), 1), round(g_mag * math.sin(g_dir), 1)],
         "arena": {"shape": rng.choice(["circle", "circle", "square"]), "size": 450},
@@ -110,6 +136,17 @@ def build_crowd(fmt_key: str, fmt: dict, rng: random.Random, avoid_sets: set) ->
                           "radius": round(rng.uniform(32, 46) / k ** 0.3, 1), "spin": round(rng.uniform(5, 9), 1)}
                          for j in range(k)]
         level["saw_start"] = round(rng.uniform(3.0, 5.0), 1)
+    if want_gears:
+        k = 1 if fmt.get("saws") else rng.choice([1, 1, 2])
+        ph = rng.uniform(0, TAU)
+        level.setdefault("saws", [])
+        for j in range(k):
+            centre = k == 1 and rng.random() < 0.5
+            level["saws"].append({"kind": "gear", "orbit": 0.0 if centre else round(rng.uniform(0.3, 0.5), 2),
+                                  "phase": round(ph + j * math.pi, 3),
+                                  "speed": round(rng.uniform(0.15, 0.45) * rng.choice([-1, 1]), 2),
+                                  "radius": round(rng.uniform(38, 56) / k ** 0.3, 1),
+                                  "spin": round(rng.uniform(2.0, 4.0) * rng.choice([-1, 1]), 2)})
     return level
 
 

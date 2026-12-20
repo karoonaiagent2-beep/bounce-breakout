@@ -7,7 +7,7 @@ import math
 
 MECHANICS = ["constant_spin", "swing", "blink", "twin_gaps", "triple_gaps", "tiny_gap", "turbo_spin",
              "reverse_every", "accelerating", "spiral_alignment", "moving_walls", "bouncy_sticky",
-             "gravity_per_ring", "ball_splits", "ring_hp", "saw"]
+             "gravity_per_ring", "ball_splits", "ring_hp", "saw", "polygon_rings", "gears"]
 FORMATS = ["classic", "named_stages", "race", "countdown", "guess_winner", "chain_reaction", "maze_rings",
            "gravity_flip", "shrinking_arena", "boss_ring", "overflow", "saw_split"]
 
@@ -53,7 +53,10 @@ def canonical(level: dict) -> dict:
 def fingerprint(level: dict) -> str:
     c = canonical(level)
     if level.get("saws"):   # only crowd levels with saws carry this key, so older fingerprints stay valid
-        c["saws"] = [[_r(s["orbit"], 0.05), _r(s["speed"], 0.1), _r(s["radius"], 2)] for s in level["saws"]]
+        c["saws"] = [[s.get("kind", "saw"), _r(s["orbit"], 0.05), _r(s["speed"], 0.1), _r(s["radius"], 2)]
+                     for s in level["saws"]]
+    if any(r.get("sides") for r in level["rings"]):
+        c["sides"] = [r.get("sides", 0) for r in level["rings"]]
     blob = json.dumps(c, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(blob.encode()).hexdigest()
 

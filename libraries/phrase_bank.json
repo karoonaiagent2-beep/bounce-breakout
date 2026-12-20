@@ -176,7 +176,9 @@
   "bouncy_sticky": "sticky",
   "gravity_per_ring": "gravity-shifting",
   "ring_hp": "armored",
-  "saw": "saw-guarded"
+  "saw": "saw-guarded",
+  "polygon_rings": "geometric",
+  "gears": "geared"
  },
  "mech_name": {
   "constant_spin": "spin",
@@ -194,7 +196,9 @@
   "gravity_per_ring": "gravity shift",
   "ball_splits": "ball split",
   "ring_hp": "hit points",
-  "saw": "saw"
+  "saw": "saw",
+  "polygon_rings": "shapes",
+  "gears": "gears"
  },
  "title_crowd": [
   "Every hit splits a ball: {n} rings",

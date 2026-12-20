@@ -3,6 +3,7 @@ import json
 import math
 import random
 
+import numpy as np
 import pytest
 
 from agents import copywriter, format_planner, level_designer, mailer, publisher
@@ -247,3 +248,18 @@ def test_split_changes_colour():
     sim.run(40)
     if len(sim.balls) > 1:
         assert len({b.color for b in sim.balls}) >= 1 and any(b.color != 0 for b in sim.balls)
+
+
+def test_polygon_rings_hold_balls_and_gears_fling():
+    from engine.crowd import CrowdSim, solve_hp
+    lv = crowd_level()
+    for r in lv["rings"]:
+        r["sides"] = 6
+    lv["saws"] = [{"kind": "gear", "orbit": 0.0, "phase": 0.0, "speed": 0.0, "radius": 45, "spin": 3.0}]
+    sim = CrowdSim(lv, 0)
+    sim.run(6)
+    R = lv["rings"][0]["radius"]
+    d = np.hypot(sim.x, sim.y)
+    assert (d <= R + 1).all()             # nobody leaks through a hexagon corner
+    assert (d >= 45).all()                # nobody inside the gear
+    assert solve_hp(lv)

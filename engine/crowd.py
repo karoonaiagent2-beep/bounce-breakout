@@ -61,6 +61,7 @@ class CrowdSim(Sim):
             ring.update(0.0)
             self.rings.append(ring)
         self.hits = [0] * len(self.rings)
+        self.sides = [int(rs.get("sides", 0)) for rs in level["rings"]]   # 0 = circle, 5/6/8 = polygon
         b = level["balls"]
         self.r = float(b["radius"])
         self.ncol = int(level.get("colors", 6))
@@ -105,6 +106,9 @@ class CrowdSim(Sim):
         ring = self._inner()
         if ring is not None:
             R = ring.r_now - ring.thickness / 2
+            k = self.sides[ring.idx]
+            if k:
+                return ring, R - self.r, 0.5 * k * R * R * math.sin(TAU / k)
             return ring, R - self.r, math.pi * R * R
         s = self.arena["size"]
         area = math.pi * s * s if self.arena["shape"] == "circle" else 4 * s * s
@@ -118,7 +122,9 @@ class CrowdSim(Sim):
             orb = s["orbit"] * (lim + self.r)
             s["_orb"] = s.get("_orb", orb) + (orb - s.get("_orb", orb)) * min(1.0, CDT * 1.5)
             a = s["phase"] + s["speed"] * self.t
-            self.saw_pos.append((s["_orb"] * math.cos(a), s["_orb"] * math.sin(a), s["radius"], s["spin"] * self.t))
+            gear = 1 if s.get("kind") == "gear" else 0
+            self.saw_pos.append((s["_orb"] * math.cos(a), s["_orb"] * math.sin(a), s["radius"], s["spin"] * self.t,
+                                 gear, s["spin"]))
 
     # ------------------------------------------------------------ physics
     def step(self):
@@ -133,7 +139,9 @@ class CrowdSim(Sim):
         x += vx * CDT
         y += vy * CDT
         ring, lim, area = self._space()
-        if ring is not None or self.arena["shape"] == "circle":
+        if ring is not None and self.sides[ring.idx]:
+            self._poly_wall(ring, area)
+        elif ring is not None or self.arena["shape"] == "circle":
             d = np.hypot(x, y)
             hit = d > lim
             if hit.any():
@@ -172,6 +180,7 @@ class CrowdSim(Sim):
                 self._on_hits(np.concatenate(hits), None, area)
         if self.saws:
             self._update_saws()
+            self._gear_bounce(area)
             if self.t >= self.level.get("saw_start", 4.0):
                 self._saw_cut()
         if len(self.x) > 1:
@@ -245,9 +254,72 @@ class CrowdSim(Sim):
         if ring.idx == len(self.rings) - 1:
             self.final_t = self.t
 
+    def _poly_wall(self, ring, area: float):
+        """Regular polygon ring (circumradius = ring radius), rotating with the ring."""
+        k = self.sides[ring.idx]
+        seg = TAU / k
+        ap = ring.r_now * math.cos(math.pi / k) - ring.thickness / 2 - self.r
+        x, y, vx, vy = self.x, self.y, self.vx, self.vy
+        e = ring.restitution
+        impacts = []
+        for j in range(k):
+            a = ring.angle + (j + 0.5) * seg
+            nx, ny = math.cos(a), math.sin(a)          # outward normal of edge j
+            p = x * nx + y * ny
+            over = p > ap
+            if not over.any():
+                continue
+            idx = np.nonzero(over)[0]
+            push = p[idx] - ap
+            x[idx] -= push * nx
+            y[idx] -= push * ny
+            vn = vx[idx] * nx + vy[idx] * ny
+            inc = vn > 0
+            vx[idx] -= np.where(inc, (1 + e) * vn * nx, 0.0)
+            vy[idx] -= np.where(inc, (1 + e) * vn * ny, 0.0)
+            tx, ty = -ny, nx
+            vt = vx[idx] * tx + vy[idx] * ty
+            surf = ring.omega * (x[idx] * nx + y[idx] * ny)   # wall speed along the edge
+            dv = np.where(inc, self.friction * (surf - vt), 0.0)
+            vx[idx] += dv * tx
+            vy[idx] += dv * ty
+            impacts.append(idx[vn > IMPACT])
+        if impacts:
+            self._on_hits(np.unique(np.concatenate(impacts)), ring, area)
+
+    def _gear_bounce(self, area: float):
+        """Spinning gears: solid, they fling balls along their spin. A hard hit splits the ball too."""
+        for (gx, gy, gr, _, gear, spin) in self.saw_pos:
+            if not gear:
+                continue
+            x, y, vx, vy = self.x, self.y, self.vx, self.vy
+            dx, dy = x - gx, y - gy
+            d = np.hypot(dx, dy)
+            m = gr + self.r
+            over = d < m
+            if not over.any():
+                continue
+            idx = np.nonzero(over)[0]
+            dd = np.maximum(d[idx], 1e-9)
+            nx, ny = dx[idx] / dd, dy[idx] / dd
+            x[idx] = gx + nx * m
+            y[idx] = gy + ny * m
+            vn = vx[idx] * nx + vy[idx] * ny
+            inc = vn < 0
+            vx[idx] -= np.where(inc, 2 * vn * nx, 0.0)
+            vy[idx] -= np.where(inc, 2 * vn * ny, 0.0)
+            tx, ty = -ny, nx
+            vt = vx[idx] * tx + vy[idx] * ty
+            dv = np.where(inc, 0.35 * (spin * gr - vt), 0.0)
+            vx[idx] += dv * tx
+            vy[idx] += dv * ty
+            self._on_hits(idx[vn < -IMPACT], None, area)
+
     def _saw_cut(self):
         keep = np.ones(len(self.x), dtype=bool)
-        for (sx, sy, sr, _) in self.saw_pos:
+        for (sx, sy, sr, _, gear, _) in self.saw_pos:
+            if gear:
+                continue
             keep &= np.hypot(self.x - sx, self.y - sy) > sr + self.r
         n = int((~keep).sum())
         if n:

@@ -46,8 +46,9 @@ def run(inp: dict) -> dict:
     f = facts(level, phys, art, inp["number"])
     race = level["format"] in ("race", "guess_winner")
     crowd = bool(level.get("crowd"))
+    has_saw = any(s.get("kind", "saw") == "saw" for s in level.get("saws", []))
     if crowd:
-        templates = pb["title_saw"] + pb["title_crowd"][:3] if level.get("saws") else pb["title_crowd"]
+        templates = pb["title_saw"] + pb["title_crowd"][:3] if has_saw else pb["title_crowd"]
     elif race:   # several balls: never say "1 ball" / "one ball"
         templates = pb["title_race"] + [t for t in pb["title_templates"]
                                         if "1 ball" not in t.lower() and "one ball" not in t.lower()
@@ -74,7 +75,7 @@ def run(inp: dict) -> dict:
         k += 1
     l1 = rng.choice(pb["desc_line1_crowd"] if crowd else pb["desc_line1"]).format(**f)
     if crowd:
-        l2 = rng.choice(pb["desc_line2_saw"] if level.get("saws") else pb["desc_line2_crowd"]).format(**f)
+        l2 = rng.choice(pb["desc_line2_saw"] if has_saw else pb["desc_line2_crowd"]).format(**f)
     else:
         l2 = rng.choice(pb["desc_line2_race"] if race and f["winner"] else pb["desc_line2"]).format(**f)
     pool = pb["hashtags_pool"][:]

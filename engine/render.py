@@ -252,6 +252,44 @@ class Renderer:
             g.new_sub_path(); g.arc(CX / 4, CY / 4, R / 4, a0, a1)
             g.set_source_rgba(*col, alpha); g.set_line_width(max(1.0, width / 4 * 1.6)); g.stroke()
 
+    def stroke_poly(self, R, angle, sides, col, width):
+        """Regular polygon ring (circumradius R) drawn in the theme's stroke style."""
+        c = self.ctx
+        style = self.art["stroke"]
+
+        def path(ctx, r, cx, cy, dx=0.0, dy=0.0):
+            ctx.new_path()
+            for j in range(sides):
+                a = angle + j * TAU / sides
+                ctx.line_to(cx + dx + r * math.cos(a), cy + dy + r * math.sin(a))
+            ctx.close_path()
+
+        c.set_line_join(cairo.LINE_JOIN_ROUND)
+        if style == "paper":
+            path(c, R, CX, CY, 6, 8); c.set_source_rgba(0, 0, 0, 0.25); c.set_line_width(width); c.stroke()
+        if style == "chalk":
+            for k, (dr, a) in enumerate(((0, 0.75), (1.5, 0.35), (-1.5, 0.35))):
+                path(c, R + dr, CX, CY); c.set_source_rgba(*col, a); c.set_line_width(width * (0.8 if k else 1)); c.stroke()
+        else:
+            if style == "glass":
+                path(c, R, CX, CY); c.set_source_rgba(*col, 0.35); c.set_line_width(width * 1.6); c.stroke()
+            path(c, R, CX, CY)
+            c.set_source_rgba(*col, 0.9 if style == "brush" else 1.0)
+            c.set_line_width(max(2.5, width * 0.45) if style == "line" else width); c.stroke()
+            if style in ("tube", "glass"):
+                path(c, R, CX, CY)
+                c.set_source_rgba(*(mix(col, (1, 1, 1), 0.65) if style == "tube" else (1, 1, 1)), 0.75)
+                c.set_line_width(max(1.5, width * (0.35 if style == "tube" else 0.18))); c.stroke()
+            elif style == "candy":
+                c.set_dash([width * 0.8, width * 0.8], 0)
+                path(c, R, CX, CY); c.set_source_rgba(1, 1, 1, 0.55); c.set_line_width(width * 0.7); c.stroke()
+                c.set_dash([], 0)
+        if self.glow > 0:
+            g = self.gctx
+            g.set_line_join(cairo.LINE_JOIN_ROUND)
+            path(g, R / 4, CX / 4, CY / 4)
+            g.set_source_rgba(*col, 1.0); g.set_line_width(max(1.0, width / 4 * 1.6)); g.stroke()
+
     def draw_ring(self, i, st, t):
         angle, broken, hp_left, gap_open, walls, r_now = st
         if broken:
@@ -260,7 +298,9 @@ class Renderer:
         col = self.ring_cols[i]
         width = ring["thickness"]
         gaps = sorted(((angle + c) % TAU, w) for c, w in ring["gaps"])
-        if not gaps:
+        if ring.get("sides"):
+            self.stroke_poly(r_now, angle, ring["sides"], col, width)
+        elif not gaps:
             self.stroke_arc(r_now, 0, TAU, col, width)
         else:
             for k, (gc, gw) in enumerate(gaps):
@@ -308,11 +348,44 @@ class Renderer:
                     g.new_sub_path(); g.arc((CX + x) / 4, (CY + y) / 4, r / 4 * 1.5, 0, TAU)
                 g.set_source_rgba(*rgb, 0.7); g.fill()
 
+    def draw_gear(self, x, y, gr, ang):
+        """A chunky gear in the theme's accent colour (solid: balls bounce off it)."""
+        c = self.ctx
+        teeth = max(8, int(gr / 5))
+        col = (0.86, 0.66, 0.26)       # brass reads on every background
+        dark = (0.36, 0.24, 0.07)
+        c.save(); c.translate(CX + x, CY + y); c.rotate(ang)
+        c.new_path()
+        tw = TAU / teeth
+        for k in range(teeth):
+            a = k * tw
+            for da, rr in ((-0.30, 0.86), (-0.18, 1.0), (0.18, 1.0), (0.30, 0.86)):
+                c.line_to(gr * rr * math.cos(a + da * tw), gr * rr * math.sin(a + da * tw))
+        c.close_path()
+        c.set_source_rgb(*col); c.fill_preserve()
+        c.set_source_rgba(*dark, 0.9); c.set_line_width(2.5); c.stroke()
+        c.arc(0, 0, gr * 0.62, 0, TAU); c.set_source_rgba(*dark, 0.35); c.fill()
+        for k in range(5):   # spokes show the spin
+            a = k * TAU / 5
+            c.move_to(gr * 0.16 * math.cos(a), gr * 0.16 * math.sin(a))
+            c.line_to(gr * 0.58 * math.cos(a), gr * 0.58 * math.sin(a))
+        c.set_source_rgb(*col); c.set_line_width(gr * 0.12); c.stroke()
+        c.arc(0, 0, gr * 0.2, 0, TAU); c.set_source_rgb(*col); c.fill()
+        c.arc(0, 0, gr * 0.08, 0, TAU); c.set_source_rgb(*dark); c.fill()
+        c.restore()
+        if self.glow > 0:
+            g = self.gctx
+            g.arc((CX + x) / 4, (CY + y) / 4, gr / 4 * 1.1, 0, TAU)
+            g.set_source_rgba(*col, 0.45); g.fill()
+
     def draw_saws(self, fr, t):
         c = self.ctx
         armed = t >= self.level.get("saw_start", 4.0)
-        metal = (0.80, 0.82, 0.86)
-        for (x, y, sr, spin) in fr.get("saws", []):
+        metal = (0.62, 0.65, 0.71)
+        for (x, y, sr, spin, gear, _) in fr.get("saws", []):
+            if gear:
+                self.draw_gear(x, y, sr, spin)
+                continue
             c.save(); c.translate(CX + x, CY + y); c.rotate(spin)
             teeth = 14
             c.new_path()
@@ -322,8 +395,8 @@ class Renderer:
                 c.line_to(rr * math.cos(a), rr * math.sin(a))
             c.close_path()
             c.set_source_rgba(*metal, 1.0 if armed else 0.45); c.fill_preserve()
-            c.set_source_rgba(0.15, 0.15, 0.18, 0.9); c.set_line_width(2); c.stroke()
-            c.arc(0, 0, sr * 0.42, 0, TAU); c.set_source_rgba(*self.accent, 0.9 if armed else 0.4); c.fill()
+            c.set_source_rgba(0.12, 0.12, 0.15, 0.95); c.set_line_width(3); c.stroke()
+            c.arc(0, 0, sr * 0.42, 0, TAU); c.set_source_rgba(0.9, 0.15, 0.12, 0.95 if armed else 0.4); c.fill()
             c.arc(0, 0, sr * 0.14, 0, TAU); c.set_source_rgb(0.1, 0.1, 0.12); c.fill()
             c.restore()
             if self.glow > 0 and armed:
@@ -465,7 +538,7 @@ class Renderer:
             killed = self.result.get("killed", killed)
         if self.level.get("crowd") or self.level.get("spawn_on_escape") or self.level.get("split_on_escape"):
             labels[1] = ("BALLS", f"{count:,}")
-            if self.level.get("saws"):
+            if any(s.get("kind", "saw") == "saw" for s in self.level.get("saws", [])):
                 labels[2] = ("SAWED", f"{killed:,}")
         if count != getattr(self, "_last_count", count):
             self._count_pop = t

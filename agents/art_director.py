@@ -36,7 +36,7 @@ def hook_text(level: dict, rng: random.Random) -> list[str]:
     hist = {tuple(r.get("hook", [])) for r in read_jsonl(data_dir() / "history.jsonl")[-9:]}
     vals = {"n": len(level["rings"]), "balls": level["balls"]["count"], "timer": f"{level.get('timer_s', 0):.0f}",
             "flip": f"{level.get('gravity_flip_period', 0):g}", "hp": level["rings"][-1].get("hp") or 0,
-            "saws": len(level.get("saws", []))}
+            "saws": sum(1 for s in level.get("saws", []) if s.get("kind", "saw") == "saw")}
     opts = bank[:]
     rng.shuffle(opts)
     for tpl in opts:

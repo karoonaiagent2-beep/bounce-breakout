@@ -3,6 +3,7 @@ import json
 import math
 import random
 
+import numpy as np
 import pytest
 
 from agents import copywriter, format_planner, level_designer, mailer, publisher
@@ -205,3 +206,60 @@ def test_ensure_sheet_rebuilds_from_mp4(tmp_path):
     v = {"video_id": "x", "mp4": str(mp4), "duration": 4.0, "contact_sheet": str(tmp_path / "s" / "x.jpg")}
     producer.ensure_sheet(v)
     assert (tmp_path / "s" / "x.jpg").stat().st_size > 0
+
+
+# ------------------------------------------------------------------ crowd formats (overflow, saw_split)
+def crowd_level(saws=False, n=4):
+    rings = [{"radius": 150 + i * 60, "thickness": 12, "gaps": [], "hp": None,
+              "law": {"type": "constant", "speed": 0.6, "dir": 1}} for i in range(n)]
+    lv = {"format": "saw_split" if saws else "overflow", "crowd": True, "sim_seed": 5, "mechanics": [],
+          "rings": rings, "balls": {"count": 1, "radius": 6.0}, "gravity": [0, 700],
+          "arena": {"shape": "circle", "size": 450}, "vmin": 150, "vmax": 1300, "friction": 0.08}
+    if saws:
+        lv["saws"] = [{"orbit": 0.45, "phase": 0.0, "speed": 0.9, "radius": 36, "spin": 6}]
+    return lv
+
+
+def test_crowd_hp_solve_replays_exactly():
+    from engine.crowd import CrowdSim, solve_hp
+    from engine.physics import PACING, new_sim
+    lv = crowd_level()
+    assert solve_hp(lv)
+    assert all(r["hp"] > 0 for r in lv["rings"])
+    sim = new_sim(lv, 123)
+    assert isinstance(sim, CrowdSim)
+    ok, why = sim.run(PACING["final_max"] + 0.1, pacing=PACING)
+    assert ok, why
+    assert len(sim.events) == 4 and abs(sim.final_t - 49.4) < 0.1
+    assert len(sim.balls) > 300          # it really multiplied
+
+
+def test_crowd_saw_destroys_balls():
+    from engine.crowd import CrowdSim
+    sim = CrowdSim(crowd_level(saws=True), 0)
+    sim.run(20)
+    assert sim.killed > 0
+
+
+def test_split_changes_colour():
+    lv = simple_level()
+    lv["split_on_escape"] = True
+    sim = Sim(lv, 3)
+    sim.run(40)
+    if len(sim.balls) > 1:
+        assert len({b.color for b in sim.balls}) >= 1 and any(b.color != 0 for b in sim.balls)
+
+
+def test_polygon_rings_hold_balls_and_gears_fling():
+    from engine.crowd import CrowdSim, solve_hp
+    lv = crowd_level()
+    for r in lv["rings"]:
+        r["sides"] = 6
+    lv["saws"] = [{"kind": "gear", "orbit": 0.0, "phase": 0.0, "speed": 0.0, "radius": 45, "spin": 3.0}]
+    sim = CrowdSim(lv, 0)
+    sim.run(6)
+    R = lv["rings"][0]["radius"]
+    d = np.hypot(sim.x, sim.y)
+    assert (d <= R + 1).all()             # nobody leaks through a hexagon corner
+    assert (d >= 45).all()                # nobody inside the gear
+    assert solve_hp(lv)

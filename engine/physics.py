@@ -135,6 +135,7 @@ class Ball:
 
 class Sim:
     """Run a level. Call run(max_t, record=...)."""
+    substeps = SUBSTEPS
 
     def __init__(self, level: dict, seed: int):
         self.level = level
@@ -235,6 +236,8 @@ class Sim:
         if ball is not None and self.split_on_escape and len(self.balls) < MAX_BALLS:
             ang = math.atan2(ball.vy, ball.vx) + 0.5
             s = math.hypot(ball.vx, ball.vy)
+            # colour change on every split: both halves move to the next colour
+            ball.color = (ball.color + 1) % 6
             nb = self._new_ball(ball.x, ball.y, s * math.cos(ang), s * math.sin(ang), ball.r, ball.color)
             nb.side = dict(ball.side)
             self.balls.append(nb)
@@ -408,7 +411,7 @@ class Sim:
         """Simulate up to max_t seconds. With pacing, stop early on the first violation.
 
         Returns (ok, reason)."""
-        steps_per_frame = SUBSTEPS
+        steps_per_frame = self.substeps
         frame = 0
         last_ev = 0.0
         n_ev = 0
@@ -446,6 +449,14 @@ class Sim:
         return True, "ok"
 
 
+def new_sim(level: dict, seed: int):
+    """The right simulation for a level: crowd formats (thousands of balls) use engine.crowd."""
+    if level.get("crowd"):
+        from engine.crowd import CrowdSim
+        return CrowdSim(level, seed)
+    return Sim(level, seed)
+
+
 # final escape window is 47-51 s; with a 5-7 s outro and a 55-59 s total the usable window is 48-51 s
 PACING = {"first_min": 2.0, "gap_min": 1.5, "gap_max": 14.0, "final_min": 48.0, "final_max": 51.0}
 
@@ -455,7 +466,7 @@ def search_seed(level: dict, base_seed: int, max_tries: int = 3000, pacing: dict
     reasons: dict[str, int] = {}
     for i in range(max_tries):
         seed = base_seed + i
-        sim = Sim(level, seed)
+        sim = new_sim(level, seed)
         ok, why = sim.run(pacing["final_max"] + 0.1, pacing=pacing)
         if ok:
             return seed, sim, i + 1, reasons

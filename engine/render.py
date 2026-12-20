@@ -24,6 +24,9 @@ BAND_L, BAND_R = W - SAFE_X, SAFE_X
 BAND_W = BAND_R - BAND_L          # 756
 CX, CY = W // 2, 840              # arena centre = frame centre
 ARENA_SCALE = (BAND_W / 2 - 8) / 450.0   # simulation units -> pixels (arena size 450 fits the band)
+# crowd formats (overflow, saw vs split) fill the screen width; only the outer ring edge reaches under
+# the platform buttons on the right, all text stays inside the safe zones
+CROWD_SCALE = (W / 2 - 24) / 450.0
 TAU = 2 * math.pi
 
 
@@ -249,6 +252,44 @@ class Renderer:
             g.new_sub_path(); g.arc(CX / 4, CY / 4, R / 4, a0, a1)
             g.set_source_rgba(*col, alpha); g.set_line_width(max(1.0, width / 4 * 1.6)); g.stroke()
 
+    def stroke_poly(self, R, angle, sides, col, width):
+        """Regular polygon ring (circumradius R) drawn in the theme's stroke style."""
+        c = self.ctx
+        style = self.art["stroke"]
+
+        def path(ctx, r, cx, cy, dx=0.0, dy=0.0):
+            ctx.new_path()
+            for j in range(sides):
+                a = angle + j * TAU / sides
+                ctx.line_to(cx + dx + r * math.cos(a), cy + dy + r * math.sin(a))
+            ctx.close_path()
+
+        c.set_line_join(cairo.LINE_JOIN_ROUND)
+        if style == "paper":
+            path(c, R, CX, CY, 6, 8); c.set_source_rgba(0, 0, 0, 0.25); c.set_line_width(width); c.stroke()
+        if style == "chalk":
+            for k, (dr, a) in enumerate(((0, 0.75), (1.5, 0.35), (-1.5, 0.35))):
+                path(c, R + dr, CX, CY); c.set_source_rgba(*col, a); c.set_line_width(width * (0.8 if k else 1)); c.stroke()
+        else:
+            if style == "glass":
+                path(c, R, CX, CY); c.set_source_rgba(*col, 0.35); c.set_line_width(width * 1.6); c.stroke()
+            path(c, R, CX, CY)
+            c.set_source_rgba(*col, 0.9 if style == "brush" else 1.0)
+            c.set_line_width(max(2.5, width * 0.45) if style == "line" else width); c.stroke()
+            if style in ("tube", "glass"):
+                path(c, R, CX, CY)
+                c.set_source_rgba(*(mix(col, (1, 1, 1), 0.65) if style == "tube" else (1, 1, 1)), 0.75)
+                c.set_line_width(max(1.5, width * (0.35 if style == "tube" else 0.18))); c.stroke()
+            elif style == "candy":
+                c.set_dash([width * 0.8, width * 0.8], 0)
+                path(c, R, CX, CY); c.set_source_rgba(1, 1, 1, 0.55); c.set_line_width(width * 0.7); c.stroke()
+                c.set_dash([], 0)
+        if self.glow > 0:
+            g = self.gctx
+            g.set_line_join(cairo.LINE_JOIN_ROUND)
+            path(g, R / 4, CX / 4, CY / 4)
+            g.set_source_rgba(*col, 1.0); g.set_line_width(max(1.0, width / 4 * 1.6)); g.stroke()
+
     def draw_ring(self, i, st, t):
         angle, broken, hp_left, gap_open, walls, r_now = st
         if broken:
@@ -257,7 +298,9 @@ class Renderer:
         col = self.ring_cols[i]
         width = ring["thickness"]
         gaps = sorted(((angle + c) % TAU, w) for c, w in ring["gaps"])
-        if not gaps:
+        if ring.get("sides"):
+            self.stroke_poly(r_now, angle, ring["sides"], col, width)
+        elif not gaps:
             self.stroke_arc(r_now, 0, TAU, col, width)
         else:
             for k, (gc, gw) in enumerate(gaps):
@@ -276,9 +319,94 @@ class Renderer:
         if hp_left is not None and ring.get("hp"):
             x, y = CX, CY - r_now - width / 2 - 6
             if y > 70:
-                self.text(f"{max(0, hp_left)}", x, y, 30 if not ring.get("label") == "BOSS" else 40, rgb=col)
+                self.text(f"{max(0, hp_left):,}", x, y, 30 if not ring.get("label") == "BOSS" else 40, rgb=col)
+
+    def draw_crowd(self, fr):
+        """Thousands of balls: one path per colour, no trails."""
+        c = self.ctx
+        r = self.level["balls"]["radius"]
+        xy, col = fr["crowd"]
+        dark = self.art.get("ball_dark")
+        for k in range(len(self.ball_cols)):
+            pts = xy[col == k]
+            if not len(pts):
+                continue
+            rgb = self.ball_cols[k]
+            c.new_path()
+            for x, y in pts:
+                c.new_sub_path(); c.arc(CX + x, CY + y, r, 0, TAU)
+            c.set_source_rgb(*rgb); c.fill_preserve()
+            c.set_source_rgba(*((1, 1, 1) if dark else (0, 0, 0)), 0.28); c.set_line_width(1.2); c.stroke()
+            c.new_path()
+            for x, y in pts:
+                c.new_sub_path(); c.arc(CX + x - r * 0.3, CY + y - r * 0.3, r * 0.32, 0, TAU)
+            c.set_source_rgba(1, 1, 1, 0.5); c.fill()
+            if self.glow > 0:
+                g = self.gctx
+                g.new_path()
+                for x, y in pts:
+                    g.new_sub_path(); g.arc((CX + x) / 4, (CY + y) / 4, r / 4 * 1.5, 0, TAU)
+                g.set_source_rgba(*rgb, 0.7); g.fill()
+
+    def draw_gear(self, x, y, gr, ang):
+        """A chunky gear in the theme's accent colour (solid: balls bounce off it)."""
+        c = self.ctx
+        teeth = max(8, int(gr / 5))
+        col = (0.86, 0.66, 0.26)       # brass reads on every background
+        dark = (0.36, 0.24, 0.07)
+        c.save(); c.translate(CX + x, CY + y); c.rotate(ang)
+        c.new_path()
+        tw = TAU / teeth
+        for k in range(teeth):
+            a = k * tw
+            for da, rr in ((-0.30, 0.86), (-0.18, 1.0), (0.18, 1.0), (0.30, 0.86)):
+                c.line_to(gr * rr * math.cos(a + da * tw), gr * rr * math.sin(a + da * tw))
+        c.close_path()
+        c.set_source_rgb(*col); c.fill_preserve()
+        c.set_source_rgba(*dark, 0.9); c.set_line_width(2.5); c.stroke()
+        c.arc(0, 0, gr * 0.62, 0, TAU); c.set_source_rgba(*dark, 0.35); c.fill()
+        for k in range(5):   # spokes show the spin
+            a = k * TAU / 5
+            c.move_to(gr * 0.16 * math.cos(a), gr * 0.16 * math.sin(a))
+            c.line_to(gr * 0.58 * math.cos(a), gr * 0.58 * math.sin(a))
+        c.set_source_rgb(*col); c.set_line_width(gr * 0.12); c.stroke()
+        c.arc(0, 0, gr * 0.2, 0, TAU); c.set_source_rgb(*col); c.fill()
+        c.arc(0, 0, gr * 0.08, 0, TAU); c.set_source_rgb(*dark); c.fill()
+        c.restore()
+        if self.glow > 0:
+            g = self.gctx
+            g.arc((CX + x) / 4, (CY + y) / 4, gr / 4 * 1.1, 0, TAU)
+            g.set_source_rgba(*col, 0.45); g.fill()
+
+    def draw_saws(self, fr, t):
+        c = self.ctx
+        armed = t >= self.level.get("saw_start", 4.0)
+        metal = (0.62, 0.65, 0.71)
+        for (x, y, sr, spin, gear, _) in fr.get("saws", []):
+            if gear:
+                self.draw_gear(x, y, sr, spin)
+                continue
+            c.save(); c.translate(CX + x, CY + y); c.rotate(spin)
+            teeth = 14
+            c.new_path()
+            for k in range(teeth * 2):
+                a = k * math.pi / teeth
+                rr = sr if k % 2 == 0 else sr * 0.78
+                c.line_to(rr * math.cos(a), rr * math.sin(a))
+            c.close_path()
+            c.set_source_rgba(*metal, 1.0 if armed else 0.45); c.fill_preserve()
+            c.set_source_rgba(0.12, 0.12, 0.15, 0.95); c.set_line_width(3); c.stroke()
+            c.arc(0, 0, sr * 0.42, 0, TAU); c.set_source_rgba(0.9, 0.15, 0.12, 0.95 if armed else 0.4); c.fill()
+            c.arc(0, 0, sr * 0.14, 0, TAU); c.set_source_rgb(0.1, 0.1, 0.12); c.fill()
+            c.restore()
+            if self.glow > 0 and armed:
+                g = self.gctx
+                g.arc((CX + x) / 4, (CY + y) / 4, sr / 4 * 1.3, 0, TAU)
+                g.set_source_rgba(1.0, 0.25, 0.2, 0.5); g.fill()
 
     def draw_balls(self, fr):
+        if "crowd" in fr:
+            return self.draw_crowd(fr)
         c = self.ctx
         r = self.level["balls"]["radius"]
         alive = set()
@@ -402,10 +530,26 @@ class Renderer:
         col_w = (BAND_W - 2 * MARGIN) / 3
         labels = [("RINGS LEFT" if self.level.get("break_on_cross", True) else "RINGS PASSED", f"{left if self.level.get('break_on_cross', True) else esc}/{n}"),
                   ("BOUNCES", f"{(fr['bounces'] if t <= self.final_t else self.result['bounces']):,}"), ("TIME", f"{min(t, self.final_t):.1f}s")]
+        # ball counter whenever the number of balls can change (crowd, chain reaction, splits)
+        count = fr["count"] if "count" in fr else len(fr["balls"])
+        killed = fr.get("killed", 0)
+        if t > self.final_t:   # freeze at the moment the last ring broke, like the outro says
+            count = self.result.get("balls_end", count)
+            killed = self.result.get("killed", killed)
+        if self.level.get("crowd") or self.level.get("spawn_on_escape") or self.level.get("split_on_escape"):
+            labels[1] = ("BALLS", f"{count:,}")
+            if any(s.get("kind", "saw") == "saw" for s in self.level.get("saws", [])):
+                labels[2] = ("SAWED", f"{killed:,}")
+        if count != getattr(self, "_last_count", count):
+            self._count_pop = t
+        self._last_count = count
         for j, (lab, val) in enumerate(labels):
             x = BAND_L + MARGIN + col_w * (j + 0.5)
             self.text(lab, x, yb, 28, alpha=0.85)
-            self.text(val, x, yb + 64, 58, glow=True)
+            pop = 1.0
+            if lab == "BALLS":
+                pop = 1 + 0.18 * max(0.0, 1 - (t - getattr(self, "_count_pop", -9)) / 0.25)
+            self.text(val, x, yb + 64, self.fit_size(val, 58 * pop, col_w - 8), glow=True)
         if fmt == "guess_winner" and t < 3.5:
             a = 1.0 if t < 3.0 else (3.5 - t) / 0.5
             c = self.ctx
@@ -448,7 +592,7 @@ class Renderer:
             return
         a = min(1.0, dt / 0.4)
         c = self.ctx
-        c.set_source_rgba(0, 0, 0, 0.5 * a)
+        c.set_source_rgba(0, 0, 0, (0.72 if self.level.get("crowd") else 0.5) * a)   # crowds are busy: darker
         c.rectangle(0, 0, W, H); c.fill()
         # confetti (behind the text)
         if not self.confetti:
@@ -488,7 +632,7 @@ class Renderer:
         if self.glow > 0:
             g = self.gctx
             g.set_operator(cairo.OPERATOR_CLEAR); g.paint(); g.set_operator(cairo.OPERATOR_OVER)
-        k = ARENA_SCALE
+        k = CROWD_SCALE if self.level.get("crowd") else ARENA_SCALE
         c.save(); c.translate(CX * (1 - k), CY * (1 - k)); c.scale(k, k)
         if self.art.get("pixelate"):
             c.set_antialias(cairo.ANTIALIAS_NONE)
@@ -503,6 +647,8 @@ class Renderer:
             self.draw_ring(i, st, t)
         self.step_fx(1 / FPS)
         self.draw_balls(fr)
+        if fr.get("saws"):
+            self.draw_saws(fr, t)
         c.restore()
         if self.glow > 0:
             self.gctx.restore()

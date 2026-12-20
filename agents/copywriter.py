@@ -35,6 +35,7 @@ def facts(level, phys, art, number):
         "format_name": fmt_names[level["format"]], "bounces": f"{phys['bounces']:,}",
         "bounces_r": f"{phys['bounces']:,}", "secs": f"{phys['final_t']:.1f}", "num": number,
         "winner": winner or "",
+        "balls_end": f"{phys.get('balls_end', 1):,}", "killed": f"{phys.get('killed', 0):,}",
     }
 
 
@@ -44,7 +45,11 @@ def run(inp: dict) -> dict:
     pb = load_lib("phrase_bank.json")
     f = facts(level, phys, art, inp["number"])
     race = level["format"] in ("race", "guess_winner")
-    if race:   # several balls: never say "1 ball" / "one ball"
+    crowd = bool(level.get("crowd"))
+    has_saw = any(s.get("kind", "saw") == "saw" for s in level.get("saws", []))
+    if crowd:
+        templates = pb["title_saw"] + pb["title_crowd"][:3] if has_saw else pb["title_crowd"]
+    elif race:   # several balls: never say "1 ball" / "one ball"
         templates = pb["title_race"] + [t for t in pb["title_templates"]
                                         if "1 ball" not in t.lower() and "one ball" not in t.lower()
                                         and "one bouncing ball" not in t.lower()]
@@ -68,14 +73,19 @@ def run(inp: dict) -> dict:
         if cand.lower() not in used and len(cand) <= 60:
             title = cand
         k += 1
-    l1 = rng.choice(pb["desc_line1"]).format(**f)
-    l2 = rng.choice(pb["desc_line2_race"] if race and f["winner"] else pb["desc_line2"]).format(**f)
+    l1 = rng.choice(pb["desc_line1_crowd"] if crowd else pb["desc_line1"]).format(**f)
+    if crowd:
+        l2 = rng.choice(pb["desc_line2_saw"] if has_saw else pb["desc_line2_crowd"]).format(**f)
+    else:
+        l2 = rng.choice(pb["desc_line2_race"] if race and f["winner"] else pb["desc_line2"]).format(**f)
     pool = pb["hashtags_pool"][:]
     rng.shuffle(pool)
     tags = pool[: rng.randint(2, 4)]
     yt = ["#shorts"] + tags
     fb = ["#reels"] + tags
     pinned = rng.choice(pb["pinned"])
+    if crowd:
+        pinned = rng.choice(pb["pinned_crowd"])
     if race:
         pinned = rng.choice(["Which color did you pick?", "Did your color win?", "Which ball were you cheering for?"])
     return {"title": title, "description": f"{l1}\n{l2}", "hashtags_youtube": yt, "hashtags_facebook": fb,

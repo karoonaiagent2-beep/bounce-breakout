@@ -8081,6 +8081,127 @@
    "steps": [],
    "status": "ok",
    "finished": "2026-12-20T12:16:15.238021+00:00"
+  },
+  {
+   "kind": "publish",
+   "started": "2026-12-20T12:19:36.954557+00:00",
+   "steps": [
+    {
+     "agent": "publisher[20261220-3]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 37.4,
+     "input": {
+      "video": {
+       "video_id": "20261220-3",
+       "batch_id": "202612207948",
+       "number": 3,
+       "slot_index": 2,
+       "slot_utc": "2026-12-20T12:17:00Z",
+       "slot_hhmm": "12:17",
+       "slot_bkk": "2026-12-20 19:17",
+       "format": "shrinking_arena",
+       "format_name": "Shrinking arena",
+       "mechanics": [
+        "blink",
+        "constant_spin",
+        "reverse_every"
+       ],
+       "theme": "glass",
+       "rings": 7,
+       "title": "Can 1 ball escape 7 blinking rings?",
+       "description": "Every bounce is simulated. 7 rings, blink, spin, reverse, one result.\nFinal escape after 219 bounces at 50.1s.",
+       "hashtags_youtube": [
+        "#shorts",
+        "#ballescape",
+        "#physics",
+        "#asmr",
+        "#physicssimulation"
+       ],
+       "hashtags_facebook": [
+        "#reels",
+        "#ballescape",
+        "#physics",
+        "#asmr",
+        "#physicssimulation"
+       ],
+       "pinned_comment": "Which ring almost trapped it?",
+       "hook": [
+        "Less room every second"
+       ],
+       "duration": 56.967,
+       "lufs": -14.0,
+       "true_peak": -1.7,
+       "final_escape_s": 50.15,
+       "bounces": 219,
+       "fingerprint": "6e636593b708c727377d5832217caf7bcdb7a05e38ba13e3f17211bc923d2e90",
+       "melody_fp": "265254990cd3646151c8342fd5179d3b92e0374fff62e42f76b136a942560179",
+       "melody": [
+        84,
+        82,
+        89,
+        89,
+        87,
+        89,
+        82,
+        87,
+        82,
+        80,
+        87,
+        82,
+        "... 4 more"
+       ],
+       "music": {
+        "mode": "minor_pent",
+        "tempo": 123,
+        "timbre": "soft_square",
+        "root": 65
+       },
+       "seed": 4797473592,
+       "seed_tries": 593,
+       "mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/202612207948/20261220-3.mp4",
+       "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/202612207948/20261220-3_sheet.jpg",
+       "qa": {
+        "duration_55_59": true,
+        "resolution_1080x1920": true,
+        "fps_30": true,
+        "video_h264": true,
+        "audio_aac_stereo_48k": true,
+        "audio_bitrate_192k": true,
+        "loudness_about_-14": true,
+        "true_peak_le_-1": true,
+        "no_black_frames": true,
+        "no_frozen_frames": true,
+        "text_in_safe_zones": true,
+        "file_size_ok": true,
+        "escape_happened": true,
+        "pacing_rules": true,
+        "fingerprint_new": true
+       },
+       "status": "scheduled",
+       "preview_url": "https://github.com/karoonaiagent2-beep/bounce-breakout/releases/download/batch-202612207948/20261220-3.mp4",
+       "approved_at": "2026-12-20T02:08:20.769633+00:00",
+       "youtube_id": "TFF7u5oMBPs"
+      },
+      "action": "facebook_post"
+     },
+     "output": {
+      "ok": true,
+      "platform": "facebook",
+      "post_id": "1040643125094685",
+      "detail": "published"
+     }
+    },
+    {
+     "agent": "producer",
+     "note": "202612207948: freed storage for 1 clip(s)"
+    }
+   ],
+   "status": "ok",
+   "finished": "2026-12-20T12:20:18.017912+00:00",
+   "posted": [
+    "20261220-3"
+   ]
   }
  ]
 }

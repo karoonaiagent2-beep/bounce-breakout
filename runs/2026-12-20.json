@@ -7820,6 +7820,127 @@
    "steps": [],
    "status": "ok",
    "finished": "2026-12-20T11:13:05.491471+00:00"
+  },
+  {
+   "kind": "publish",
+   "started": "2026-12-20T11:23:39.655587+00:00",
+   "steps": [
+    {
+     "agent": "publisher[20261220-1]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 51.6,
+     "input": {
+      "video": {
+       "video_id": "20261220-1",
+       "batch_id": "202612207948",
+       "number": 1,
+       "slot_index": 0,
+       "slot_utc": "2026-12-20T11:22:00Z",
+       "slot_hhmm": "11:22",
+       "slot_bkk": "2026-12-20 18:22",
+       "format": "boss_ring",
+       "format_name": "Boss ring",
+       "mechanics": [
+        "ring_hp",
+        "turbo_spin",
+        "twin_gaps"
+       ],
+       "theme": "ink_wash",
+       "rings": 8,
+       "title": "One ball, 8 rings, hit points",
+       "description": "Pure simulation, no edits: 8 rings with hit points, turbo spin, twin gaps.\nFinal escape after 154 bounces at 49.8s.",
+       "hashtags_youtube": [
+        "#shorts",
+        "#bouncingball",
+        "#asmr",
+        "#marblerace",
+        "#physicssimulation"
+       ],
+       "hashtags_facebook": [
+        "#reels",
+        "#bouncingball",
+        "#asmr",
+        "#marblerace",
+        "#physicssimulation"
+       ],
+       "pinned_comment": "Which ring almost trapped it?",
+       "hook": [
+        "Final ring: 15 HP boss"
+       ],
+       "duration": 55.9,
+       "lufs": -14.3,
+       "true_peak": -1.2,
+       "final_escape_s": 49.825,
+       "bounces": 154,
+       "fingerprint": "88fc44f2c421f29b0e3c730545515cd2475ef4e9206277c6dae811763eaea54e",
+       "melody_fp": "ebff028aacc735e809ce05be536002feabe440a1fa2a4038d189e44e38087a77",
+       "melody": [
+        75,
+        74,
+        70,
+        72,
+        74,
+        75,
+        77,
+        70,
+        75,
+        74,
+        77,
+        79,
+        "... 4 more"
+       ],
+       "music": {
+        "mode": "aeolian",
+        "tempo": 105,
+        "timbre": "chip_pulse",
+        "root": 55
+       },
+       "seed": 4781717086,
+       "seed_tries": 87,
+       "mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/202612207948/20261220-1.mp4",
+       "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/202612207948/20261220-1_sheet.jpg",
+       "qa": {
+        "duration_55_59": true,
+        "resolution_1080x1920": true,
+        "fps_30": true,
+        "video_h264": true,
+        "audio_aac_stereo_48k": true,
+        "audio_bitrate_192k": true,
+        "loudness_about_-14": true,
+        "true_peak_le_-1": true,
+        "no_black_frames": true,
+        "no_frozen_frames": true,
+        "text_in_safe_zones": true,
+        "file_size_ok": true,
+        "escape_happened": true,
+        "pacing_rules": true,
+        "fingerprint_new": true
+       },
+       "status": "scheduled",
+       "preview_url": "https://github.com/karoonaiagent2-beep/bounce-breakout/releases/download/batch-202612207948/20261220-1.mp4",
+       "approved_at": "2026-12-20T02:08:20.769577+00:00",
+       "youtube_id": "B8AYcNvA_N8"
+      },
+      "action": "facebook_post"
+     },
+     "output": {
+      "ok": true,
+      "platform": "facebook",
+      "post_id": "2282764842609477",
+      "detail": "published"
+     }
+    },
+    {
+     "agent": "producer",
+     "note": "202612207948: freed storage for 1 clip(s)"
+    }
+   ],
+   "status": "ok",
+   "finished": "2026-12-20T11:24:33.343161+00:00",
+   "posted": [
+    "20261220-1"
+   ]
   }
  ]
 }

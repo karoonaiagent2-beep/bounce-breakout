@@ -12,3 +12,6 @@
 {"date": "2026-12-20", "format": "boss_ring", "hook": ["Final ring: 15 HP boss"], "mode": "aeolian", "palette": 0, "slot": 0, "theme": "ink_wash", "timbre": "chip_pulse", "video_id": "20261220-1"}
 {"date": "2026-12-20", "format": "chain_reaction", "hook": ["Chain reaction: 9 rings"], "mode": "minor_pent", "palette": 0, "slot": 1, "theme": "paper_cut", "timbre": "fm_bell", "video_id": "20261220-2"}
 {"date": "2026-12-20", "format": "shrinking_arena", "hook": ["Less room every second"], "mode": "minor_pent", "palette": 0, "slot": 2, "theme": "glass", "timbre": "soft_square", "video_id": "20261220-3"}
+{"date": "2026-12-21", "format": "saw_split", "hook": ["4 rings, 1 ball,", "2 hungry saw(s)"], "mode": "aeolian", "palette": 1, "slot": 0, "theme": "pixel_8bit", "timbre": "chip_pulse", "video_id": "20261221-1"}
+{"date": "2026-12-21", "format": "overflow", "hook": ["Every bounce", "splits it in two"], "mode": "major_pent", "palette": 1, "slot": 1, "theme": "neon_tubes", "timbre": "soft_square", "video_id": "20261221-2"}
+{"date": "2026-12-21", "format": "guess_winner", "hook": ["Which ball escapes first?"], "mode": "major_pent", "palette": 1, "slot": 2, "theme": "retro_crt", "timbre": "soft_square", "video_id": "20261221-3"}

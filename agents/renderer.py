@@ -26,6 +26,8 @@ def run(inp: dict) -> dict:
     r = Renderer(inp["level"], sim.frames, sim.events, inp["art"], phys, inp["seed"])
     out = Path(inp["out_mp4"])
     out.parent.mkdir(parents=True, exist_ok=True)
-    rep = render_video(r, Path(inp["wav"]), out, preset=inp.get("preset") or "medium")
+    # thousands of small balls compress badly: a slightly higher CRF keeps crowd clips well under the size cap
+    crf = 21 if inp["level"].get("crowd") else 17
+    rep = render_video(r, Path(inp["wav"]), out, crf=crf, preset=inp.get("preset") or "medium")
     return {"mp4": str(out), "frames": rep["frames"], "violation_count": rep["violation_count"],
             "safe_zone_violations": rep["safe_zone_violations"], "events_match": match}

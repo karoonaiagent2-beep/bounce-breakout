@@ -24,6 +24,9 @@ BAND_L, BAND_R = W - SAFE_X, SAFE_X
 BAND_W = BAND_R - BAND_L          # 756
 CX, CY = W // 2, 840              # arena centre = frame centre
 ARENA_SCALE = (BAND_W / 2 - 8) / 450.0   # simulation units -> pixels (arena size 450 fits the band)
+# crowd formats (overflow, saw vs split) fill the screen width; only the outer ring edge reaches under
+# the platform buttons on the right, all text stays inside the safe zones
+CROWD_SCALE = (W / 2 - 24) / 450.0
 TAU = 2 * math.pi
 
 
@@ -556,7 +559,7 @@ class Renderer:
         if self.glow > 0:
             g = self.gctx
             g.set_operator(cairo.OPERATOR_CLEAR); g.paint(); g.set_operator(cairo.OPERATOR_OVER)
-        k = ARENA_SCALE
+        k = CROWD_SCALE if self.level.get("crowd") else ARENA_SCALE
         c.save(); c.translate(CX * (1 - k), CY * (1 - k)); c.scale(k, k)
         if self.art.get("pixelate"):
             c.set_antialias(cairo.ANTIALIAS_NONE)

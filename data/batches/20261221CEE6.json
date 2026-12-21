@@ -4,7 +4,7 @@
  "created": "2026-12-20T20:46:58.658564+00:00",
  "status": "awaiting",
  "email_at_utc": "2026-12-21T00:30:00Z",
- "email_sent": false,
+ "email_sent": true,
  "deadline_utc": "2026-12-21T11:00:00Z",
  "videos": [
   {
@@ -279,5 +279,10 @@
   }
  ],
  "processed_messages": [],
- "log": []
+ "log": [
+  {
+   "t": "2026-12-21T00:50:55.012084+00:00",
+   "event": "approval email sent"
+  }
+ ]
 }

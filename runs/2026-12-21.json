@@ -5443,6 +5443,125 @@
    "status": "ok",
    "finished": "2026-12-21T10:44:23.762651+00:00",
    "posted": []
+  },
+  {
+   "kind": "publish",
+   "started": "2026-12-21T11:24:25.741907+00:00",
+   "steps": [
+    {
+     "agent": "publisher[20261221-1]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 61.4,
+     "input": {
+      "video": {
+       "video_id": "20261221-1",
+       "batch_id": "20261221CEE6",
+       "number": 1,
+       "slot_index": 0,
+       "slot_utc": "2026-12-21T11:22:00Z",
+       "slot_hhmm": "11:22",
+       "slot_bkk": "2026-12-21 18:22",
+       "format": "saw_split",
+       "format_name": "Saw vs split",
+       "mechanics": [
+        "ball_splits",
+        "ring_hp",
+        "saw",
+        "turbo_spin"
+       ],
+       "theme": "pixel_8bit",
+       "rings": 4,
+       "title": "Every hit splits a ball: 4 rings",
+       "description": "An original physics simulation: every hard wall hit splits a ball and costs the ring 1 HP. Nothing is steered.\nThe saw destroyed 2,447 balls; 1,925 were left at the end.",
+       "hashtags_youtube": [
+        "#shorts",
+        "#satisfying",
+        "#asmr"
+       ],
+       "hashtags_facebook": [
+        "#reels",
+        "#satisfying",
+        "#asmr"
+       ],
+       "pinned_comment": "Should the next one have a saw?",
+       "hook": [
+        "4 rings, 1 ball,",
+        "2 hungry saw(s)"
+       ],
+       "duration": 55.933,
+       "lufs": -14.1,
+       "true_peak": -1.6,
+       "final_escape_s": 49.4083,
+       "bounces": 16536,
+       "fingerprint": "a2290f1882223c99b0dd3a758b28a6d83052f7e2aca004505a79214cce12fa46",
+       "melody_fp": "5984e3496ec4bd4a4d1378b6273ad2e7a1d26ad64a40b831756e9964001b5877",
+       "melody": [
+        68,
+        63,
+        70,
+        68,
+        76,
+        70,
+        71,
+        68,
+        75,
+        71,
+        76,
+        70,
+        "... 4 more"
+       ],
+       "music": {
+        "mode": "aeolian",
+        "tempo": 107,
+        "timbre": "chip_pulse",
+        "root": 56
+       },
+       "seed": 1228163000,
+       "seed_tries": 1,
+       "mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261221CEE6/20261221-1.mp4",
+       "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261221CEE6/20261221-1_sheet.jpg",
+       "qa": {
+        "duration_55_59": true,
+        "resolution_1080x1920": true,
+        "fps_30": true,
+        "video_h264": true,
+        "audio_aac_stereo_48k": true,
+        "audio_bitrate_192k": true,
+        "loudness_about_-14": true,
+        "true_peak_le_-1": true,
+        "no_black_frames": true,
+        "no_frozen_frames": true,
+        "text_in_safe_zones": true,
+        "file_size_ok": true,
+        "escape_happened": true,
+        "pacing_rules": true,
+        "fingerprint_new": true
+       },
+       "status": "scheduled",
+       "preview_url": "https://github.com/karoonaiagent2-beep/bounce-breakout/releases/download/batch-20261221CEE6/20261221-1.mp4",
+       "approved_at": "2026-12-21T02:10:46.462168+00:00",
+       "youtube_id": "TwCb5gvQn58"
+      },
+      "action": "facebook_post"
+     },
+     "output": {
+      "ok": true,
+      "platform": "facebook",
+      "post_id": "1526462596008767",
+      "detail": "published"
+     }
+    },
+    {
+     "agent": "producer",
+     "note": "20261221CEE6: freed storage for 1 clip(s)"
+    }
+   ],
+   "status": "ok",
+   "finished": "2026-12-21T11:25:29.884697+00:00",
+   "posted": [
+    "20261221-1"
+   ]
   }
  ]
 }

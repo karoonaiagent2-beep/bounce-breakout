@@ -5946,6 +5946,131 @@
    "steps": [],
    "status": "ok",
    "finished": "2026-12-22T11:11:17.307101+00:00"
+  },
+  {
+   "kind": "publish",
+   "started": "2026-12-22T11:19:07.428054+00:00",
+   "steps": [
+    {
+     "agent": "publisher[20261222-1]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 27.0,
+     "input": {
+      "video": {
+       "video_id": "20261222-1",
+       "batch_id": "202612221B15",
+       "number": 1,
+       "slot_index": 0,
+       "slot_utc": "2026-12-22T11:22:00Z",
+       "slot_hhmm": "11:22",
+       "slot_bkk": "2026-12-22 18:22",
+       "format": "named_stages",
+       "format_name": "Named stages",
+       "mechanics": [
+        "accelerating",
+        "blink",
+        "swing",
+        "tiny_gap",
+        "triple_gaps",
+        "twin_gaps"
+       ],
+       "theme": "blueprint",
+       "rings": 7,
+       "title": "Escape 7 rings (speed-up)",
+       "description": "Real-time physics: 7 rings using speed-up, blink, swing, tiny gap, triple gaps, twin gaps.\n183 bounces, 49.7 seconds, 7 rings broken.",
+       "hashtags_youtube": [
+        "#shorts",
+        "#bouncingball",
+        "#marblerace",
+        "#asmr",
+        "#physics"
+       ],
+       "hashtags_facebook": [
+        "#reels",
+        "#bouncingball",
+        "#marblerace",
+        "#asmr",
+        "#physics"
+       ],
+       "pinned_comment": "Should the next one have more rings?",
+       "hook": [
+        "Stage by stage:",
+        "7 ring rules"
+       ],
+       "duration": 55.633,
+       "lufs": -14.0,
+       "true_peak": -1.7,
+       "final_escape_s": 49.6639,
+       "bounces": 183,
+       "fingerprint": "d0e729c521cde04c1f233a66fa9e0f7a33ec9d975594c45aa7189e5d5e6eae45",
+       "melody_fp": "90c84425df6cc62fac5160fb1b814ed8eaf4db541080f546a2dc8dfa95a4b701",
+       "melody": [
+        83,
+        85,
+        77,
+        79,
+        85,
+        81,
+        77,
+        73,
+        89,
+        85,
+        81,
+        77,
+        "... 4 more"
+       ],
+       "music": {
+        "mode": "whole_tone",
+        "tempo": 121,
+        "timbre": "soft_square",
+        "root": 61
+       },
+       "seed": 4396267470,
+       "seed_tries": 471,
+       "mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/202612221B15/20261222-1.mp4",
+       "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/202612221B15/20261222-1_sheet.jpg",
+       "qa": {
+        "duration_55_59": true,
+        "resolution_1080x1920": true,
+        "fps_30": true,
+        "video_h264": true,
+        "audio_aac_stereo_48k": true,
+        "audio_bitrate_192k": true,
+        "loudness_about_-14": true,
+        "true_peak_le_-1": true,
+        "no_black_frames": true,
+        "no_frozen_frames": true,
+        "text_in_safe_zones": true,
+        "file_size_ok": true,
+        "escape_happened": true,
+        "pacing_rules": true,
+        "fingerprint_new": true
+       },
+       "status": "scheduled",
+       "preview_url": "https://github.com/karoonaiagent2-beep/bounce-breakout/releases/download/batch-202612221B15/20261222-1.mp4",
+       "approved_at": "2026-12-22T08:34:36.153198+00:00",
+       "youtube_id": "BbRBufrsl84"
+      },
+      "action": "facebook_post"
+     },
+     "output": {
+      "ok": true,
+      "platform": "facebook",
+      "post_id": "1856684935578614",
+      "detail": "published"
+     }
+    },
+    {
+     "agent": "producer",
+     "note": "202612221B15: freed storage for 1 clip(s)"
+    }
+   ],
+   "status": "ok",
+   "finished": "2026-12-22T11:19:36.020438+00:00",
+   "posted": [
+    "20261222-1"
+   ]
   }
  ]
 }

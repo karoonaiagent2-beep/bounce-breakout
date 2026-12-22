@@ -6208,6 +6208,128 @@
    "posted": [
     "20261222-2"
    ]
+  },
+  {
+   "kind": "publish",
+   "started": "2026-12-22T12:18:46.537451+00:00",
+   "steps": [
+    {
+     "agent": "publisher[20261222-3]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 50.6,
+     "input": {
+      "video": {
+       "video_id": "20261222-3",
+       "batch_id": "202612221B15",
+       "number": 3,
+       "slot_index": 2,
+       "slot_utc": "2026-12-22T12:17:00Z",
+       "slot_hhmm": "12:17",
+       "slot_bkk": "2026-12-22 19:17",
+       "format": "race",
+       "format_name": "Race",
+       "mechanics": [
+        "accelerating",
+        "blink",
+        "triple_gaps",
+        "turbo_spin"
+       ],
+       "theme": "sunset_synth",
+       "rings": 6,
+       "title": "Speed-up rings! Can it get out?",
+       "description": "Real-time physics: 6 rings using speed-up, blink, triple gaps, turbo spin.\nYellow got out first after 48.4s.",
+       "hashtags_youtube": [
+        "#shorts",
+        "#simulation",
+        "#physicssimulation",
+        "#ballescape",
+        "#escape"
+       ],
+       "hashtags_facebook": [
+        "#reels",
+        "#simulation",
+        "#physicssimulation",
+        "#ballescape",
+        "#escape"
+       ],
+       "pinned_comment": "Did your color win?",
+       "hook": [
+        "Who escapes 6 rings first?"
+       ],
+       "duration": 55.233,
+       "lufs": -14.0,
+       "true_peak": -1.7,
+       "final_escape_s": 48.4083,
+       "bounces": 424,
+       "fingerprint": "b617550fa9e56bda0f7600ae954b24fda2a98601c88352f276f99c3425bc5881",
+       "melody_fp": "eda701962e663459856cdbb6be62dd5447cb41369f43e5c2687a32cf9d462add",
+       "melody": [
+        76,
+        67,
+        64,
+        72,
+        81,
+        84,
+        91,
+        81,
+        79,
+        84,
+        86,
+        79,
+        "... 4 more"
+       ],
+       "music": {
+        "mode": "major_pent",
+        "tempo": 116,
+        "timbre": "glass_bell",
+        "root": 60
+       },
+       "seed": 4396469136,
+       "seed_tries": 137,
+       "mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/202612221B15/20261222-3.mp4",
+       "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/202612221B15/20261222-3_sheet.jpg",
+       "qa": {
+        "duration_55_59": true,
+        "resolution_1080x1920": true,
+        "fps_30": true,
+        "video_h264": true,
+        "audio_aac_stereo_48k": true,
+        "audio_bitrate_192k": true,
+        "loudness_about_-14": true,
+        "true_peak_le_-1": true,
+        "no_black_frames": true,
+        "no_frozen_frames": true,
+        "text_in_safe_zones": true,
+        "file_size_ok": true,
+        "escape_happened": true,
+        "pacing_rules": true,
+        "fingerprint_new": true
+       },
+       "status": "scheduled",
+       "preview_url": "https://github.com/karoonaiagent2-beep/bounce-breakout/releases/download/batch-202612221B15/20261222-3.mp4",
+       "approved_at": "2026-12-22T08:34:36.153228+00:00",
+       "youtube_id": "OmhLq55PNMk"
+      },
+      "action": "facebook_post"
+     },
+     "output": {
+      "ok": true,
+      "platform": "facebook",
+      "post_id": "1182498931056395",
+      "detail": "published"
+     }
+    },
+    {
+     "agent": "producer",
+     "note": "202612221B15: freed storage for 1 clip(s)"
+    }
+   ],
+   "status": "ok",
+   "finished": "2026-12-22T12:19:40.864113+00:00",
+   "posted": [
+    "20261222-3"
+   ]
   }
  ]
 }

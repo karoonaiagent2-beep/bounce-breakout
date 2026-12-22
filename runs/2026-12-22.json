@@ -6086,6 +6086,128 @@
    "steps": [],
    "status": "ok",
    "finished": "2026-12-22T11:53:27.005650+00:00"
+  },
+  {
+   "kind": "publish",
+   "started": "2026-12-22T12:00:56.695229+00:00",
+   "steps": [
+    {
+     "agent": "publisher[20261222-2]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 37.1,
+     "input": {
+      "video": {
+       "video_id": "20261222-2",
+       "batch_id": "202612221B15",
+       "number": 2,
+       "slot_index": 1,
+       "slot_utc": "2026-12-22T11:55:00Z",
+       "slot_hhmm": "11:55",
+       "slot_bkk": "2026-12-22 18:55",
+       "format": "boss_ring",
+       "format_name": "Boss ring",
+       "mechanics": [
+        "blink",
+        "ring_hp",
+        "swing",
+        "twin_gaps"
+       ],
+       "theme": "pastel",
+       "rings": 6,
+       "title": "Escape 6 rings (blink)",
+       "description": "Every bounce is simulated. 6 rings, blink, hit points, swing, twin gaps, one result.\nFinal escape after 159 bounces at 49.5s.",
+       "hashtags_youtube": [
+        "#shorts",
+        "#satisfying",
+        "#oddlysatisfying",
+        "#simulation",
+        "#marblerace"
+       ],
+       "hashtags_facebook": [
+        "#reels",
+        "#satisfying",
+        "#oddlysatisfying",
+        "#simulation",
+        "#marblerace"
+       ],
+       "pinned_comment": "Which color did you pick?",
+       "hook": [
+        "Beat the boss ring!"
+       ],
+       "duration": 55.633,
+       "lufs": -14.3,
+       "true_peak": -1.4,
+       "final_escape_s": 49.4972,
+       "bounces": 159,
+       "fingerprint": "dd1175cc961e820f6fda7809dcd2b3d3e4b4cb709169f24cb1b8a5752f279654",
+       "melody_fp": "f3aa14ad9206ea4f7fa4b34e9ca33342eb26fb0d68ed8eb30e3cc6e1586f53b4",
+       "melody": [
+        73,
+        66,
+        71,
+        68,
+        80,
+        73,
+        75,
+        73,
+        78,
+        75,
+        80,
+        78,
+        "... 4 more"
+       ],
+       "music": {
+        "mode": "minor_pent",
+        "tempo": 102,
+        "timbre": "pluck",
+        "root": 56
+       },
+       "seed": 4404145074,
+       "seed_tries": 75,
+       "mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/202612221B15/20261222-2.mp4",
+       "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/202612221B15/20261222-2_sheet.jpg",
+       "qa": {
+        "duration_55_59": true,
+        "resolution_1080x1920": true,
+        "fps_30": true,
+        "video_h264": true,
+        "audio_aac_stereo_48k": true,
+        "audio_bitrate_192k": true,
+        "loudness_about_-14": true,
+        "true_peak_le_-1": true,
+        "no_black_frames": true,
+        "no_frozen_frames": true,
+        "text_in_safe_zones": true,
+        "file_size_ok": true,
+        "escape_happened": true,
+        "pacing_rules": true,
+        "fingerprint_new": true
+       },
+       "status": "scheduled",
+       "preview_url": "https://github.com/karoonaiagent2-beep/bounce-breakout/releases/download/batch-202612221B15/20261222-2.mp4",
+       "approved_at": "2026-12-22T08:34:36.153222+00:00",
+       "youtube_id": "llqjfC64Se8"
+      },
+      "action": "facebook_post"
+     },
+     "output": {
+      "ok": true,
+      "platform": "facebook",
+      "post_id": "41927352903529931",
+      "detail": "published"
+     }
+    },
+    {
+     "agent": "producer",
+     "note": "202612221B15: freed storage for 1 clip(s)"
+    }
+   ],
+   "status": "ok",
+   "finished": "2026-12-22T12:01:35.801654+00:00",
+   "posted": [
+    "20261222-2"
+   ]
   }
  ]
 }

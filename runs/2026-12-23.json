@@ -5954,6 +5954,122 @@
    "status": "ok",
    "finished": "2026-12-23T10:40:40.919097+00:00",
    "posted": []
+  },
+  {
+   "kind": "publish",
+   "started": "2026-12-23T11:29:35.676073+00:00",
+   "steps": [
+    {
+     "agent": "publisher[20261223-1]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 30.3,
+     "input": {
+      "video": {
+       "video_id": "20261223-1",
+       "batch_id": "2026122326E2",
+       "number": 1,
+       "slot_index": 0,
+       "slot_utc": "2026-12-23T11:22:00Z",
+       "slot_hhmm": "11:22",
+       "slot_bkk": "2026-12-23 18:22",
+       "format": "shrinking_arena",
+       "format_name": "Shrinking arena",
+       "mechanics": [
+        "bouncy_sticky",
+        "swing"
+       ],
+       "theme": "glass",
+       "rings": 8,
+       "title": "The bouncy vs sticky challenge: 8 rings",
+       "description": "An original physics simulation: 8 rings with bouncy vs sticky, swing. The ball is never steered.\nFinal escape after 189 bounces at 48.9s.",
+       "hashtags_youtube": [
+        "#shorts",
+        "#asmr",
+        "#bouncingball"
+       ],
+       "hashtags_facebook": [
+        "#reels",
+        "#asmr",
+        "#bouncingball"
+       ],
+       "pinned_comment": "Faster rings or tinier gaps next time?",
+       "hook": [
+        "The rings are shrinking!"
+       ],
+       "duration": 55.367,
+       "lufs": -14.1,
+       "true_peak": -1.6,
+       "final_escape_s": 48.9472,
+       "bounces": 189,
+       "fingerprint": "a5c2940493d4da9b8a402b513e673504b305cfcfdf9ab3f4ce10649ad5df4ee6",
+       "melody_fp": "661afdbb5de1b19e9bbacfc0d3b287c9a0670763437a6aab5176123339894423",
+       "melody": [
+        67,
+        72,
+        79,
+        70,
+        70,
+        70,
+        79,
+        72,
+        74,
+        74,
+        67,
+        72,
+        "... 4 more"
+       ],
+       "music": {
+        "mode": "minor_pent",
+        "tempo": 134,
+        "timbre": "warm_saw",
+        "root": 55
+       },
+       "seed": 2371344151,
+       "seed_tries": 152,
+       "mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/2026122326E2/20261223-1.mp4",
+       "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/2026122326E2/20261223-1_sheet.jpg",
+       "qa": {
+        "duration_55_59": true,
+        "resolution_1080x1920": true,
+        "fps_30": true,
+        "video_h264": true,
+        "audio_aac_stereo_48k": true,
+        "audio_bitrate_192k": true,
+        "loudness_about_-14": true,
+        "true_peak_le_-1": true,
+        "no_black_frames": true,
+        "no_frozen_frames": true,
+        "text_in_safe_zones": true,
+        "file_size_ok": true,
+        "escape_happened": true,
+        "pacing_rules": true,
+        "fingerprint_new": true
+       },
+       "status": "scheduled",
+       "preview_url": "https://github.com/karoonaiagent2-beep/bounce-breakout/releases/download/batch-2026122326E2/20261223-1.mp4",
+       "approved_at": "2026-12-23T07:49:50.926255+00:00",
+       "youtube_id": "H_Nn52l-QMI"
+      },
+      "action": "facebook_post"
+     },
+     "output": {
+      "ok": true,
+      "platform": "facebook",
+      "post_id": "1933562868084570",
+      "detail": "published"
+     }
+    },
+    {
+     "agent": "producer",
+     "note": "2026122326E2: freed storage for 1 clip(s)"
+    }
+   ],
+   "status": "ok",
+   "finished": "2026-12-23T11:30:08.303866+00:00",
+   "posted": [
+    "20261223-1"
+   ]
   }
  ]
 }

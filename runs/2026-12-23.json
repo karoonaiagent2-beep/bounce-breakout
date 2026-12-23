@@ -6078,6 +6078,129 @@
    "status": "ok",
    "finished": "2026-12-23T11:35:02.454278+00:00",
    "posted": []
+  },
+  {
+   "kind": "publish",
+   "started": "2026-12-23T11:59:35.357296+00:00",
+   "steps": [
+    {
+     "agent": "publisher[20261223-2]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 50.6,
+     "input": {
+      "video": {
+       "video_id": "20261223-2",
+       "batch_id": "2026122326E2",
+       "number": 2,
+       "slot_index": 1,
+       "slot_utc": "2026-12-23T11:55:00Z",
+       "slot_hhmm": "11:55",
+       "slot_bkk": "2026-12-23 18:55",
+       "format": "named_stages",
+       "format_name": "Named stages",
+       "mechanics": [
+        "bouncy_sticky",
+        "reverse_every",
+        "ring_hp",
+        "swing",
+        "triple_gaps"
+       ],
+       "theme": "candy",
+       "rings": 6,
+       "title": "Escape 6 rings (bouncy vs sticky)",
+       "description": "An original physics simulation: 6 rings with bouncy vs sticky, reverse, hit points, swing, triple gaps. The ball is never steered.\nIt took 184 bounces and 50.5 seconds.",
+       "hashtags_youtube": [
+        "#shorts",
+        "#physicssimulation",
+        "#satisfying",
+        "#simulation",
+        "#bouncingball"
+       ],
+       "hashtags_facebook": [
+        "#reels",
+        "#physicssimulation",
+        "#satisfying",
+        "#simulation",
+        "#bouncingball"
+       ],
+       "pinned_comment": "Would you add gravity flips to this one?",
+       "hook": [
+        "Beat every stage: 6 rings"
+       ],
+       "duration": 56.5,
+       "lufs": -14.1,
+       "true_peak": -1.7,
+       "final_escape_s": 50.55,
+       "bounces": 184,
+       "fingerprint": "7ee415c173dfb7f46eac99450274ebc5126e0d629392e8cf9e83655a1e86bf5b",
+       "melody_fp": "4d8ec8db73085b6fe5c0f7c3083f507c59693b8b11ae5035d1ab32c94b754d7f",
+       "melody": [
+        85,
+        79,
+        87,
+        85,
+        87,
+        81,
+        88,
+        87,
+        83,
+        81,
+        79,
+        78,
+        "... 4 more"
+       ],
+       "music": {
+        "mode": "melodic_minor",
+        "tempo": 95,
+        "timbre": "soft_square",
+        "root": 64
+       },
+       "seed": 2379222084,
+       "seed_tries": 85,
+       "mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/2026122326E2/20261223-2.mp4",
+       "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/2026122326E2/20261223-2_sheet.jpg",
+       "qa": {
+        "duration_55_59": true,
+        "resolution_1080x1920": true,
+        "fps_30": true,
+        "video_h264": true,
+        "audio_aac_stereo_48k": true,
+        "audio_bitrate_192k": true,
+        "loudness_about_-14": true,
+        "true_peak_le_-1": true,
+        "no_black_frames": true,
+        "no_frozen_frames": true,
+        "text_in_safe_zones": true,
+        "file_size_ok": true,
+        "escape_happened": true,
+        "pacing_rules": true,
+        "fingerprint_new": true
+       },
+       "status": "scheduled",
+       "preview_url": "https://github.com/karoonaiagent2-beep/bounce-breakout/releases/download/batch-2026122326E2/20261223-2.mp4",
+       "approved_at": "2026-12-23T07:49:50.926288+00:00",
+       "youtube_id": "TPn7xa5bN-k"
+      },
+      "action": "facebook_post"
+     },
+     "output": {
+      "ok": true,
+      "platform": "facebook",
+      "post_id": "4643980509182277",
+      "detail": "published"
+     }
+    },
+    {
+     "agent": "producer",
+     "note": "2026122326E2: freed storage for 1 clip(s)"
+    }
+   ],
+   "status": "ok",
+   "finished": "2026-12-23T12:00:28.164097+00:00",
+   "posted": [
+    "20261223-2"
+   ]
   }
  ]
 }

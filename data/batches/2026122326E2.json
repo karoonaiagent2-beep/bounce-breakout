@@ -290,10 +290,13 @@
     "pacing_rules": true,
     "fingerprint_new": true
    },
-   "status": "scheduled",
-   "preview_url": "https://github.com/karoonaiagent2-beep/bounce-breakout/releases/download/batch-2026122326E2/20261223-3.mp4",
+   "status": "posted",
+   "preview_url": null,
    "approved_at": "2026-12-23T07:49:50.926294+00:00",
-   "youtube_id": "cMF1Q5tmiYE"
+   "youtube_id": "cMF1Q5tmiYE",
+   "facebook_id": "1728040172290105",
+   "youtube_comment_id": "Ugze8ME6XokCrspjXqN4AaABAg",
+   "storage_freed": "2026-12-23T12:19:36.453074+00:00"
   }
  ],
  "processed_messages": [

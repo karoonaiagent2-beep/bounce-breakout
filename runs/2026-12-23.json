@@ -5511,6 +5511,77 @@
    "steps": [],
    "status": "ok",
    "finished": "2026-12-23T06:30:55.672851+00:00"
+  },
+  {
+   "kind": "analyst",
+   "started": "2026-12-23T06:48:42.364003+00:00",
+   "steps": [
+    {
+     "agent": "analyst",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 9.0,
+     "input": {
+      "now": "2026-12-23T06:48:42.361815+00:00"
+     },
+     "output": {
+      "updated_posts": 27,
+      "weights": {
+       "formats": {
+        "classic": 0.8888,
+        "named_stages": 0.9311,
+        "race": 0.8917,
+        "countdown": 1.0548,
+        "guess_winner": 1.1296,
+        "chain_reaction": 0.9003,
+        "maze_rings": 0.8014,
+        "gravity_flip": 1.1438,
+        "shrinking_arena": 1.2306,
+        "boss_ring": 0.8777,
+        "overflow": 1.1296,
+        "saw_split": 1.1296
+       },
+       "themes": {
+        "neon_tubes": 1.1286,
+        "pixel_8bit": 1.1286,
+        "pastel": 0.8833,
+        "chalkboard": 0.8937,
+        "glass": 1.2295,
+        "retro_crt": 0.9829,
+        "paper_cut": 0.8031,
+        "space": 0.8959,
+        "blueprint": 1.1286,
+        "candy": 1.0539,
+        "ink_wash": 1.0889,
+        "sunset_synth": 0.883
+       },
+       "slots": {
+        "00:00": 1.0217,
+        "01:00": 0.8065,
+        "03:00": 1.0217,
+        "06:00": 1.0217,
+        "09:00": 1.0217,
+        "12:00": 1.0217,
+        "14:00": 1.0217,
+        "16:00": 1.0217,
+        "18:00": 1.0217,
+        "20:00": 1.0217,
+        "22:00": 1.0217
+       },
+       "updated": "2026-12-23T06:48:42.361815+00:00",
+       "samples": 13
+      },
+      "slots_utc": [
+       "11:22",
+       "11:55",
+       "12:17"
+      ],
+      "summary_sent": false
+     }
+    }
+   ],
+   "status": "ok",
+   "finished": "2026-12-23T06:48:51.640161+00:00"
   }
  ]
 }

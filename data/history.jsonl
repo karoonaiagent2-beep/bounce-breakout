@@ -24,3 +24,6 @@
 {"date": "2026-12-24", "format": "guess_winner", "hook": ["Guess the winner! 4 balls"], "mode": "phrygian", "palette": 0, "slot": 0, "theme": "chalkboard", "timbre": "warm_saw", "video_id": "20261224-1"}
 {"date": "2026-12-24", "format": "classic", "hook": ["Will this ball", "break all 10 rings?"], "mode": "dorian", "palette": 0, "slot": 1, "theme": "blueprint", "timbre": "soft_square", "video_id": "20261224-2"}
 {"date": "2026-12-24", "format": "countdown", "hook": ["Beat the clock: 48 seconds"], "mode": "whole_tone", "palette": 0, "slot": 2, "theme": "ink_wash", "timbre": "glass_bell", "video_id": "20261224-3"}
+{"date": "2026-12-25", "format": "chain_reaction", "hook": ["Each break", "spawns a new ball"], "mode": "ionian", "palette": 1, "slot": 0, "theme": "sunset_synth", "timbre": "fm_bell", "video_id": "20261225-1"}
+{"date": "2026-12-25", "format": "gravity_flip", "hook": ["Gravity keeps switching!"], "mode": "mixolydian", "palette": 0, "slot": 1, "theme": "space", "timbre": "kalimba", "video_id": "20261225-2"}
+{"date": "2026-12-25", "format": "boss_ring", "hook": ["6 rings + a", "boss with 16 HP"], "mode": "mixolydian", "palette": 1, "slot": 2, "theme": "glass", "timbre": "marimba", "video_id": "20261225-3"}

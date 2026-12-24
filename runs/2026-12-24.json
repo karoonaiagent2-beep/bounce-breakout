@@ -6994,6 +6994,129 @@
    "status": "ok",
    "finished": "2026-12-24T10:45:17.666843+00:00",
    "posted": []
+  },
+  {
+   "kind": "publish",
+   "started": "2026-12-24T11:24:16.393762+00:00",
+   "steps": [
+    {
+     "agent": "publisher[20261224-1]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 61.8,
+     "input": {
+      "video": {
+       "video_id": "20261224-1",
+       "batch_id": "20261224F02C",
+       "number": 1,
+       "slot_index": 0,
+       "slot_utc": "2026-12-24T11:22:00Z",
+       "slot_hhmm": "11:22",
+       "slot_bkk": "2026-12-24 18:22",
+       "format": "guess_winner",
+       "format_name": "Guess the winner",
+       "mechanics": [
+        "blink",
+        "constant_spin",
+        "spiral_alignment",
+        "swing",
+        "triple_gaps"
+       ],
+       "theme": "chalkboard",
+       "rings": 6,
+       "title": "The blink challenge: 6 rings",
+       "description": "Pure simulation, no edits: 6 rings with blink, spin, spiral, swing, triple gaps.\nWinner: Blue at 49.6s.",
+       "hashtags_youtube": [
+        "#shorts",
+        "#simulation",
+        "#physicssimulation",
+        "#physics",
+        "#asmr"
+       ],
+       "hashtags_facebook": [
+        "#reels",
+        "#simulation",
+        "#physicssimulation",
+        "#physics",
+        "#asmr"
+       ],
+       "pinned_comment": "Which color did you pick?",
+       "hook": [
+        "Guess the winner! 4 balls"
+       ],
+       "duration": 55.867,
+       "lufs": -14.0,
+       "true_peak": -1.7,
+       "final_escape_s": 49.5889,
+       "bounces": 548,
+       "fingerprint": "3e623549ea230358b1e3de66f0bf24de528dbe702eceba8097a915fc9337446d",
+       "melody_fp": "8538c430b0d370b24194f1fbced380721aba8517f620e3b4d7f46b7c0f15c4fb",
+       "melody": [
+        76,
+        81,
+        74,
+        69,
+        78,
+        76,
+        83,
+        84,
+        74,
+        79,
+        72,
+        67,
+        "... 4 more"
+       ],
+       "music": {
+        "mode": "phrygian",
+        "tempo": 117,
+        "timbre": "warm_saw",
+        "root": 59
+       },
+       "seed": 9446717134,
+       "seed_tries": 135,
+       "mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261224F02C/20261224-1.mp4",
+       "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261224F02C/20261224-1_sheet.jpg",
+       "qa": {
+        "duration_55_59": true,
+        "resolution_1080x1920": true,
+        "fps_30": true,
+        "video_h264": true,
+        "audio_aac_stereo_48k": true,
+        "audio_bitrate_192k": true,
+        "loudness_about_-14": true,
+        "true_peak_le_-1": true,
+        "no_black_frames": true,
+        "no_frozen_frames": true,
+        "text_in_safe_zones": true,
+        "file_size_ok": true,
+        "escape_happened": true,
+        "pacing_rules": true,
+        "fingerprint_new": true
+       },
+       "status": "scheduled",
+       "preview_url": "https://github.com/karoonaiagent2-beep/bounce-breakout/releases/download/batch-20261224F02C/20261224-1.mp4",
+       "approved_at": "2026-12-24T07:50:21.380587+00:00",
+       "youtube_id": "e2GUvE-HkaI"
+      },
+      "action": "facebook_post"
+     },
+     "output": {
+      "ok": true,
+      "platform": "facebook",
+      "post_id": "1049218520883369",
+      "detail": "published"
+     }
+    },
+    {
+     "agent": "producer",
+     "note": "20261224F02C: freed storage for 1 clip(s)"
+    }
+   ],
+   "status": "ok",
+   "finished": "2026-12-24T11:25:20.902383+00:00",
+   "posted": [
+    "20261224-1"
+   ]
   }
  ]
 }

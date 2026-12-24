@@ -7261,6 +7261,123 @@
    "steps": [],
    "status": "ok",
    "finished": "2026-12-24T12:10:42.565009+00:00"
+  },
+  {
+   "kind": "publish",
+   "started": "2026-12-24T12:19:29.843884+00:00",
+   "steps": [
+    {
+     "agent": "publisher[20261224-3]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 37.7,
+     "input": {
+      "video": {
+       "video_id": "20261224-3",
+       "batch_id": "20261224F02C",
+       "number": 3,
+       "slot_index": 2,
+       "slot_utc": "2026-12-24T12:17:00Z",
+       "slot_hhmm": "12:17",
+       "slot_bkk": "2026-12-24 19:17",
+       "format": "countdown",
+       "format_name": "Countdown",
+       "mechanics": [
+        "accelerating",
+        "ball_splits",
+        "swing"
+       ],
+       "theme": "ink_wash",
+       "rings": 7,
+       "title": "Countdown #26: 7 rings",
+       "description": "Every bounce is simulated. 7 rings, speed-up, ball split, swing, one result.\nTime: 48.8s. Bounces: 578.",
+       "hashtags_youtube": [
+        "#shorts",
+        "#physics",
+        "#marblerace"
+       ],
+       "hashtags_facebook": [
+        "#reels",
+        "#physics",
+        "#marblerace"
+       ],
+       "pinned_comment": "Which ring was the hardest?",
+       "hook": [
+        "Beat the clock: 48 seconds"
+       ],
+       "duration": 55.5,
+       "lufs": -14.0,
+       "true_peak": -1.7,
+       "final_escape_s": 48.8444,
+       "bounces": 578,
+       "fingerprint": "1c93d0dcc29a9f82e8f5ad2a31058d7f517da8ef511ec8e233b83c54d56037ef",
+       "melody_fp": "8fcf8cbee780136f227dc1700087ef197293f681ab8bdeaac91c70206f3d4eb8",
+       "melody": [
+        87,
+        81,
+        89,
+        85,
+        89,
+        87,
+        87,
+        87,
+        81,
+        79,
+        83,
+        83,
+        "... 4 more"
+       ],
+       "music": {
+        "mode": "whole_tone",
+        "tempo": 126,
+        "timbre": "glass_bell",
+        "root": 65
+       },
+       "seed": 9431365135,
+       "seed_tries": 136,
+       "mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261224F02C/20261224-3.mp4",
+       "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261224F02C/20261224-3_sheet.jpg",
+       "qa": {
+        "duration_55_59": true,
+        "resolution_1080x1920": true,
+        "fps_30": true,
+        "video_h264": true,
+        "audio_aac_stereo_48k": true,
+        "audio_bitrate_192k": true,
+        "loudness_about_-14": true,
+        "true_peak_le_-1": true,
+        "no_black_frames": true,
+        "no_frozen_frames": true,
+        "text_in_safe_zones": true,
+        "file_size_ok": true,
+        "escape_happened": true,
+        "pacing_rules": true,
+        "fingerprint_new": true
+       },
+       "status": "scheduled",
+       "preview_url": "https://github.com/karoonaiagent2-beep/bounce-breakout/releases/download/batch-20261224F02C/20261224-3.mp4",
+       "approved_at": "2026-12-24T07:50:21.380621+00:00",
+       "youtube_id": "LWVR05tDtTY"
+      },
+      "action": "facebook_post"
+     },
+     "output": {
+      "ok": true,
+      "platform": "facebook",
+      "post_id": "1736487134778428",
+      "detail": "published"
+     }
+    },
+    {
+     "agent": "producer",
+     "note": "20261224F02C: freed storage for 1 clip(s)"
+    }
+   ],
+   "status": "ok",
+   "finished": "2026-12-24T12:20:10.956516+00:00",
+   "posted": [
+    "20261224-3"
+   ]
   }
  ]
 }

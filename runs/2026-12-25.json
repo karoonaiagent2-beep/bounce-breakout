@@ -6203,6 +6203,124 @@
    "steps": [],
    "status": "ok",
    "finished": "2026-12-25T11:48:50.672485+00:00"
+  },
+  {
+   "kind": "publish",
+   "started": "2026-12-25T11:57:14.116011+00:00",
+   "steps": [
+    {
+     "agent": "publisher[20261225-2]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 37.5,
+     "input": {
+      "video": {
+       "video_id": "20261225-2",
+       "batch_id": "20261225CDB5",
+       "number": 2,
+       "slot_index": 1,
+       "slot_utc": "2026-12-25T11:55:00Z",
+       "slot_hhmm": "11:55",
+       "slot_bkk": "2026-12-25 18:55",
+       "format": "gravity_flip",
+       "format_name": "Gravity flip",
+       "mechanics": [
+        "accelerating",
+        "blink",
+        "bouncy_sticky",
+        "swing"
+       ],
+       "theme": "space",
+       "rings": 6,
+       "title": "The speed-up challenge: 6 rings",
+       "description": "An original physics simulation: 6 rings with speed-up, blink, bouncy vs sticky, swing. The ball is never steered.\nFinal escape after 213 bounces at 50.7s.",
+       "hashtags_youtube": [
+        "#shorts",
+        "#escape",
+        "#physicssimulation"
+       ],
+       "hashtags_facebook": [
+        "#reels",
+        "#escape",
+        "#physicssimulation"
+       ],
+       "pinned_comment": "Which ring was the hardest?",
+       "hook": [
+        "Gravity keeps switching!"
+       ],
+       "duration": 56.633,
+       "lufs": -14.1,
+       "true_peak": -1.6,
+       "final_escape_s": 50.7306,
+       "bounces": 213,
+       "fingerprint": "638b544d3cb01912e62c5775492ad2a35babc06158886ce3307af5d9c6ccd75a",
+       "melody_fp": "2b70b1042d9e310751c9dbff391ef69c705212e85dcb9462747dc2daf94f8f95",
+       "melody": [
+        73,
+        71,
+        77,
+        80,
+        82,
+        80,
+        77,
+        85,
+        78,
+        75,
+        85,
+        89,
+        "... 4 more"
+       ],
+       "music": {
+        "mode": "mixolydian",
+        "tempo": 126,
+        "timbre": "kalimba",
+        "root": 61
+       },
+       "seed": 1255569055,
+       "seed_tries": 56,
+       "mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261225CDB5/20261225-2.mp4",
+       "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261225CDB5/20261225-2_sheet.jpg",
+       "qa": {
+        "duration_55_59": true,
+        "resolution_1080x1920": true,
+        "fps_30": true,
+        "video_h264": true,
+        "audio_aac_stereo_48k": true,
+        "audio_bitrate_192k": true,
+        "loudness_about_-14": true,
+        "true_peak_le_-1": true,
+        "no_black_frames": true,
+        "no_frozen_frames": true,
+        "text_in_safe_zones": true,
+        "file_size_ok": true,
+        "escape_happened": true,
+        "pacing_rules": true,
+        "fingerprint_new": true
+       },
+       "status": "scheduled",
+       "preview_url": "https://github.com/karoonaiagent2-beep/bounce-breakout/releases/download/batch-20261225CDB5/20261225-2.mp4",
+       "approved_at": "2026-12-25T04:36:30.182504+00:00",
+       "youtube_id": "rZLwRPNl6Ic"
+      },
+      "action": "facebook_post"
+     },
+     "output": {
+      "ok": true,
+      "platform": "facebook",
+      "post_id": "1190178900267687",
+      "detail": "published"
+     }
+    },
+    {
+     "agent": "producer",
+     "note": "20261225CDB5: freed storage for 1 clip(s)"
+    }
+   ],
+   "status": "ok",
+   "finished": "2026-12-25T11:57:53.616269+00:00",
+   "posted": [
+    "20261225-2"
+   ]
   }
  ]
 }

@@ -27,3 +27,6 @@
 {"date": "2026-12-25", "format": "chain_reaction", "hook": ["Each break", "spawns a new ball"], "mode": "ionian", "palette": 1, "slot": 0, "theme": "sunset_synth", "timbre": "fm_bell", "video_id": "20261225-1"}
 {"date": "2026-12-25", "format": "gravity_flip", "hook": ["Gravity keeps switching!"], "mode": "mixolydian", "palette": 0, "slot": 1, "theme": "space", "timbre": "kalimba", "video_id": "20261225-2"}
 {"date": "2026-12-25", "format": "boss_ring", "hook": ["6 rings + a", "boss with 16 HP"], "mode": "mixolydian", "palette": 1, "slot": 2, "theme": "glass", "timbre": "marimba", "video_id": "20261225-3"}
+{"date": "2026-12-26", "format": "countdown", "hook": ["9 rings. 48s on the clock."], "mode": "mixolydian", "palette": 2, "slot": 0, "theme": "pastel", "timbre": "warm_saw", "video_id": "20261226-1"}
+{"date": "2026-12-26", "format": "guess_winner", "hook": ["Guess before it starts!"], "mode": "minor_pent", "palette": 0, "slot": 1, "theme": "ink_wash", "timbre": "fm_bell", "video_id": "20261226-2"}
+{"date": "2026-12-26", "format": "overflow", "hook": ["How many balls by the end?"], "mode": "whole_tone", "palette": 1, "slot": 2, "theme": "candy", "timbre": "marimba", "video_id": "20261226-3"}

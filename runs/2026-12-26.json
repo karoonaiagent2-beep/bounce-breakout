@@ -5878,6 +5878,126 @@
    "steps": [],
    "status": "ok",
    "finished": "2026-12-26T11:14:29.354794+00:00"
+  },
+  {
+   "kind": "publish",
+   "started": "2026-12-26T11:24:14.929196+00:00",
+   "steps": [
+    {
+     "agent": "publisher[20261226-1]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 38.2,
+     "input": {
+      "video": {
+       "video_id": "20261226-1",
+       "batch_id": "2026122669C4",
+       "number": 1,
+       "slot_index": 0,
+       "slot_utc": "2026-12-26T11:22:00Z",
+       "slot_hhmm": "11:22",
+       "slot_bkk": "2026-12-26 18:22",
+       "format": "countdown",
+       "format_name": "Countdown",
+       "mechanics": [
+        "accelerating",
+        "ring_hp"
+       ],
+       "theme": "pastel",
+       "rings": 9,
+       "title": "One ball, 9 rings, speed-up",
+       "description": "An original physics simulation: 9 rings with speed-up, hit points. The ball is never steered.\nTime: 49.0s. Bounces: 156.",
+       "hashtags_youtube": [
+        "#shorts",
+        "#physicssimulation",
+        "#escape",
+        "#oddlysatisfying",
+        "#simulation"
+       ],
+       "hashtags_facebook": [
+        "#reels",
+        "#physicssimulation",
+        "#escape",
+        "#oddlysatisfying",
+        "#simulation"
+       ],
+       "pinned_comment": "Which ring almost trapped it?",
+       "hook": [
+        "9 rings. 48s on the clock."
+       ],
+       "duration": 55.133,
+       "lufs": -14.1,
+       "true_peak": -1.5,
+       "final_escape_s": 49.0056,
+       "bounces": 156,
+       "fingerprint": "a28e696e0fead57efacdd5479b0ab1c7c60e81a0533725864207c264334e87bc",
+       "melody_fp": "1beed1b7dfc25f9ac3f40db9364fb25b50eb5d77707fecf0547ce1cdbbe9d9da",
+       "melody": [
+        88,
+        89,
+        91,
+        96,
+        89,
+        91,
+        96,
+        101,
+        88,
+        81,
+        77,
+        76,
+        "... 4 more"
+       ],
+       "music": {
+        "mode": "mixolydian",
+        "tempo": 90,
+        "timbre": "warm_saw",
+        "root": 60
+       },
+       "seed": 4458060035,
+       "seed_tries": 36,
+       "mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/2026122669C4/20261226-1.mp4",
+       "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/2026122669C4/20261226-1_sheet.jpg",
+       "qa": {
+        "duration_55_59": true,
+        "resolution_1080x1920": true,
+        "fps_30": true,
+        "video_h264": true,
+        "audio_aac_stereo_48k": true,
+        "audio_bitrate_192k": true,
+        "loudness_about_-14": true,
+        "true_peak_le_-1": true,
+        "no_black_frames": true,
+        "no_frozen_frames": true,
+        "text_in_safe_zones": true,
+        "file_size_ok": true,
+        "escape_happened": true,
+        "pacing_rules": true,
+        "fingerprint_new": true
+       },
+       "status": "scheduled",
+       "preview_url": "https://github.com/karoonaiagent2-beep/bounce-breakout/releases/download/batch-2026122669C4/20261226-1.mp4",
+       "approved_at": "2026-12-26T08:01:08.940941+00:00",
+       "youtube_id": "ShTIN71knb0"
+      },
+      "action": "facebook_post"
+     },
+     "output": {
+      "ok": true,
+      "platform": "facebook",
+      "post_id": "1078411468608795",
+      "detail": "published"
+     }
+    },
+    {
+     "agent": "producer",
+     "note": "2026122669C4: freed storage for 1 clip(s)"
+    }
+   ],
+   "status": "ok",
+   "finished": "2026-12-26T11:24:54.876061+00:00",
+   "posted": [
+    "20261226-1"
+   ]
   }
  ]
 }

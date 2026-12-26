@@ -6005,6 +6005,126 @@
    "steps": [],
    "status": "ok",
    "finished": "2026-12-26T11:48:10.018518+00:00"
+  },
+  {
+   "kind": "publish",
+   "started": "2026-12-26T11:53:50.295083+00:00",
+   "steps": [
+    {
+     "agent": "publisher[20261226-2]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 55.4,
+     "input": {
+      "video": {
+       "video_id": "20261226-2",
+       "batch_id": "2026122669C4",
+       "number": 2,
+       "slot_index": 1,
+       "slot_utc": "2026-12-26T11:55:00Z",
+       "slot_hhmm": "11:55",
+       "slot_bkk": "2026-12-26 18:55",
+       "format": "guess_winner",
+       "format_name": "Guess the winner",
+       "mechanics": [
+        "blink",
+        "reverse_every",
+        "spiral_alignment",
+        "triple_gaps"
+       ],
+       "theme": "ink_wash",
+       "rings": 6,
+       "title": "Who wins? 4 balls, 6 rings",
+       "description": "An original physics simulation: 6 rings with blink, reverse, spiral, triple gaps. The ball is never steered.\nGreen got out first after 49.7s.",
+       "hashtags_youtube": [
+        "#shorts",
+        "#escape",
+        "#satisfying",
+        "#physics"
+       ],
+       "hashtags_facebook": [
+        "#reels",
+        "#escape",
+        "#satisfying",
+        "#physics"
+       ],
+       "pinned_comment": "Did your color win?",
+       "hook": [
+        "Guess before it starts!"
+       ],
+       "duration": 56.567,
+       "lufs": -14.0,
+       "true_peak": -1.9,
+       "final_escape_s": 49.6556,
+       "bounces": 551,
+       "fingerprint": "d43b06f06c85408170c1d0ce784d678871ed36e79aef62979303834d62a3bc4b",
+       "melody_fp": "5031c4e360031f0ab2f86d83ebee1925a1e2796c37b3e5498b85b87eb22a45cf",
+       "melody": [
+        83,
+        79,
+        81,
+        79,
+        86,
+        81,
+        88,
+        91,
+        81,
+        86,
+        83,
+        86,
+        "... 4 more"
+       ],
+       "music": {
+        "mode": "minor_pent",
+        "tempo": 123,
+        "timbre": "fm_bell",
+        "root": 64
+       },
+       "seed": 4458161073,
+       "seed_tries": 74,
+       "mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/2026122669C4/20261226-2.mp4",
+       "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/2026122669C4/20261226-2_sheet.jpg",
+       "qa": {
+        "duration_55_59": true,
+        "resolution_1080x1920": true,
+        "fps_30": true,
+        "video_h264": true,
+        "audio_aac_stereo_48k": true,
+        "audio_bitrate_192k": true,
+        "loudness_about_-14": true,
+        "true_peak_le_-1": true,
+        "no_black_frames": true,
+        "no_frozen_frames": true,
+        "text_in_safe_zones": true,
+        "file_size_ok": true,
+        "escape_happened": true,
+        "pacing_rules": true,
+        "fingerprint_new": true
+       },
+       "status": "scheduled",
+       "preview_url": "https://github.com/karoonaiagent2-beep/bounce-breakout/releases/download/batch-2026122669C4/20261226-2.mp4",
+       "approved_at": "2026-12-26T08:01:08.940977+00:00",
+       "youtube_id": "PpJmZVGSAvw"
+      },
+      "action": "facebook_post"
+     },
+     "output": {
+      "ok": true,
+      "platform": "facebook",
+      "post_id": "29607315088921612",
+      "detail": "published"
+     }
+    },
+    {
+     "agent": "producer",
+     "note": "2026122669C4: freed storage for 1 clip(s)"
+    }
+   ],
+   "status": "ok",
+   "finished": "2026-12-26T11:54:47.186361+00:00",
+   "posted": [
+    "20261226-2"
+   ]
   }
  ]
 }

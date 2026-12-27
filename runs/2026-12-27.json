@@ -8038,6 +8038,126 @@
    "posted": [
     "20261227-1"
    ]
+  },
+  {
+   "kind": "publish",
+   "started": "2026-12-27T11:55:04.484597+00:00",
+   "steps": [
+    {
+     "agent": "publisher[20261227-2]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 44.5,
+     "input": {
+      "video": {
+       "video_id": "20261227-2",
+       "batch_id": "2026122735AA",
+       "number": 2,
+       "slot_index": 1,
+       "slot_utc": "2026-12-27T11:55:00Z",
+       "slot_hhmm": "11:55",
+       "slot_bkk": "2026-12-27 18:55",
+       "format": "named_stages",
+       "format_name": "Named stages",
+       "mechanics": [
+        "constant_spin",
+        "reverse_every",
+        "ring_hp",
+        "triple_gaps",
+        "turbo_spin"
+       ],
+       "theme": "neon_tubes",
+       "rings": 8,
+       "title": "Satisfying escape: 8 spinning rings",
+       "description": "An original physics simulation: 8 rings with spin, reverse, hit points, triple gaps, turbo spin. The ball is never steered.\nIt took 164 bounces and 49.3 seconds.",
+       "hashtags_youtube": [
+        "#shorts",
+        "#physicssimulation",
+        "#oddlysatisfying"
+       ],
+       "hashtags_facebook": [
+        "#reels",
+        "#physicssimulation",
+        "#oddlysatisfying"
+       ],
+       "pinned_comment": "How many bounces did you guess?",
+       "hook": [
+        "Stage by stage:",
+        "8 ring rules"
+       ],
+       "duration": 55.3,
+       "lufs": -14.0,
+       "true_peak": -1.7,
+       "final_escape_s": 49.3222,
+       "bounces": 164,
+       "fingerprint": "9ce3488dd466c30afdc65feca8bf92fbcc46184b04e646edaf8be41856da08a9",
+       "melody_fp": "8bb2e446087c943fee1a71bb972988b59e7103da188e8322fee62edf038d18e7",
+       "melody": [
+        76,
+        80,
+        78,
+        80,
+        78,
+        83,
+        80,
+        83,
+        83,
+        78,
+        80,
+        78,
+        "... 4 more"
+       ],
+       "music": {
+        "mode": "major_pent",
+        "tempo": 99,
+        "timbre": "fm_bell",
+        "root": 64
+       },
+       "seed": 368346053,
+       "seed_tries": 54,
+       "mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/2026122735AA/20261227-2.mp4",
+       "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/2026122735AA/20261227-2_sheet.jpg",
+       "qa": {
+        "duration_55_59": true,
+        "resolution_1080x1920": true,
+        "fps_30": true,
+        "video_h264": true,
+        "audio_aac_stereo_48k": true,
+        "audio_bitrate_192k": true,
+        "loudness_about_-14": true,
+        "true_peak_le_-1": true,
+        "no_black_frames": true,
+        "no_frozen_frames": true,
+        "text_in_safe_zones": true,
+        "file_size_ok": true,
+        "escape_happened": true,
+        "pacing_rules": true,
+        "fingerprint_new": true
+       },
+       "status": "scheduled",
+       "preview_url": "https://github.com/karoonaiagent2-beep/bounce-breakout/releases/download/batch-2026122735AA/20261227-2.mp4",
+       "approved_at": "2026-12-27T04:19:30.173965+00:00",
+       "youtube_id": "t8BSUuf414U"
+      },
+      "action": "facebook_post"
+     },
+     "output": {
+      "ok": true,
+      "platform": "facebook",
+      "post_id": "996424160000797",
+      "detail": "published"
+     }
+    },
+    {
+     "agent": "producer",
+     "note": "2026122735AA: freed storage for 1 clip(s)"
+    }
+   ],
+   "status": "ok",
+   "finished": "2026-12-27T11:55:51.192129+00:00",
+   "posted": [
+    "20261227-2"
+   ]
   }
  ]
 }

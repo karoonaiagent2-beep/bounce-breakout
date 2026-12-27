@@ -8189,6 +8189,14 @@
    "status": "error",
    "finished": "2026-12-27T13:03:48.011966+00:00",
    "error": "404 Client Error: Not Found for url: https://github.com/karoonaiagent2-beep/bounce-breakout/releases/download/batch-2026122735AA/20261227-3.mp4"
+  },
+  {
+   "kind": "publish",
+   "started": "2026-12-27T13:27:35.017374+00:00",
+   "steps": [],
+   "status": "error",
+   "finished": "2026-12-27T13:27:35.170208+00:00",
+   "error": "404 Client Error: Not Found for url: https://github.com/karoonaiagent2-beep/bounce-breakout/releases/download/batch-2026122735AA/20261227-3.mp4"
   }
  ]
 }

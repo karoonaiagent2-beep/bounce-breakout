@@ -7917,6 +7917,127 @@
    "steps": [],
    "status": "ok",
    "finished": "2026-12-27T11:23:53.142355+00:00"
+  },
+  {
+   "kind": "publish",
+   "started": "2026-12-27T11:30:48.214120+00:00",
+   "steps": [
+    {
+     "agent": "publisher[20261227-1]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 26.7,
+     "input": {
+      "video": {
+       "video_id": "20261227-1",
+       "batch_id": "2026122735AA",
+       "number": 1,
+       "slot_index": 0,
+       "slot_utc": "2026-12-27T11:22:00Z",
+       "slot_hhmm": "11:22",
+       "slot_bkk": "2026-12-27 18:22",
+       "format": "shrinking_arena",
+       "format_name": "Shrinking arena",
+       "mechanics": [
+        "bouncy_sticky",
+        "tiny_gap",
+        "turbo_spin"
+       ],
+       "theme": "glass",
+       "rings": 8,
+       "title": "220 bounces to escape 8 rings",
+       "description": "An original physics simulation: 8 rings with bouncy vs sticky, tiny gap, turbo spin. The ball is never steered.\nTime: 49.6s. Bounces: 220.",
+       "hashtags_youtube": [
+        "#shorts",
+        "#oddlysatisfying",
+        "#satisfying",
+        "#physicssimulation",
+        "#asmr"
+       ],
+       "hashtags_facebook": [
+        "#reels",
+        "#oddlysatisfying",
+        "#satisfying",
+        "#physicssimulation",
+        "#asmr"
+       ],
+       "pinned_comment": "Would you add gravity flips to this one?",
+       "hook": [
+        "Less room every second"
+       ],
+       "duration": 55.6,
+       "lufs": -14.2,
+       "true_peak": -1.5,
+       "final_escape_s": 49.6278,
+       "bounces": 220,
+       "fingerprint": "176cbda4934587477457e73dd7a380d903a18bca7c5728aa1acaf21550a71fd8",
+       "melody_fp": "5647111a0a66de7aae4de5dfb2bac0ad8dbeb84b6253928d20217b0da3de5d8b",
+       "melody": [
+        77,
+        81,
+        89,
+        89,
+        74,
+        79,
+        77,
+        84,
+        72,
+        74,
+        76,
+        76,
+        "... 4 more"
+       ],
+       "music": {
+        "mode": "phrygian",
+        "tempo": 136,
+        "timbre": "chip_pulse",
+        "root": 57
+       },
+       "seed": 368245174,
+       "seed_tries": 175,
+       "mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/2026122735AA/20261227-1.mp4",
+       "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/2026122735AA/20261227-1_sheet.jpg",
+       "qa": {
+        "duration_55_59": true,
+        "resolution_1080x1920": true,
+        "fps_30": true,
+        "video_h264": true,
+        "audio_aac_stereo_48k": true,
+        "audio_bitrate_192k": true,
+        "loudness_about_-14": true,
+        "true_peak_le_-1": true,
+        "no_black_frames": true,
+        "no_frozen_frames": true,
+        "text_in_safe_zones": true,
+        "file_size_ok": true,
+        "escape_happened": true,
+        "pacing_rules": true,
+        "fingerprint_new": true
+       },
+       "status": "scheduled",
+       "preview_url": "https://github.com/karoonaiagent2-beep/bounce-breakout/releases/download/batch-2026122735AA/20261227-1.mp4",
+       "approved_at": "2026-12-27T04:19:30.173940+00:00",
+       "youtube_id": "f45I6P0GrpQ"
+      },
+      "action": "facebook_post"
+     },
+     "output": {
+      "ok": true,
+      "platform": "facebook",
+      "post_id": "1715882650203295",
+      "detail": "published"
+     }
+    },
+    {
+     "agent": "producer",
+     "note": "2026122735AA: freed storage for 1 clip(s)"
+    }
+   ],
+   "status": "ok",
+   "finished": "2026-12-27T11:31:17.403002+00:00",
+   "posted": [
+    "20261227-1"
+   ]
   }
  ]
 }

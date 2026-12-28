@@ -5636,6 +5636,125 @@
    "steps": [],
    "status": "ok",
    "finished": "2026-12-28T12:17:47.942011+00:00"
+  },
+  {
+   "kind": "publish",
+   "started": "2026-12-28T12:26:06.222864+00:00",
+   "steps": [
+    {
+     "agent": "publisher[20261228-3]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 49.2,
+     "input": {
+      "video": {
+       "video_id": "20261228-3",
+       "batch_id": "202612289495",
+       "number": 3,
+       "slot_index": 2,
+       "slot_utc": "2026-12-28T12:17:00Z",
+       "slot_hhmm": "12:17",
+       "slot_bkk": "2026-12-28 19:17",
+       "format": "chain_reaction",
+       "format_name": "Chain reaction",
+       "mechanics": [
+        "blink",
+        "gravity_per_ring",
+        "reverse_every",
+        "turbo_spin"
+       ],
+       "theme": "blueprint",
+       "rings": 6,
+       "title": "6 blinking rings and one bouncing ball",
+       "description": "An original physics simulation: 6 rings with blink, gravity shift, reverse, turbo spin. The ball is never steered.\n503 bounces, 50.5 seconds, 6 rings broken.",
+       "hashtags_youtube": [
+        "#shorts",
+        "#simulation",
+        "#asmr"
+       ],
+       "hashtags_facebook": [
+        "#reels",
+        "#simulation",
+        "#asmr"
+       ],
+       "pinned_comment": "Did you call it before the end?",
+       "hook": [
+        "Each break",
+        "spawns a new ball"
+       ],
+       "duration": 56.267,
+       "lufs": -14.2,
+       "true_peak": -1.6,
+       "final_escape_s": 50.4861,
+       "bounces": 503,
+       "fingerprint": "1a667d02ea4743ac4213bb6ba8aa0ec535f5fdc925c51aaf203187f3c6a8481b",
+       "melody_fp": "86a8b72a330a5e90f161c96b1b5beff3d89ec65424beeaa893d94c877e879fc6",
+       "melody": [
+        80,
+        80,
+        84,
+        80,
+        75,
+        72,
+        68,
+        72,
+        73,
+        75,
+        78,
+        77,
+        "... 4 more"
+       ],
+       "music": {
+        "mode": "mixolydian",
+        "tempo": 87,
+        "timbre": "chip_pulse",
+        "root": 56
+       },
+       "seed": 2826357184,
+       "seed_tries": 185,
+       "mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/202612289495/20261228-3.mp4",
+       "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/202612289495/20261228-3_sheet.jpg",
+       "qa": {
+        "duration_55_59": true,
+        "resolution_1080x1920": true,
+        "fps_30": true,
+        "video_h264": true,
+        "audio_aac_stereo_48k": true,
+        "audio_bitrate_192k": true,
+        "loudness_about_-14": true,
+        "true_peak_le_-1": true,
+        "no_black_frames": true,
+        "no_frozen_frames": true,
+        "text_in_safe_zones": true,
+        "file_size_ok": true,
+        "escape_happened": true,
+        "pacing_rules": true,
+        "fingerprint_new": true
+       },
+       "status": "scheduled",
+       "preview_url": "https://github.com/karoonaiagent2-beep/bounce-breakout/releases/download/batch-202612289495/20261228-3.mp4",
+       "approved_at": "2026-12-28T01:52:45.576571+00:00",
+       "youtube_id": "Ha7B4LRNZjM"
+      },
+      "action": "facebook_post"
+     },
+     "output": {
+      "ok": true,
+      "platform": "facebook",
+      "post_id": "1194744872947691",
+      "detail": "published"
+     }
+    },
+    {
+     "agent": "producer",
+     "note": "202612289495: freed storage for 1 clip(s)"
+    }
+   ],
+   "status": "ok",
+   "finished": "2026-12-28T12:26:59.674404+00:00",
+   "posted": [
+    "20261228-3"
+   ]
   }
  ]
 }

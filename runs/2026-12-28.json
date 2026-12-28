@@ -5383,6 +5383,126 @@
    "status": "ok",
    "finished": "2026-12-28T10:45:33.256352+00:00",
    "posted": []
+  },
+  {
+   "kind": "publish",
+   "started": "2026-12-28T11:25:17.353965+00:00",
+   "steps": [
+    {
+     "agent": "publisher[20261228-1]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 39.7,
+     "input": {
+      "video": {
+       "video_id": "20261228-1",
+       "batch_id": "202612289495",
+       "number": 1,
+       "slot_index": 0,
+       "slot_utc": "2026-12-28T11:22:00Z",
+       "slot_hhmm": "11:22",
+       "slot_bkk": "2026-12-28 18:22",
+       "format": "saw_split",
+       "format_name": "Saw vs split",
+       "mechanics": [
+        "ball_splits",
+        "polygon_rings",
+        "ring_hp",
+        "saw",
+        "swing"
+       ],
+       "theme": "space",
+       "rings": 4,
+       "title": "Saw vs split: 2,598 balls sawed, 4 rings",
+       "description": "An original physics simulation: every hard wall hit splits a ball and costs the ring 1 HP. Nothing is steered.\n2,598 balls sawed, last ring broke at 49.4s.",
+       "hashtags_youtube": [
+        "#shorts",
+        "#asmr",
+        "#satisfying"
+       ],
+       "hashtags_facebook": [
+        "#reels",
+        "#asmr",
+        "#satisfying"
+       ],
+       "pinned_comment": "Would it overflow with one more ring?",
+       "hook": [
+        "Splits on every hit.",
+        "The saw eats them."
+       ],
+       "duration": 56.2,
+       "lufs": -14.0,
+       "true_peak": -2.0,
+       "final_escape_s": 49.4083,
+       "bounces": 11462,
+       "fingerprint": "1590d61a1856cdef1eabf00df80c776970669a48705c89e3d4546061ce9fbe8d",
+       "melody_fp": "8196720bb717740b177f2ca68ae68db9d90135bf4a4dd97563b75680e6d04d8e",
+       "melody": [
+        75,
+        73,
+        82,
+        80,
+        82,
+        80,
+        80,
+        90,
+        90,
+        82,
+        87,
+        90,
+        "... 4 more"
+       ],
+       "music": {
+        "mode": "minor_pent",
+        "tempo": 132,
+        "timbre": "warm_saw",
+        "root": 63
+       },
+       "seed": 2826155000,
+       "seed_tries": 1,
+       "mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/202612289495/20261228-1.mp4",
+       "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/202612289495/20261228-1_sheet.jpg",
+       "qa": {
+        "duration_55_59": true,
+        "resolution_1080x1920": true,
+        "fps_30": true,
+        "video_h264": true,
+        "audio_aac_stereo_48k": true,
+        "audio_bitrate_192k": true,
+        "loudness_about_-14": true,
+        "true_peak_le_-1": true,
+        "no_black_frames": true,
+        "no_frozen_frames": true,
+        "text_in_safe_zones": true,
+        "file_size_ok": true,
+        "escape_happened": true,
+        "pacing_rules": true,
+        "fingerprint_new": true
+       },
+       "status": "scheduled",
+       "preview_url": "https://github.com/karoonaiagent2-beep/bounce-breakout/releases/download/batch-202612289495/20261228-1.mp4",
+       "approved_at": "2026-12-28T01:52:45.576508+00:00",
+       "youtube_id": "Zfz_ZtjjN4g"
+      },
+      "action": "facebook_post"
+     },
+     "output": {
+      "ok": true,
+      "platform": "facebook",
+      "post_id": "1211813581785060",
+      "detail": "published"
+     }
+    },
+    {
+     "agent": "producer",
+     "note": "202612289495: freed storage for 1 clip(s)"
+    }
+   ],
+   "status": "ok",
+   "finished": "2026-12-28T11:25:59.012686+00:00",
+   "posted": [
+    "20261228-1"
+   ]
   }
  ]
 }

@@ -7,6 +7,7 @@ import subprocess
 from pathlib import Path
 
 from agents.contracts import config, data_dir, read_jsonl
+from engine.physics import pacing_for
 
 NAME = "qa_inspector"
 INPUT = {"mp4": "str", "physics": "dict", "level": "dict", "fingerprint": "str", "render": "dict",
@@ -65,8 +66,9 @@ def run(inp: dict) -> dict:
     blacks, freezes = black_and_frozen(path)
     phys, level = inp["physics"], inp["level"]
     n_rings = len(level["rings"])
+    short = level.get("pace") == "short"
     checks = {
-        "duration_55_59": 55.0 <= dur <= 59.0,
+        ("duration_27_32" if short else "duration_55_59"): (27.0 <= dur <= 32.0) if short else (55.0 <= dur <= 59.0),
         "resolution_1080x1920": (v["width"], v["height"]) == (1080, 1920),
         "fps_30": abs(fps - 30) < 0.01,
         "video_h264": v["codec_name"] == "h264",
@@ -80,7 +82,7 @@ def run(inp: dict) -> dict:
         "file_size_ok": size_mb <= cfg.get("max_file_mb", 120),
         "escape_happened": phys.get("final_t") is not None and len(phys.get("events", [])) == n_rings
                            and inp["render"].get("events_match", False),
-        "pacing_rules": _pacing_ok(phys),
+        "pacing_rules": _pacing_ok(phys, pacing_for(level)),
     }
     if inp.get("check_registry", True):
         reg = {r["fingerprint"] for r in read_jsonl(data_dir() / "levels.jsonl")}
@@ -91,11 +93,13 @@ def run(inp: dict) -> dict:
                         "size_mb": round(size_mb, 2), "blacks": blacks, "freezes": freezes}}
 
 
-def _pacing_ok(phys: dict) -> bool:
+def _pacing_ok(phys: dict, pacing: dict) -> bool:
     ts = [e["t"] for e in phys.get("events", [])]
     if not ts:
         return False
-    if ts[0] < 2.0 or not (47.0 <= ts[-1] <= 51.0):
+    if not pacing["first_min"] <= ts[0] <= pacing.get("first_max", 1e9):
+        return False
+    if not pacing["final_min"] <= ts[-1] <= pacing["final_max"]:
         return False
     gaps = [b - a for a, b in zip([0.0] + ts, ts)]
-    return all(g <= 14.0 for g in gaps) and all(g >= 1.5 for g in gaps[1:])
+    return all(g <= pacing["gap_max"] for g in gaps) and all(g >= pacing["gap_min"] for g in gaps[1:])

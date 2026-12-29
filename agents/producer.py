@@ -28,7 +28,7 @@ from zoneinfo import ZoneInfo
 import requests
 
 from agents import (analyst, art_director, composer, copywriter, format_planner, level_designer, mailer,
-                    physics_engineer, publisher, qa_inspector, renderer)
+                    physics_engineer, publisher, qa_inspector, renderer, trial)
 from agents.contracts import ROOT, ContractError, append_jsonl, config, data_dir, read_jsonl, validate
 
 ALL_SECRETS = ["YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN", "FB_PAGE_ID", "FB_PAGE_TOKEN",
@@ -159,7 +159,7 @@ def load_batches(status: str | None = None) -> list[dict]:
 # ------------------------------------------------------------------ one video
 def make_video(log: RunLog, day: str, slot_index: int, slot_utc: str, number: int, fmt: str, seed: int,
                used_themes: list, batch_id: str, version: str = "", avoid_formats: list | None = None,
-               preset: str = "medium") -> dict:
+               preset: str = "medium", arm: str | None = None) -> dict:
     vid = f"{day.replace('-', '')}-{number}{version}"
     out_dir = WORK / batch_id
     weights = format_planner.load_weights()
@@ -173,7 +173,8 @@ def make_video(log: RunLog, day: str, slot_index: int, slot_utc: str, number: in
                 log.add({"agent": "producer", "note": f"{vid}: switching format {fmt} -> {fb[0]}"})
                 fmt = fb[0]
         try:
-            d = step(log, level_designer, {"date": day, "format": fmt, "seed": s, "attempt": attempt}, vid)
+            d = step(log, level_designer, {"date": day, "format": fmt, "seed": s, "attempt": attempt,
+                                         "pace": "short" if arm == "short" else None}, vid)
             p = step(log, physics_engineer, {"level": d["level"], "base_seed": s * 1000, "max_tries": 3000}, vid,
                      retries=0)
             if not p["ok"]:
@@ -220,6 +221,7 @@ def make_video(log: RunLog, day: str, slot_index: int, slot_utc: str, number: in
                 "music": {k: c["song"][k] for k in ("mode", "tempo", "timbre", "root")},
                 "seed": p["seed"], "seed_tries": p["tries"], "mp4": r["mp4"], "contact_sheet": q["contact_sheet"],
                 "qa": q["checks"], "status": "pending", "preview_url": None,
+                **({"trial_arm": arm} if arm else {}),
             }
         except Exception as e:  # noqa: BLE001
             last_err = e
@@ -408,6 +410,10 @@ def job_generate(day: str | None = None, dry: bool = False, preset: str = "mediu
         slots = slots_for(day)
         n = config()["videos_per_day"]
         plan = step(log, format_planner, {"date": day, "count": n, "seed": base_seed})
+        tplan = trial.plan(day)
+        if tplan:
+            plan = {"formats": [x["format"] for x in tplan]}
+            log.add({"agent": "producer", "note": f"trial day {trial.day_index(day) + 1}: {tplan}"})
         batch = {"batch_id": batch_id, "date": day, "created": now.isoformat(), "status": "awaiting",
                  "email_at_utc": email_time(day), "email_sent": False,
                  "deadline_utc": f"{day}T{config()['approval_deadline_utc']}:00Z",
@@ -416,7 +422,7 @@ def job_generate(day: str | None = None, dry: bool = False, preset: str = "mediu
         for i, fmt in enumerate(plan["formats"]):
             v = make_video(log, day, i, slots[i], i + 1, fmt, base_seed + 101 * (i + 1), used_themes, batch_id,
                            preset=preset, avoid_formats=[f for f in plan["formats"] if f != fmt]
-                           + [x["format"] for x in batch["videos"]])
+                           + [x["format"] for x in batch["videos"]], arm=tplan[i]["arm"] if tplan else None)
             used_themes.append(v["theme"])
             batch["videos"].append(v)
             save_batch(batch)
@@ -455,12 +461,14 @@ def apply_commands(batch: dict, cmds: list[dict], log: RunLog, dry: bool = False
                 versions = [x for x in batch["videos"] if x["number"] == num]
                 ver = "bcdefghij"[len(versions) - 1]
                 avoid = [x["format"] for x in batch["videos"] if x["status"] != "replaced"]
-                fmts = format_planner.run({"date": batch["date"], "count": 1, "seed": int(hashlib.sha256(f"{batch['batch_id']}{num}{ver}f".encode()).hexdigest()[:7], 16),
+                fmts = [v["format"]] if v.get("trial_arm") else format_planner.run({"date": batch["date"], "count": 1, "seed": int(hashlib.sha256(f"{batch['batch_id']}{num}{ver}f".encode()).hexdigest()[:7], 16),
                                            "exclude": avoid + [v["format"]]})["formats"]
                 used = [x["theme"] for x in batch["videos"] if x["status"] != "replaced"]
                 nv = make_video(log, batch["date"], v["slot_index"], v["slot_utc"], num, fmts[0],
                                 int(hashlib.sha256(f"{batch['batch_id']}{num}{ver}".encode()).hexdigest()[:7], 16),
-                                used, batch["batch_id"], version=ver, avoid_formats=avoid)
+                                used, batch["batch_id"], version=ver, avoid_formats=avoid, arm=v.get("trial_arm"))
+                if v.get("replaces"):
+                    nv["replaces"] = v["replaces"]
                 batch["videos"].append(nv)
                 by_num[num] = nv
                 replacements.append(nv)
@@ -485,7 +493,57 @@ def schedule_youtube(batch: dict, log: RunLog):
         if out["ok"]:
             v["status"] = "scheduled"
             v["youtube_id"] = out["post_id"]
+            if v.get("replaces"):
+                save_batch(batch)      # never upload the new clip twice if the swap fails
+                swap_out(batch, v["replaces"], log)
         save_batch(batch)
+
+
+def swap_out(batch: dict, old_id: str, log: RunLog):
+    """The approved replacement is scheduled: take the clip it replaces off the schedule (stays private)."""
+    for o in batch["videos"]:
+        if o["video_id"] == old_id and o["status"] in ("scheduled", "approved", "pending"):
+            if o.get("youtube_id") and not publisher.yt_unschedule(o["youtube_id"]):
+                raise RuntimeError(f"could not unschedule {old_id} on YouTube; two clips share one slot")
+            o["status"] = "replaced"
+            log.add({"agent": "producer", "note": f"{old_id}: replaced by its trial clip"})
+
+
+def job_trial_swap(day: str, preset: str = "medium") -> list[dict]:
+    """Bring a batch that was made before the trial into it: make the short clips for its short slots and
+    email them for approval. The clips already approved stay scheduled until the new ones are approved."""
+    log = RunLog(day, "trial_swap")
+    try:
+        check_secrets(["GMAIL_ADDRESS", "GMAIL_APP_PASSWORD", "OWNER_EMAIL"])
+        tplan = trial.plan(day)
+        batch = next((b for b in load_batches("awaiting") if b["date"] == day), None)
+        if not tplan or not batch:
+            raise RuntimeError(f"no open batch in the trial for {day}")
+        if any(v.get("trial_arm") for v in batch["videos"]):
+            log.finish("skipped", reason="this batch is already in the trial")
+            return []
+        new = []
+        for i, (old, t) in enumerate(zip(list(batch["videos"]), tplan)):
+            if t["arm"] == "control":
+                old["trial_arm"] = "control"
+                continue
+            seed = int(hashlib.sha256(f"{batch['batch_id']}trial{i}".encode()).hexdigest()[:7], 16)
+            nv = make_video(log, day, i, old["slot_utc"], old["number"], t["format"], seed,
+                            [v["theme"] for v in batch["videos"] + new], batch["batch_id"], version="b",
+                            avoid_formats=[x["format"] for x in tplan], preset=preset, arm="short")
+            nv["replaces"] = old["video_id"]
+            new.append(nv)
+        batch["videos"] += new
+        upload_previews(batch, new)
+        batch["log"].append({"t": utcnow().isoformat(), "event": "trial clips made: " + ", ".join(v["video_id"] for v in new)})
+        save_batch(batch)
+        approval_email(batch, new, replacement=True)
+        log.finish("ok", videos=[v["video_id"] for v in new])
+        return new
+    except Exception as e:
+        log.finish("error", error=str(e)[:800])
+        notify_failure("trial_swap", e)
+        raise
 
 
 def job_poll(dry_replies: dict | None = None) -> list[dict]:
@@ -691,6 +749,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="producer")
     sub = ap.add_subparsers(dest="cmd", required=True)
     g = sub.add_parser("generate"); g.add_argument("--date"); g.add_argument("--preset", default="medium")
+    ts = sub.add_parser("trial-swap"); ts.add_argument("--date", required=True)
     sub.add_parser("poll")
     pb = sub.add_parser("publish"); pb.add_argument("--slot")
     pn = sub.add_parser("post-now"); pn.add_argument("--batch", required=True)
@@ -701,6 +760,8 @@ def main(argv=None):
     if a.cmd == "generate":
         b = job_generate(a.date, preset=a.preset)
         print(f"batch {b['batch_id']} for {b['date']}: " + "; ".join(v["title"] for v in b["videos"]))
+    elif a.cmd == "trial-swap":
+        print(json.dumps([v["video_id"] for v in job_trial_swap(a.date)]))
     elif a.cmd == "poll":
         job_poll()
     elif a.cmd == "publish":

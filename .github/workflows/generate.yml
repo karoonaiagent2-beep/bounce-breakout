@@ -9,6 +9,9 @@ on:
       date:
         description: "Publish date YYYY-MM-DD (default: today in Bangkok)"
         required: false
+      trial_swap:
+        description: "set to 1 to add the short trial clips to an existing batch for this date"
+        required: false
 permissions:
   contents: write
 concurrency:
@@ -36,7 +39,13 @@ jobs:
       - name: Check secrets (fails loudly + emails)
         run: python -m agents.producer check-secrets
       - name: Generate batch
+        if: github.event.inputs.trial_swap != '1'
         run: python -m agents.producer generate ${{ github.event.inputs.date && format('--date {0}', github.event.inputs.date) || '' }}
+      - name: Add trial clips to an existing batch
+        if: github.event.inputs.trial_swap == '1'
+        env:
+          DAY: ${{ github.event.inputs.date }}
+        run: python -m agents.producer trial-swap --date "$DAY"
       - if: always()
         uses: ./.github/actions/commit-state
         with:

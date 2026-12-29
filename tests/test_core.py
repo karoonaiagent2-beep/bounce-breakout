@@ -263,3 +263,60 @@ def test_polygon_rings_hold_balls_and_gears_fling():
     assert (d <= R + 1).all()             # nobody leaks through a hexagon corner
     assert (d >= 45).all()                # nobody inside the gear
     assert solve_hp(lv)
+
+
+# ------------------------------------------------------------------ short clip trial
+TRIAL = {"id": "t", "start": "2026-12-29", "days": 7, "formats": ["shrinking_arena", "countdown", "gravity_flip", "classic"]}
+
+
+def test_trial_plan_rotates_control_and_ends():
+    from agents import trial
+    days = [f"2026-12-{d}" for d in (29, 30, 31)] + [f"2027-01-0{d}" for d in range(1, 5)]
+    plans = [trial.plan(d, TRIAL) for d in days]
+    for p in plans:
+        assert [x["arm"] for x in p].count("short") == 2 and len({x["format"] for x in p}) == 3
+    assert {[x["arm"] for x in p].index("control") for p in plans} == {0, 1, 2}
+    assert plans[0][2] == {"arm": "control", "format": "shrinking_arena"}
+    assert trial.plan("2026-12-28", TRIAL) is None and trial.plan("2027-01-05", TRIAL) is None
+
+
+def test_short_pacing_rejects_late_first_break():
+    from agents.qa_inspector import _pacing_ok
+    from engine.physics import PACING, PACING_SHORT, pacing_for
+    assert pacing_for({"pace": "short"}) is PACING_SHORT and pacing_for({}) is PACING
+    ev = lambda ts: {"events": [{"t": t} for t in ts]}
+    assert _pacing_ok(ev([3, 9, 15, 21, 28]), PACING_SHORT)
+    assert not _pacing_ok(ev([5, 11, 16, 22, 28]), PACING_SHORT)
+    assert not _pacing_ok(ev([3, 9, 15, 21, 28]), PACING)
+
+
+def _swap_batch(new_status):
+    return {"batch_id": "T2", "videos": [
+        {"video_id": "a", "number": 1, "status": "scheduled", "youtube_id": "old"},
+        {"video_id": "b", "number": 1, "status": new_status, "replaces": "a"}]}
+
+
+def test_trial_clip_replaces_old_only_once_approved(monkeypatch):
+    from agents import producer
+    pulled = []
+    monkeypatch.setattr(producer, "ensure_local", lambda v: v)
+    monkeypatch.setattr(producer, "step", lambda *a, **k: {"ok": True, "post_id": "new"})
+    monkeypatch.setattr(producer.publisher, "paused", lambda: False)
+    monkeypatch.setattr(producer.publisher, "yt_unschedule", lambda i: pulled.append(i) or True)
+    log = producer.RunLog("2026-12-29", "t")
+    b = _swap_batch("pending")
+    producer.schedule_youtube(b, log)
+    assert b["videos"][0]["status"] == "scheduled" and pulled == []
+    b["log"] = []
+    producer.apply_commands(b, [{"cmd": "APPROVE", "numbers": [1]}], log)
+    producer.schedule_youtube(b, log)
+    assert pulled == ["old"] and [v["status"] for v in b["videos"]] == ["replaced", "scheduled"]
+
+
+def test_trial_compare_uses_similar_length_score():
+    from agents import trial
+    rows = [{"platform": "youtube", "video_id": v, "metrics": {"views": 100, "avg_view_s": s, "avg_view_pct": p}}
+            for v, s, p in (("x", 20.0, 0.7), ("y", 25.0, 0.45))]
+    ret = {"x": {"curve": [[0.0, 1.0, 0.6], [0.5, 0.7, 0.8]]}, "y": {"curve": [[0.0, 1.0, 0.4]]}}
+    out = trial.compare(rows, ret, {"x": "short", "y": "control"})
+    assert out["short"]["relative"] == 0.7 and out["control"]["relative"] == 0.4 and out["short"]["clips"] == 1

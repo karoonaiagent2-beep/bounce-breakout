@@ -24,6 +24,7 @@ def main():
     ap.add_argument("--out", default="samples")
     ap.add_argument("--preset", default="medium")
     ap.add_argument("--theme", help="force a theme from libraries/themes.json")
+    ap.add_argument("--pace", choices=["short"], help="short = about 30 s trial pacing")
     a = ap.parse_args()
     box = Path(tempfile.mkdtemp(prefix="bb_sample_"))
     for sub in ("data", "runs", "work", "outbox"):
@@ -37,7 +38,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     name = f"sample-{a.format}-{a.seed}"
     t0 = time.time()
-    d = level_designer.run({"date": a.date, "format": a.format, "seed": a.seed})
+    d = level_designer.run({"date": a.date, "format": a.format, "seed": a.seed, "pace": a.pace})
     p = physics_engineer.run({"level": d["level"], "base_seed": a.seed * 1000})
     if not p["ok"]:
         sys.exit(f"pacing failed: {p['reasons']}")

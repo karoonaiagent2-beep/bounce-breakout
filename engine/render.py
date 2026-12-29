@@ -128,6 +128,8 @@ class Renderer:
     def __init__(self, level: dict, frames: list, events: list, art: dict, result: dict, seed: int):
         self.level, self.frames, self.events, self.art, self.result = level, frames, events, art, result
         self.seed = seed
+        self.short = level.get("pace") == "short"
+        self.first_frame = None
         self.rng = random.Random(seed)
         self.bg = make_background(art, seed)
         self.pal = [hex2rgb(c) for c in art["palette"]]
@@ -586,7 +588,23 @@ class Renderer:
         c.move_to(36, 0); c.line_to(14, -16); c.line_to(14, 16); c.close_path(); c.fill()
         c.restore()
 
+    def outro_short(self, t):
+        """Quick result card over the still-moving scene; no goodbye, the clip loops."""
+        dt = t - self.final_t - 0.1
+        if dt < 0:
+            return
+        a = min(1.0, dt / 0.15)
+        c = self.ctx
+        c.set_source_rgba(0, 0, 0, 0.45 * a); c.rectangle(0, 620, W, 330); c.fill()
+        o = self.art["outro"]
+        sz = self.fit_size(o["title"], 120, (BAND_W - 2 * MARGIN) / 1.26) * (1 + 0.25 * max(0.0, 1 - dt / 0.2))
+        self.text(o["title"], CX, 780, sz, rgb=(1, 1, 1), alpha=a, glow=True)
+        if o["lines"]:
+            self.text(o["lines"][0], CX, 885, self.fit_size(o["lines"][0], 56, BAND_W - 2 * MARGIN), rgb=(1, 1, 1), alpha=a)
+
     def outro(self, t):
+        if self.short:
+            return self.outro_short(t)
         dt = t - self.final_t - 0.35
         if dt < 0:
             return
@@ -632,7 +650,7 @@ class Renderer:
         if self.glow > 0:
             g = self.gctx
             g.set_operator(cairo.OPERATOR_CLEAR); g.paint(); g.set_operator(cairo.OPERATOR_OVER)
-        k = CROWD_SCALE if self.level.get("crowd") else ARENA_SCALE
+        k = CROWD_SCALE if self.level.get("crowd") or self.short else ARENA_SCALE
         c.save(); c.translate(CX * (1 - k), CY * (1 - k)); c.scale(k, k)
         if self.art.get("pixelate"):
             c.set_antialias(cairo.ANTIALIAS_NONE)
@@ -674,6 +692,13 @@ class Renderer:
         if self.art.get("crt"):
             arr[..., :3] = (arr[..., :3] * self.crt_mask).astype(np.uint8)
         arr[..., 3] = 255
+        if self.short:      # dissolve into the first frame so the loop has no visible cut
+            if fi == 0:
+                self.first_frame = arr.copy()
+            left = len(self.frames) - 1 - fi
+            if left < 9 and self.first_frame is not None:
+                w = 1 - left / 9
+                cv2.addWeighted(arr, 1 - w, self.first_frame, w, 0, dst=arr)
         self.surface.mark_dirty()
         return self.surface
 

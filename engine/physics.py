@@ -428,6 +428,8 @@ class Sim:
                         gap = ev["t"] - last_ev
                         if n_ev == 0 and ev["t"] < pacing["first_min"]:
                             return False, f"first escape too early ({ev['t']:.2f}s)"
+                        if n_ev == 0 and ev["t"] > pacing.get("first_max", 1e9):
+                            return False, f"first escape too late ({ev['t']:.2f}s)"
                         if n_ev > 0 and gap < pacing["gap_min"]:
                             return False, f"escapes too close ({gap:.2f}s)"
                         if gap > pacing["gap_max"]:
@@ -440,6 +442,8 @@ class Sim:
                         if not record:
                             return True, "ok"
                 if self.final_t is None:
+                    if n_ev == 0 and self.t > pacing.get("first_max", 1e9):
+                        return False, "first escape too late"
                     if self.t - last_ev > pacing["gap_max"]:
                         return False, f"gap too long (>{pacing['gap_max']}s)"
                     if self.t > pacing["final_max"]:
@@ -459,6 +463,13 @@ def new_sim(level: dict, seed: int):
 
 # final escape window is 47-51 s; with a 5-7 s outro and a 55-59 s total the usable window is 48-51 s
 PACING = {"first_min": 2.0, "gap_min": 1.5, "gap_max": 14.0, "final_min": 48.0, "final_max": 51.0}
+# short clips (level["pace"] == "short"): first ring breaks within 4 s, last at 26-30 s, 1.5-1.9 s outro
+PACING_SHORT = {"first_min": 1.0, "first_max": 4.0, "gap_min": 1.0, "gap_max": 7.0, "final_min": 26.0,
+                "final_max": 30.0}
+
+
+def pacing_for(level: dict) -> dict:
+    return PACING_SHORT if level.get("pace") == "short" else PACING
 
 
 def search_seed(level: dict, base_seed: int, max_tries: int = 3000, pacing: dict = PACING, log=None):

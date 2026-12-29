@@ -7,7 +7,7 @@ from __future__ import annotations
 import random
 from multiprocessing import Pool
 
-from engine.physics import FPS, PACING, SUBSTEPS, new_sim
+from engine.physics import FPS, SUBSTEPS, new_sim, pacing_for
 
 NAME = "physics_engineer"
 INPUT = {"level": "dict", "base_seed": "int", "max_tries": "?int"}
@@ -17,8 +17,8 @@ OUTPUT = {"ok": "bool", "seed": "?int", "tries": "int", "events": "?list", "fina
 
 def _try(args):
     level, seed = args
-    sim = new_sim(level, seed)
-    ok, why = sim.run(PACING["final_max"] + 0.1, pacing=PACING)
+    sim, pacing = new_sim(level, seed), pacing_for(level)
+    ok, why = sim.run(pacing["final_max"] + 0.1, pacing=pacing)
     return seed, ok, why
 
 
@@ -35,7 +35,9 @@ def search(level: dict, base_seed: int, max_tries: int = 3000, procs: int = 4):
     return None, max_tries, reasons
 
 
-def outro_length(final_t: float, seed: int) -> float:
+def outro_length(final_t: float, seed: int, short: bool = False) -> float:
+    if short:   # no long goodbye: the clip loops back to its first frame
+        return round(random.Random(seed).uniform(1.5, 1.9), 2)
     lo = max(5.0, 55.0 - final_t)
     hi = min(7.0, 59.0 - final_t)
     return round(random.Random(seed).uniform(lo + 0.05, hi - 0.05), 2)
@@ -61,9 +63,10 @@ def run(inp: dict) -> dict:
     if seed is None:
         return {"ok": False, "seed": None, "tries": tries, "reasons": reasons}
     probe = new_sim(level, seed)
-    probe.run(PACING["final_max"] + 0.1, pacing=PACING)
+    pacing = pacing_for(level)
+    probe.run(pacing["final_max"] + 0.1, pacing=pacing)
     final_t = probe.final_t
-    outro = outro_length(final_t, seed)
+    outro = outro_length(final_t, seed, level.get("pace") == "short")
     # whole frames only
     total = round(round((final_t + outro) * FPS) / FPS, 4)
     full = new_sim(level, seed)

@@ -30,6 +30,12 @@
   "youtube_category_id": "24",
   "youtube_default_language": "en",
   "graph_api_version": "v25.0",
+  "trial": {
+    "id": "short30",
+    "start": "2026-12-29",
+    "days": 7,
+    "formats": ["shrinking_arena", "countdown", "gravity_flip", "classic"]
+  },
   "exploration": 0.2,
   "max_file_mb": 120
 }

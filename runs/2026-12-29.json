@@ -11911,6 +11911,124 @@
    "steps": [],
    "status": "ok",
    "finished": "2026-12-29T12:16:52.401015+00:00"
+  },
+  {
+   "kind": "publish",
+   "started": "2026-12-29T12:21:34.645750+00:00",
+   "steps": [
+    {
+     "agent": "publisher[20261229-3]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 27.4,
+     "input": {
+      "video": {
+       "video_id": "20261229-3",
+       "batch_id": "20261229E650",
+       "number": 3,
+       "slot_index": 2,
+       "slot_utc": "2026-12-29T12:17:00Z",
+       "slot_hhmm": "12:17",
+       "slot_bkk": "2026-12-29 19:17",
+       "format": "shrinking_arena",
+       "format_name": "Shrinking arena",
+       "mechanics": [
+        "accelerating",
+        "ring_hp",
+        "turbo_spin"
+       ],
+       "theme": "pixel_8bit",
+       "rings": 9,
+       "title": "9 speeding rings and one bouncing ball",
+       "description": "Every bounce is simulated. 9 rings, speed-up, hit points, turbo spin, one result.\n190 bounces, 50.4 seconds, 9 rings broken.",
+       "hashtags_youtube": [
+        "#shorts",
+        "#bouncingball",
+        "#asmr"
+       ],
+       "hashtags_facebook": [
+        "#reels",
+        "#bouncingball",
+        "#asmr"
+       ],
+       "pinned_comment": "What mechanic should we try next?",
+       "hook": [
+        "Escape before it closes in"
+       ],
+       "duration": 56.767,
+       "lufs": -14.1,
+       "true_peak": -1.0,
+       "final_escape_s": 50.3694,
+       "bounces": 190,
+       "fingerprint": "474407f27442be86ae5deca8af1b773f7b3e94c83c3145f5007b90bf17e7af48",
+       "melody_fp": "b0fd3e8776adf62ad92fc1de8751f54526779c42f9a75b9fbac5da798fb1876e",
+       "melody": [
+        80,
+        87,
+        79,
+        82,
+        77,
+        80,
+        79,
+        79,
+        72,
+        79,
+        70,
+        77,
+        "... 4 more"
+       ],
+       "music": {
+        "mode": "phrygian",
+        "tempo": 124,
+        "timbre": "pluck",
+        "root": 60
+       },
+       "seed": 4061085084,
+       "seed_tries": 85,
+       "mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261229E650/20261229-3.mp4",
+       "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261229E650/20261229-3_sheet.jpg",
+       "qa": {
+        "duration_55_59": true,
+        "resolution_1080x1920": true,
+        "fps_30": true,
+        "video_h264": true,
+        "audio_aac_stereo_48k": true,
+        "audio_bitrate_192k": true,
+        "loudness_about_-14": true,
+        "true_peak_le_-1": true,
+        "no_black_frames": true,
+        "no_frozen_frames": true,
+        "text_in_safe_zones": true,
+        "file_size_ok": true,
+        "escape_happened": true,
+        "pacing_rules": true,
+        "fingerprint_new": true
+       },
+       "status": "scheduled",
+       "preview_url": "https://github.com/karoonaiagent2-beep/bounce-breakout/releases/download/batch-20261229E650/20261229-3.mp4",
+       "approved_at": "2026-12-29T03:08:18.414621+00:00",
+       "youtube_id": "0I0WQ7N1gmI",
+       "trial_arm": "control"
+      },
+      "action": "facebook_post"
+     },
+     "output": {
+      "ok": true,
+      "platform": "facebook",
+      "post_id": "1971783790509219",
+      "detail": "published"
+     }
+    },
+    {
+     "agent": "producer",
+     "note": "20261229E650: freed storage for 1 clip(s)"
+    }
+   ],
+   "status": "ok",
+   "finished": "2026-12-29T12:22:05.851091+00:00",
+   "posted": [
+    "20261229-3"
+   ]
   }
  ]
 }

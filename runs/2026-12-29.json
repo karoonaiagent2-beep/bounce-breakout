@@ -11602,6 +11602,19 @@
    "steps": [],
    "status": "ok",
    "finished": "2026-12-29T08:49:51.297483+00:00"
+  },
+  {
+   "kind": "publish",
+   "started": "2026-12-29T09:30:03.100589+00:00",
+   "steps": [
+    {
+     "agent": "producer",
+     "note": "20261229E650: freed storage for 2 clip(s)"
+    }
+   ],
+   "status": "ok",
+   "finished": "2026-12-29T09:30:04.422728+00:00",
+   "posted": []
   }
  ]
 }

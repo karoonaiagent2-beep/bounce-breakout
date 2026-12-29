@@ -27,6 +27,8 @@ jobs:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}  # latest state, not the commit from when the run was queued
       - uses: ./.github/actions/setup
       - name: Check secrets
         run: python -m agents.producer check-secrets

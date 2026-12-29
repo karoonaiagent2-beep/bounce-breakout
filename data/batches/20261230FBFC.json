@@ -1,0 +1,106 @@
+{
+ "batch_id": "20261230FBFC",
+ "date": "2026-12-30",
+ "created": "2026-12-29T20:38:53.852079+00:00",
+ "status": "awaiting",
+ "email_at_utc": "2026-12-30T00:30:00Z",
+ "email_sent": false,
+ "deadline_utc": "2026-12-30T11:00:00Z",
+ "videos": [
+  {
+   "video_id": "20261230-1",
+   "batch_id": "20261230FBFC",
+   "number": 1,
+   "slot_index": 0,
+   "slot_utc": "2026-12-30T11:22:00Z",
+   "slot_hhmm": "11:22",
+   "slot_bkk": "2026-12-30 18:22",
+   "format": "countdown",
+   "format_name": "Countdown",
+   "mechanics": [
+    "accelerating",
+    "spiral_alignment",
+    "turbo_spin"
+   ],
+   "theme": "candy",
+   "rings": 10,
+   "title": "Ball escape: 10 rings with speed-up",
+   "description": "Pure simulation, no edits: 10 rings with speed-up, spiral, turbo spin.\nTime: 50.7s. Bounces: 183.",
+   "hashtags_youtube": [
+    "#shorts",
+    "#satisfying",
+    "#bouncingball",
+    "#physics",
+    "#asmr"
+   ],
+   "hashtags_facebook": [
+    "#reels",
+    "#satisfying",
+    "#bouncingball",
+    "#physics",
+    "#asmr"
+   ],
+   "pinned_comment": "Should the next one have more rings?",
+   "hook": [
+    "Beat the clock: 50 seconds"
+   ],
+   "duration": 57.3,
+   "lufs": -14.0,
+   "true_peak": -2.0,
+   "final_escape_s": 50.7167,
+   "bounces": 183,
+   "fingerprint": "557ec8fb052d5ea2115a7f441450efe011f050a9ddc7f3440fcd66cdb8b6298e",
+   "melody_fp": "79f8a621cba697778b4a25611665921fdf960a9688e6ebd1ea773edd770dbddb",
+   "melody": [
+    78,
+    73,
+    72,
+    70,
+    93,
+    97,
+    96,
+    97,
+    87,
+    93,
+    94,
+    96,
+    85,
+    90,
+    85,
+    90
+   ],
+   "music": {
+    "mode": "harmonic_minor",
+    "tempo": 110,
+    "timbre": "fm_bell",
+    "root": 58
+   },
+   "seed": 7642524561,
+   "seed_tries": 2562,
+   "mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261230FBFC/20261230-1.mp4",
+   "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261230FBFC/20261230-1_sheet.jpg",
+   "qa": {
+    "duration_55_59": true,
+    "resolution_1080x1920": true,
+    "fps_30": true,
+    "video_h264": true,
+    "audio_aac_stereo_48k": true,
+    "audio_bitrate_192k": true,
+    "loudness_about_-14": true,
+    "true_peak_le_-1": true,
+    "no_black_frames": true,
+    "no_frozen_frames": true,
+    "text_in_safe_zones": true,
+    "file_size_ok": true,
+    "escape_happened": true,
+    "pacing_rules": true,
+    "fingerprint_new": true
+   },
+   "status": "pending",
+   "preview_url": null,
+   "trial_arm": "control"
+  }
+ ],
+ "processed_messages": [],
+ "log": []
+}

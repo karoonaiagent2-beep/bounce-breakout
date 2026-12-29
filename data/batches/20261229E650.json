@@ -95,7 +95,7 @@
     "pacing_rules": true,
     "fingerprint_new": true
    },
-   "status": "scheduled",
+   "status": "replaced",
    "preview_url": "https://github.com/karoonaiagent2-beep/bounce-breakout/releases/download/batch-20261229E650/20261229-1.mp4",
    "approved_at": "2026-12-29T03:08:18.414589+00:00",
    "youtube_id": "91mERTXyuI4"
@@ -185,7 +185,7 @@
     "pacing_rules": true,
     "fingerprint_new": true
    },
-   "status": "scheduled",
+   "status": "replaced",
    "preview_url": "https://github.com/karoonaiagent2-beep/bounce-breakout/releases/download/batch-20261229E650/20261229-2.mp4",
    "approved_at": "2026-12-29T03:08:18.414614+00:00",
    "youtube_id": "RpdIAx2Cre8"
@@ -368,10 +368,12 @@
     "pacing_rules": true,
     "fingerprint_new": true
    },
-   "status": "pending",
+   "status": "scheduled",
    "preview_url": "https://github.com/karoonaiagent2-beep/bounce-breakout/releases/download/batch-20261229E650/20261229-1b.mp4",
    "trial_arm": "short",
-   "replaces": "20261229-1"
+   "replaces": "20261229-1",
+   "approved_at": "2026-12-29T05:07:01.235851+00:00",
+   "youtube_id": "VHufDUDWyE4"
   },
   {
    "video_id": "20261229-2b",
@@ -461,14 +463,17 @@
     "pacing_rules": true,
     "fingerprint_new": true
    },
-   "status": "pending",
+   "status": "scheduled",
    "preview_url": "https://github.com/karoonaiagent2-beep/bounce-breakout/releases/download/batch-20261229E650/20261229-2b.mp4",
    "trial_arm": "short",
-   "replaces": "20261229-2"
+   "replaces": "20261229-2",
+   "approved_at": "2026-12-29T05:07:01.235879+00:00",
+   "youtube_id": "ZaBJp0IE7EE"
   }
  ],
  "processed_messages": [
-  "<41925D5B-CCF4-42E3-8372-3A0CF9D01BE1@yahoo.com>"
+  "<41925D5B-CCF4-42E3-8372-3A0CF9D01BE1@yahoo.com>",
+  "<55414DB3-397F-45A2-A9A3-0B949E561CE8@yahoo.com>"
  ],
  "log": [
   {
@@ -490,6 +495,14 @@
   {
    "t": "2026-12-29T03:20:52.294074+00:00",
    "event": "trial clips made: 20261229-1b, 20261229-2b"
+  },
+  {
+   "t": "2026-12-29T05:07:01.235871+00:00",
+   "event": "#1 approved"
+  },
+  {
+   "t": "2026-12-29T05:07:01.235883+00:00",
+   "event": "#2 approved"
   }
  ]
 }

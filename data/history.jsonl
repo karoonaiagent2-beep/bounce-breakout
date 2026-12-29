@@ -39,3 +39,5 @@
 {"date": "2026-12-29", "format": "maze_rings", "hook": ["A maze made of 9 rings"], "mode": "aeolian", "palette": 1, "slot": 0, "theme": "ink_wash", "timbre": "fm_bell", "video_id": "20261229-1"}
 {"date": "2026-12-29", "format": "guess_winner", "hook": ["Which ball escapes first?"], "mode": "lydian", "palette": 1, "slot": 1, "theme": "paper_cut", "timbre": "pluck", "video_id": "20261229-2"}
 {"date": "2026-12-29", "format": "shrinking_arena", "hook": ["Escape before it closes in"], "mode": "phrygian", "palette": 2, "slot": 2, "theme": "pixel_8bit", "timbre": "pluck", "video_id": "20261229-3"}
+{"date": "2026-12-29", "format": "countdown", "hook": ["Beat the clock: 31 seconds"], "mode": "aeolian", "palette": 0, "slot": 0, "theme": "chalkboard", "timbre": "fm_bell", "video_id": "20261229-1b"}
+{"date": "2026-12-29", "format": "gravity_flip", "hook": ["Gravity keeps switching!"], "mode": "ionian", "palette": 1, "slot": 1, "theme": "pastel", "timbre": "kalimba", "video_id": "20261229-2b"}

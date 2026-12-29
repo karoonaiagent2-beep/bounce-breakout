@@ -278,7 +278,193 @@
    "status": "scheduled",
    "preview_url": "https://github.com/karoonaiagent2-beep/bounce-breakout/releases/download/batch-20261229E650/20261229-3.mp4",
    "approved_at": "2026-12-29T03:08:18.414621+00:00",
-   "youtube_id": "0I0WQ7N1gmI"
+   "youtube_id": "0I0WQ7N1gmI",
+   "trial_arm": "control"
+  },
+  {
+   "video_id": "20261229-1b",
+   "batch_id": "20261229E650",
+   "number": 1,
+   "slot_index": 0,
+   "slot_utc": "2026-12-29T11:22:00Z",
+   "slot_hhmm": "11:22",
+   "slot_bkk": "2026-12-29 18:22",
+   "format": "countdown",
+   "format_name": "Countdown",
+   "mechanics": [
+    "constant_spin",
+    "ring_hp",
+    "tiny_gap"
+   ],
+   "theme": "chalkboard",
+   "rings": 5,
+   "title": "Countdown with spin rings",
+   "description": "Every bounce is simulated. 5 rings, spin, hit points, tiny gap, one result.\nTime: 27.9s. Bounces: 72.",
+   "hashtags_youtube": [
+    "#shorts",
+    "#bouncingball",
+    "#oddlysatisfying",
+    "#asmr"
+   ],
+   "hashtags_facebook": [
+    "#reels",
+    "#bouncingball",
+    "#oddlysatisfying",
+    "#asmr"
+   ],
+   "pinned_comment": "Which ring almost trapped it?",
+   "hook": [
+    "Beat the clock: 31 seconds"
+   ],
+   "duration": 29.6,
+   "lufs": -14.0,
+   "true_peak": -1.7,
+   "final_escape_s": 27.8639,
+   "bounces": 72,
+   "fingerprint": "1c2b41e848e6ccafb0f185d497f74cca3405daf1587f57aed874bf0e7ac0982a",
+   "melody_fp": "bba51001d14faa29442a3ea2e65b726b32bcf08fa75f519dde76547e8c46dc07",
+   "melody": [
+    76,
+    76,
+    78,
+    78,
+    87,
+    82,
+    80,
+    83,
+    88,
+    82,
+    83,
+    87,
+    82,
+    82,
+    87,
+    83
+   ],
+   "music": {
+    "mode": "aeolian",
+    "tempo": 94,
+    "timbre": "fm_bell",
+    "root": 56
+   },
+   "seed": 69908253037,
+   "seed_tries": 38,
+   "mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261229E650/20261229-1b.mp4",
+   "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261229E650/20261229-1b_sheet.jpg",
+   "qa": {
+    "duration_27_32": true,
+    "resolution_1080x1920": true,
+    "fps_30": true,
+    "video_h264": true,
+    "audio_aac_stereo_48k": true,
+    "audio_bitrate_192k": true,
+    "loudness_about_-14": true,
+    "true_peak_le_-1": true,
+    "no_black_frames": true,
+    "no_frozen_frames": true,
+    "text_in_safe_zones": true,
+    "file_size_ok": true,
+    "escape_happened": true,
+    "pacing_rules": true,
+    "fingerprint_new": true
+   },
+   "status": "pending",
+   "preview_url": "https://github.com/karoonaiagent2-beep/bounce-breakout/releases/download/batch-20261229E650/20261229-1b.mp4",
+   "trial_arm": "short",
+   "replaces": "20261229-1"
+  },
+  {
+   "video_id": "20261229-2b",
+   "batch_id": "20261229E650",
+   "number": 2,
+   "slot_index": 1,
+   "slot_utc": "2026-12-29T11:55:00Z",
+   "slot_hhmm": "11:55",
+   "slot_bkk": "2026-12-29 18:55",
+   "format": "gravity_flip",
+   "format_name": "Gravity flip",
+   "mechanics": [
+    "ball_splits",
+    "constant_spin",
+    "ring_hp",
+    "swing"
+   ],
+   "theme": "pastel",
+   "rings": 5,
+   "title": "Gravity flip #43: 5 rings",
+   "description": "Real-time physics: 5 rings using ball split, spin, hit points, swing.\nTime: 26.2s. Bounces: 238.",
+   "hashtags_youtube": [
+    "#shorts",
+    "#physicssimulation",
+    "#asmr",
+    "#simulation"
+   ],
+   "hashtags_facebook": [
+    "#reels",
+    "#physicssimulation",
+    "#asmr",
+    "#simulation"
+   ],
+   "pinned_comment": "Did you call it before the end?",
+   "hook": [
+    "Gravity keeps switching!"
+   ],
+   "duration": 27.767,
+   "lufs": -14.1,
+   "true_peak": -1.5,
+   "final_escape_s": 26.1694,
+   "bounces": 238,
+   "fingerprint": "18eed504695349204311ef9b31795c73fd02d5d6e44c3d93d90d20ddf5ae21d3",
+   "melody_fp": "bf8e4deb16c994a72e692dcfacfd5125c763e215d98c1510aeb41c3628dc1816",
+   "melody": [
+    73,
+    68,
+    66,
+    71,
+    75,
+    75,
+    68,
+    64,
+    78,
+    75,
+    75,
+    68,
+    80,
+    78,
+    76,
+    75
+   ],
+   "music": {
+    "mode": "ionian",
+    "tempo": 128,
+    "timbre": "kalimba",
+    "root": 64
+   },
+   "seed": 215557500142,
+   "seed_tries": 143,
+   "mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261229E650/20261229-2b.mp4",
+   "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261229E650/20261229-2b_sheet.jpg",
+   "qa": {
+    "duration_27_32": true,
+    "resolution_1080x1920": true,
+    "fps_30": true,
+    "video_h264": true,
+    "audio_aac_stereo_48k": true,
+    "audio_bitrate_192k": true,
+    "loudness_about_-14": true,
+    "true_peak_le_-1": true,
+    "no_black_frames": true,
+    "no_frozen_frames": true,
+    "text_in_safe_zones": true,
+    "file_size_ok": true,
+    "escape_happened": true,
+    "pacing_rules": true,
+    "fingerprint_new": true
+   },
+   "status": "pending",
+   "preview_url": "https://github.com/karoonaiagent2-beep/bounce-breakout/releases/download/batch-20261229E650/20261229-2b.mp4",
+   "trial_arm": "short",
+   "replaces": "20261229-2"
   }
  ],
  "processed_messages": [
@@ -300,6 +486,10 @@
   {
    "t": "2026-12-29T03:08:18.414623+00:00",
    "event": "#3 approved"
+  },
+  {
+   "t": "2026-12-29T03:20:52.294074+00:00",
+   "event": "trial clips made: 20261229-1b, 20261229-2b"
   }
  ]
 }

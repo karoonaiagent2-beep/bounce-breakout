@@ -13,11 +13,14 @@ from engine.fingerprint import cosine, features, fingerprint
 from engine.physics import new_sim
 
 NAME = "level_designer"
-INPUT = {"date": "str", "format": "str", "seed": "int", "avoid_mechanic_sets": "?list", "attempt": "?int"}
+INPUT = {"date": "str", "format": "str", "seed": "int", "avoid_mechanic_sets": "?list", "attempt": "?int",
+         "pace": "?str"}
 OUTPUT = {"level": "dict", "fingerprint": "str", "features": "list", "mechanics": "list"}
 
 TAU = 2 * math.pi
 LAW_MECHS = ["constant_spin", "swing", "turbo_spin", "reverse_every", "accelerating"]
+SHORT_RINGS = (5, 6)          # short clips: fewer rings, one break every 5-6 s
+SHORT_FIRST, SHORT_FINAL = 2.6, 28.0   # target break times (s) for the first and last ring
 GAP_MECHS = ["blink", "twin_gaps", "triple_gaps", "tiny_gap", "moving_walls"]
 GLOBAL_MECHS = ["spiral_alignment", "bouncy_sticky", "gravity_per_ring", "ball_splits", "ring_hp"]
 STAGE_NAMES = {
@@ -150,12 +153,13 @@ def build_crowd(fmt_key: str, fmt: dict, rng: random.Random, avoid_sets: set) ->
     return level
 
 
-def build(fmt_key: str, rng: random.Random, avoid_sets: set) -> dict:
+def build(fmt_key: str, rng: random.Random, avoid_sets: set, pace: str | None = None) -> dict:
     formats = load_lib("formats.json")
     fmt = formats[fmt_key]
     if fmt.get("crowd"):
         return build_crowd(fmt_key, fmt, rng, avoid_sets)
-    lo, hi = fmt["rings"]
+    short = pace == "short"
+    lo, hi = SHORT_RINGS if short else fmt["rings"]
     n = rng.randint(lo, hi)
     pool = COMPAT.get(fmt_key, LAW_MECHS + GAP_MECHS + GLOBAL_MECHS)
     for _ in range(50):
@@ -294,10 +298,12 @@ def build(fmt_key: str, rng: random.Random, avoid_sets: set) -> dict:
         "vmax": round(rng.uniform(1600, 1900)),
         "friction": round(rng.uniform(0.08, 0.16), 3),
     }
+    if short:
+        level["pace"] = "short"
     if fmt.get("gravity_flip"):
-        level["gravity_flip_period"] = round(rng.uniform(3.0, 6.0), 1)
+        level["gravity_flip_period"] = round(rng.uniform(2.0, 3.5) if short else rng.uniform(3.0, 6.0), 1)
     if fmt_key == "countdown":
-        level["timer_s"] = round(rng.uniform(46.0, 53.0), 1)
+        level["timer_s"] = round(rng.uniform(26.5, 31.0) if short else rng.uniform(46.0, 53.0), 1)
     return level
 
 
@@ -305,7 +311,8 @@ def build(fmt_key: str, rng: random.Random, avoid_sets: set) -> dict:
 def _probe(args):
     level, seed = args
     sim = new_sim(level, seed)
-    sim.run(62.0)
+    horizon = 38.0 if level.get("pace") == "short" else 62.0
+    sim.run(horizon)
     out, last = {}, 0.0
     for ev in sim.events:
         out[ev["ring"]] = ev["t"] - last
@@ -313,7 +320,7 @@ def _probe(args):
     done = {ev["ring"] for ev in sim.events}
     for i in range(len(level["rings"])):
         if i not in done:
-            out[i] = max(62.0 - last, 16.0)   # censored: not reached in time
+            out[i] = max(horizon - last, 16.0)   # censored: not reached in time
             break
     return out
 
@@ -322,7 +329,8 @@ def tune(level: dict, rounds: int = 8, k: int = 32, procs: int = 4) -> dict:
     """Adjust gap widths / spin speeds / hit points so the median time spent on each ring
     is near 48 s / rings. This is level design (no seed is chosen here)."""
     n = len(level["rings"])
-    target = 48.0 / n
+    short = level.get("pace") == "short"
+    targets = [SHORT_FIRST] + [(SHORT_FINAL - SHORT_FIRST) / (n - 1)] * (n - 1) if short else [48.0 / n] * n
     br = level["balls"]["radius"]
     with Pool(procs) as pool:
         for rd in range(rounds):
@@ -333,7 +341,7 @@ def tune(level: dict, rounds: int = 8, k: int = 32, procs: int = 4) -> dict:
                 if len(xs) < 4:
                     continue
                 m = statistics.median(xs)
-                tgt = target * (0.6 if ring.get("blink") and level["balls"]["count"] > 1 else 1.0)
+                tgt = targets[i] * (0.6 if ring.get("blink") and level["balls"]["count"] > 1 else 1.0)
                 f = min(1.8, max(0.55, (m / tgt) ** 0.6))
                 worst = max(worst, abs(math.log(m / tgt)))
                 if ring.get("hp"):
@@ -394,7 +402,7 @@ def run(inp: dict) -> dict:
     avoid = set(tuple(x) for x in inp.get("avoid_mechanic_sets") or []) | recent_mechanic_sets(inp["date"])
     last_reason = ""
     for attempt in range(25):
-        level = build(inp["format"], rng, avoid)
+        level = build(inp["format"], rng, avoid, inp.get("pace"))
         if level.get("crowd"):
             from engine.crowd import solve_hp
             if not solve_hp(level):     # crowd died out (saw) or a ring was never reached: new design

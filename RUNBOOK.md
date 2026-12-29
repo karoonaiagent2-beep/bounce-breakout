@@ -68,3 +68,12 @@ YouTube Studio / Facebook Page → delete. Optionally add `"deleted": true` to i
 ## Rules the code enforces
 Zero cost · original frames/sound/melody · never repeat a level · no publish without approval ·
 secrets only in Actions secrets · honest physics (seed choice only) · `PAUSE` stops publishing.
+
+## Short clip trial (29 Dec 2026 - 4 Jan 2027)
+`trial` in `config.json` makes 2 short clips (about 30 s, first ring breaks within 4 s, 1.5-1.9 s outro that
+loops) and 1 normal-length control per day; the control moves to another slot daily. After the last day the
+planner goes back to normal by itself. To stop early, delete the `trial` key.
+Compare arms with `relative` (YouTube's score against videos of similar length), not watched %, which is always
+higher for shorter clips. Curves are in `data/retention.json`. Short clips are kept out of the format weights.
+`generate` with `trial_swap=1` and a date adds short clips to a batch made earlier. The approved clips stay
+scheduled until their replacements are approved.

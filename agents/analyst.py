@@ -9,6 +9,7 @@ from datetime import datetime, timedelta, timezone
 
 import requests
 
+from agents import trial
 from agents.contracts import append_jsonl, config, data_dir, load_lib, read_jsonl
 
 NAME = "analyst"
@@ -40,6 +41,43 @@ def yt_metrics(video_id: str, tok: str) -> dict:
         avd, avp = r.json()["rows"][0][:2]
         out.update(avg_view_s=float(avd), avg_view_pct=float(avp) / 100)
     return out
+
+
+def yt_retention(video_id: str, tok: str) -> list:
+    """[[position 0..1, share still watching, score vs videos of similar length 0..1], ...]"""
+    r = requests.get(YT_ANALYTICS, params={"ids": "channel==MINE", "startDate": "2020-01-01",
+                                           "endDate": datetime.now(timezone.utc).date().isoformat(),
+                                           "dimensions": "elapsedVideoTimeRatio",
+                                           "metrics": "audienceWatchRatio,relativeRetentionPerformance",
+                                           "filters": f"video=={video_id}"},
+                     headers={"Authorization": f"Bearer {tok}"}, timeout=60)
+    return (r.json().get("rows") or []) if r.status_code == 200 else []
+
+
+def update_retention(posts: list[dict], now: datetime) -> dict:
+    """Keep the newest retention curve per YouTube clip in data/retention.json (frozen after 7 days)."""
+    p = data_dir() / "retention.json"
+    store = json.loads(p.read_text()) if p.exists() else {}
+    tok = None
+    for post in posts:
+        if post.get("test") or post["platform"] != "youtube" or store.get(post["video_id"], {}).get("final"):
+            continue
+        age = now - _iso(post.get("publish_at") or post["slot_utc"] or post["recorded_at"])
+        if age < timedelta(hours=48):
+            continue
+        try:
+            if tok is None:
+                from agents.publisher import yt_token
+                tok = yt_token()
+            curve = yt_retention(post["post_id"], tok)
+        except Exception:  # best effort, like the other metrics
+            continue
+        if curve:
+            store[post["video_id"]] = {"post_id": post["post_id"], "fetched": now.isoformat(),
+                                       "final": age > timedelta(days=7), "curve": curve}
+    if store:
+        p.write_text(json.dumps(store))
+    return store
 
 
 def fb_metrics(video_id: str, tok: str) -> dict:
@@ -152,6 +190,11 @@ def run(inp: dict) -> dict:
     for r in rows:
         latest[(r["platform"], r["post_id"])] = r
     rows = list(latest.values())
+    retention = update_retention(posts, now)
+    arms = trial.arms_by_video()
+    all_rows = rows
+    # a 30 s clip gets a higher watched % just by being short: keep it out of the format/theme weights
+    rows = [r for r in rows if arms.get(r["video_id"]) != "short"]
     cfg = config()
     w = {"formats": bandit(rows, "format", list(load_lib("formats.json"))),
          "themes": bandit(rows, "theme", list(load_lib("themes.json"))),
@@ -167,11 +210,11 @@ def run(inp: dict) -> dict:
             (data_dir() / "schedule.json").write_text(json.dumps(sched, indent=1))
     sent = False
     if is_monday and inp.get("send_summary", True):
-        sent = weekly_summary(rows, w, sched, now)
+        sent = weekly_summary(all_rows, w, sched, now, trial.compare(all_rows, retention, arms))
     return {"updated_posts": updated, "weights": w, "slots_utc": sched["slots_utc"], "summary_sent": sent}
 
 
-def weekly_summary(rows, w, sched, now) -> bool:
+def weekly_summary(rows, w, sched, now, trial_result: dict | None = None) -> bool:
     from agents.mailer import can_email, send
     week = [r for r in rows if _iso(r["fetched"]) > now - timedelta(days=8)]
     top = sorted([r for r in week if r.get("reward") is not None], key=lambda r: -r["reward"])[:5]
@@ -183,6 +226,10 @@ def weekly_summary(rows, w, sched, now) -> bool:
     best_f = sorted(w["formats"].items(), key=lambda kv: -kv[1])[:3]
     best_t = sorted(w["themes"].items(), key=lambda kv: -kv[1])[:3]
     lines += ["", "Strongest formats: " + ", ".join(f for f, _ in best_f), "Strongest themes: " + ", ".join(t for t, _ in best_t)]
+    if trial_result and any(a["clips"] for a in trial_result.values()):
+        lines += ["", "Short clip trial (YouTube averages):"]
+        lines += [f"  {arm:8} {a['clips']} clips  views {a['views']}  watched {a['avg_view_s']}s ({a['avg_view_pct']})"
+                  f"  vs similar length {a['relative']}" for arm, a in trial_result.items()]
     text = "\n".join(lines)
     if not (can_email() or os.environ.get("BB_MAIL_OUTBOX")):
         return False

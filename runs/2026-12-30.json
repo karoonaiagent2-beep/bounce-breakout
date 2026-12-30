@@ -3928,6 +3928,14 @@
    "status": "error",
    "finished": "2026-12-30T02:43:24.270589+00:00",
    "error": "video file for 20261230-1 is missing"
+  },
+  {
+   "kind": "poll",
+   "started": "2026-12-30T03:36:01.038603+00:00",
+   "steps": [],
+   "status": "error",
+   "finished": "2026-12-30T03:36:01.047458+00:00",
+   "error": "video file for 20261230-1 is missing"
   }
  ]
 }

@@ -3904,6 +3904,14 @@
    "status": "error",
    "finished": "2026-12-29T20:43:59.069163+00:00",
    "error": "could not make video 20261230-2: level_designer[20261230-2] failed after 2 attempts: list index out of range"
+  },
+  {
+   "kind": "poll",
+   "started": "2026-12-30T00:39:07.926424+00:00",
+   "steps": [],
+   "status": "error",
+   "finished": "2026-12-30T00:39:07.941181+00:00",
+   "error": "video file for 20261230-1 is missing"
   }
  ]
 }

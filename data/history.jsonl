@@ -42,3 +42,6 @@
 {"date": "2026-12-29", "format": "countdown", "hook": ["Beat the clock: 31 seconds"], "mode": "aeolian", "palette": 0, "slot": 0, "theme": "chalkboard", "timbre": "fm_bell", "video_id": "20261229-1b"}
 {"date": "2026-12-29", "format": "gravity_flip", "hook": ["Gravity keeps switching!"], "mode": "ionian", "palette": 1, "slot": 1, "theme": "pastel", "timbre": "kalimba", "video_id": "20261229-2b"}
 {"date": "2026-12-30", "format": "countdown", "hook": ["Beat the clock: 50 seconds"], "mode": "harmonic_minor", "palette": 1, "slot": 0, "theme": "candy", "timbre": "fm_bell", "video_id": "20261230-1"}
+{"date": "2026-12-30", "format": "countdown", "hook": ["Beat the clock: 49 seconds"], "mode": "melodic_minor", "palette": 1, "slot": 0, "theme": "candy", "timbre": "glass_bell", "video_id": "20261230-1"}
+{"date": "2026-12-30", "format": "shrinking_arena", "hook": ["The rings are shrinking!"], "mode": "harmonic_minor", "palette": 0, "slot": 1, "theme": "blueprint", "timbre": "chip_pulse", "video_id": "20261230-2"}
+{"date": "2026-12-30", "format": "classic", "hook": ["Will this ball", "break all 5 rings?"], "mode": "ionian", "palette": 1, "slot": 2, "theme": "sunset_synth", "timbre": "warm_saw", "video_id": "20261230-3"}

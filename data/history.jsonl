@@ -45,3 +45,6 @@
 {"date": "2026-12-30", "format": "countdown", "hook": ["Beat the clock: 49 seconds"], "mode": "melodic_minor", "palette": 1, "slot": 0, "theme": "candy", "timbre": "glass_bell", "video_id": "20261230-1"}
 {"date": "2026-12-30", "format": "shrinking_arena", "hook": ["The rings are shrinking!"], "mode": "harmonic_minor", "palette": 0, "slot": 1, "theme": "blueprint", "timbre": "chip_pulse", "video_id": "20261230-2"}
 {"date": "2026-12-30", "format": "classic", "hook": ["Will this ball", "break all 5 rings?"], "mode": "ionian", "palette": 1, "slot": 2, "theme": "sunset_synth", "timbre": "warm_saw", "video_id": "20261230-3"}
+{"date": "2026-12-31", "format": "classic", "hook": ["Escape all 6 rings!"], "mode": "minor_pent", "palette": 2, "slot": 0, "theme": "paper_cut", "timbre": "warm_saw", "video_id": "20261231-1"}
+{"date": "2026-12-31", "format": "gravity_flip", "hook": ["Gravity flips every 5.7s!"], "mode": "aeolian", "palette": 1, "slot": 1, "theme": "space", "timbre": "chip_pulse", "video_id": "20261231-2"}
+{"date": "2026-12-31", "format": "shrinking_arena", "hook": ["6 rings closing in"], "mode": "minor_pent", "palette": 1, "slot": 2, "theme": "ink_wash", "timbre": "warm_saw", "video_id": "20261231-3"}

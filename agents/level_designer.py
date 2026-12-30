@@ -252,6 +252,7 @@ def build(fmt_key: str, rng: random.Random, avoid_sets: set, pace: str | None = 
         if ring_hp:
             ring["hp"] = rng.randint(8, 16)
             ring["gaps"] = []
+            ring.pop("walls", None)      # a solid ring has no gap for a wall to guard
         if ring_sticky:
             ring["sticky"] = True
             ring["restitution"] = 0.8

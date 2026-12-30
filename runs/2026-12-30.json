@@ -12469,6 +12469,18 @@
    "steps": [],
    "status": "ok",
    "finished": "2026-12-30T10:29:47.892284+00:00"
+  },
+  {
+   "kind": "poll",
+   "started": "2026-12-30T11:15:22.430199+00:00",
+   "steps": [
+    {
+     "agent": "producer",
+     "note": "20261230FBFC: freed storage for 3 clip(s)"
+    }
+   ],
+   "status": "ok",
+   "finished": "2026-12-30T11:15:29.559402+00:00"
   }
  ]
 }

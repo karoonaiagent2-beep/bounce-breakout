@@ -2,7 +2,7 @@
  "batch_id": "20261230FBFC",
  "date": "2026-12-30",
  "created": "2026-12-30T04:02:58.741276+00:00",
- "status": "closed",
+ "status": "manual",
  "email_at_utc": "2026-12-30T00:30:00Z",
  "email_sent": true,
  "deadline_utc": "2026-12-30T11:00:00Z",
@@ -76,7 +76,7 @@
    },
    "seed": 7642522181,
    "seed_tries": 182,
-   "mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261230FBFC/20261230-1.mp4",
+   "mp4": "work/20261230-1.mp4",
    "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261230FBFC/20261230-1_sheet.jpg",
    "qa": {
     "duration_55_59": true,
@@ -98,7 +98,7 @@
    "status": "skipped",
    "preview_url": null,
    "trial_arm": "control",
-   "storage_freed": "2026-12-30T11:15:28.362171+00:00"
+   "approved_at": "2026-12-30T14:38:01+00:00"
   },
   {
    "video_id": "20261230-2",
@@ -167,7 +167,7 @@
    },
    "seed": 7689286241,
    "seed_tries": 1242,
-   "mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261230FBFC/20261230-2.mp4",
+   "mp4": "work/20261230-2.mp4",
    "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261230FBFC/20261230-2_sheet.jpg",
    "qa": {
     "duration_27_32": true,
@@ -189,7 +189,7 @@
    "status": "skipped",
    "preview_url": null,
    "trial_arm": "short",
-   "storage_freed": "2026-12-30T11:15:28.362191+00:00"
+   "approved_at": "2026-12-30T14:38:01+00:00"
   },
   {
    "video_id": "20261230-3",
@@ -262,7 +262,7 @@
    },
    "seed": 7642724120,
    "seed_tries": 121,
-   "mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261230FBFC/20261230-3.mp4",
+   "mp4": "work/20261230-3.mp4",
    "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261230FBFC/20261230-3_sheet.jpg",
    "qa": {
     "duration_27_32": true,
@@ -284,7 +284,7 @@
    "status": "skipped",
    "preview_url": null,
    "trial_arm": "short",
-   "storage_freed": "2026-12-30T11:15:28.362196+00:00"
+   "approved_at": "2026-12-30T14:38:01+00:00"
   }
  ],
  "processed_messages": [
@@ -294,6 +294,11 @@
   {
    "t": "2026-12-30T04:11:05.701692+00:00",
    "event": "approval email sent"
+  },
+  {
+   "t": "2026-12-30T14:38:01+00:00",
+   "event": "owner asked in chat to post now"
   }
- ]
+ ],
+ "note": "Owner asked in chat on 2026-12-30 at 21:38 Bangkok to post these clips now."
 }

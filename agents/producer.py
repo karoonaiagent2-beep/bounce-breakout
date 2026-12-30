@@ -22,6 +22,7 @@ import sys
 import time
 import traceback
 from datetime import date, datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -571,6 +572,14 @@ def job_trial_swap(day: str, preset: str = "medium") -> list[dict]:
         raise
 
 
+def sent_at(msg: dict) -> datetime | None:
+    try:
+        t = parsedate_to_datetime(msg["date"])
+        return t if t.tzinfo else t.replace(tzinfo=timezone.utc)
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
 def job_poll(dry_replies: dict | None = None) -> list[dict]:
     """dry_replies: {batch_id: [text, ...]} for dry runs (no IMAP)."""
     now = utcnow()
@@ -588,8 +597,10 @@ def job_poll(dry_replies: dict | None = None) -> list[dict]:
             else:
                 msgs = mailer.fetch_replies(b["batch_id"])
             new = [m for m in msgs if m["message_id"] not in b["processed_messages"]]
-            if now <= deadline:
-                for m in new:
+            # GitHub can run the poll up to an hour late: a reply counts by when it was sent, not when it is read
+            in_time = [m for m in new if (sent_at(m) or now) <= deadline]
+            if now <= deadline or in_time:
+                for m in in_time:
                     cur = [v for v in b["videos"] if v["status"] != "replaced"]
                     cmds = mailer.parse_commands(m["text"], len(cur))
                     b["processed_messages"].append(m["message_id"])
@@ -600,8 +611,8 @@ def job_poll(dry_replies: dict | None = None) -> list[dict]:
                         approval_email(b, reps, replacement=True)
                 if not dry:
                     schedule_youtube(b, log)
-            else:
-                for m in new:  # late replies are recorded but not acted on
+            if now > deadline:
+                for m in [x for x in new if x not in in_time]:  # late replies are recorded but not acted on
                     b["processed_messages"].append(m["message_id"])
                 skipped = []
                 for v in b["videos"]:

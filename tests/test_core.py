@@ -360,3 +360,21 @@ def test_half_made_batch_is_hidden_from_poll_and_made_again(monkeypatch, sandbox
     b = producer.job_generate("2026-12-30", dry=True)
     assert len(b["videos"]) == 3 and not producer.half_made(b)
     assert producer.half_made({"status": "awaiting", "email_sent": False, "videos": [{"preview_url": None}]})
+
+
+@pytest.mark.parametrize("sent, status", [("10:40", "approved"), ("11:05", "skipped")])
+def test_reply_counts_by_when_it_was_sent(monkeypatch, sandbox, sent, status):
+    from datetime import datetime, timezone
+    from agents import producer
+    producer.save_batch({"batch_id": "B1", "date": "2026-12-30", "status": "awaiting", "email_sent": True,
+                         "deadline_utc": "2026-12-30T11:00:00Z", "processed_messages": [], "log": [],
+                         "videos": [{"video_id": "x-1", "number": 1, "title": "t", "status": "pending"}]})
+    monkeypatch.setattr(producer, "utcnow", lambda: datetime(2026, 12, 30, 11, 15, tzinfo=timezone.utc))
+    for name in ("check_secrets", "schedule_youtube", "delete_stored_copies"):
+        monkeypatch.setattr(producer, name, lambda *a: None)
+    monkeypatch.setattr(producer.mailer, "send", lambda *a, **k: None)
+    monkeypatch.setattr(producer.mailer, "fetch_replies", lambda b: [
+        {"message_id": "m", "text": "Approve", "date": f"Wed, 30 Dec 2026 {sent}:00 +0000"}])
+    producer.job_poll()
+    b = producer.load_batches()[0]
+    assert b["videos"][0]["status"] == status and b["status"] == "closed" and b["processed_messages"] == ["m"]

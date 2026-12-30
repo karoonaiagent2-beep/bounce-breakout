@@ -320,3 +320,43 @@ def test_trial_compare_uses_similar_length_score():
     ret = {"x": {"curve": [[0.0, 1.0, 0.6], [0.5, 0.7, 0.8]]}, "y": {"curve": [[0.0, 1.0, 0.4]]}}
     out = trial.compare(rows, ret, {"x": "short", "y": "control"})
     assert out["short"]["relative"] == 0.7 and out["control"]["relative"] == 0.4 and out["short"]["clips"] == 1
+
+
+def test_solid_rings_have_no_gap_walls():
+    for s in range(400):   # about 1 design in 80 used to crash here
+        Sim(level_designer.build("gravity_flip", random.Random(s), set(), "short"), 1)
+
+
+def _fake_generate(monkeypatch, make):
+    from agents import producer
+    monkeypatch.setattr(producer, "make_video", make)
+    monkeypatch.setattr(producer, "notify_failure", lambda *a: None)
+    monkeypatch.setattr(producer, "send_pending_approval", lambda b: False)
+    return producer
+
+
+def test_short_clip_failure_falls_back_to_normal_clip(monkeypatch, sandbox):
+    def make(log, day, i, slot, number, fmt, seed, themes, batch_id, arm=None, **kw):
+        if arm == "short":
+            raise RuntimeError("no seed")
+        return {"video_id": str(number), "format": fmt, "theme": str(i), "mp4": "x.mp4", "arm": arm}
+    producer = _fake_generate(monkeypatch, make)
+    b = producer.job_generate("2026-12-30", dry=True)
+    assert b["status"] == "awaiting" and [v["arm"] for v in b["videos"]] == ["control", None, None]
+
+
+def test_half_made_batch_is_hidden_from_poll_and_made_again(monkeypatch, sandbox):
+    broken = [True]
+
+    def make(log, day, i, slot, number, fmt, seed, themes, batch_id, arm=None, **kw):
+        if i == 1 and broken[0]:
+            raise RuntimeError("no seed")
+        return {"video_id": str(number), "format": fmt, "theme": str(i), "mp4": "x.mp4", "preview_url": None}
+    producer = _fake_generate(monkeypatch, make)
+    with pytest.raises(RuntimeError):
+        producer.job_generate("2026-12-30", dry=True)
+    assert producer.load_batches("awaiting") == [] and len(producer.load_batches("making")) == 1
+    broken[0] = False
+    b = producer.job_generate("2026-12-30", dry=True)
+    assert len(b["videos"]) == 3 and not producer.half_made(b)
+    assert producer.half_made({"status": "awaiting", "email_sent": False, "videos": [{"preview_url": None}]})

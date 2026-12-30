@@ -156,7 +156,24 @@ def load_batches(status: str | None = None) -> list[dict]:
     return [b for b in out if status is None or b["status"] == status]
 
 
+def half_made(batch: dict) -> bool:
+    """True for a batch whose generate run died before every clip had a preview. It is safe to make again."""
+    return batch["status"] == "making" or (batch["status"] == "awaiting" and not batch.get("email_sent", True)
+                                           and any(not v.get("preview_url") for v in batch["videos"]))
+
+
 # ------------------------------------------------------------------ one video
+def format_order(fmt: str, avoid: list, arm: str | None) -> list[str]:
+    """The format to use on each attempt. Short clips get more attempts: about half of the short designs
+    have no seed that meets the pacing rules. After four misses the format changes."""
+    if arm == "short":
+        spare = [f for f in trial.settings().get("formats", []) if f != fmt and f not in avoid][:1]
+        return [fmt] * 4 + (spare or [fmt]) * 4 + [fmt] * 4
+    spare = [f for f in ("classic", "countdown", "gravity_flip", "shrinking_arena", "named_stages")
+             if f not in avoid and f != fmt][:1]
+    return [fmt] * 4 + (spare or [fmt]) * 2
+
+
 def make_video(log: RunLog, day: str, slot_index: int, slot_utc: str, number: int, fmt: str, seed: int,
                used_themes: list, batch_id: str, version: str = "", avoid_formats: list | None = None,
                preset: str = "medium", arm: str | None = None) -> dict:
@@ -164,14 +181,11 @@ def make_video(log: RunLog, day: str, slot_index: int, slot_utc: str, number: in
     out_dir = WORK / batch_id
     weights = format_planner.load_weights()
     last_err = None
-    for attempt in range(6):
+    for attempt, next_fmt in enumerate(format_order(fmt, avoid_formats or [], arm)):
         s = seed + attempt * 7777
-        if attempt == 4:   # two more tries with a dependable format not used today
-            fb = [f for f in ("classic", "countdown", "gravity_flip", "shrinking_arena", "named_stages")
-                  if f not in (avoid_formats or []) and f != fmt]
-            if fb:
-                log.add({"agent": "producer", "note": f"{vid}: switching format {fmt} -> {fb[0]}"})
-                fmt = fb[0]
+        if next_fmt != fmt:
+            log.add({"agent": "producer", "note": f"{vid}: switching format {fmt} -> {next_fmt}"})
+            fmt = next_fmt
         try:
             d = step(log, level_designer, {"date": day, "format": fmt, "seed": s, "attempt": attempt,
                                          "pace": "short" if arm == "short" else None}, vid)
@@ -179,6 +193,7 @@ def make_video(log: RunLog, day: str, slot_index: int, slot_utc: str, number: in
                      retries=0)
             if not p["ok"]:
                 log.add({"agent": "producer", "note": f"{vid}: no seed in 3000 tries -> back to Level Designer"})
+                last_err = RuntimeError(f"no seed in 3000 tries ({fmt})")
                 continue
             a = step(log, art_director, {"date": day, "slot_index": slot_index, "level": d["level"], "physics": p,
                                          "seed": s, "used_today": used_themes, "weights": weights.get("themes")}, vid)
@@ -401,7 +416,7 @@ def job_generate(day: str | None = None, dry: bool = False, preset: str = "mediu
         if not dry:
             check_secrets(["GMAIL_ADDRESS", "GMAIL_APP_PASSWORD", "OWNER_EMAIL"])
         existing = [b for b in load_batches() if b["date"] == day]
-        if existing and not os.environ.get("BB_FORCE"):
+        if existing and not half_made(existing[0]) and not os.environ.get("BB_FORCE"):
             log.finish("skipped", reason=f"batch {existing[0]['batch_id']} already exists for {day}")
             return existing[0]
         h = hashlib.sha256(f"{day}{seed_salt}".encode()).hexdigest()
@@ -414,15 +429,24 @@ def job_generate(day: str | None = None, dry: bool = False, preset: str = "mediu
         if tplan:
             plan = {"formats": [x["format"] for x in tplan]}
             log.add({"agent": "producer", "note": f"trial day {trial.day_index(day) + 1}: {tplan}"})
-        batch = {"batch_id": batch_id, "date": day, "created": now.isoformat(), "status": "awaiting",
+        batch = {"batch_id": batch_id, "date": day, "created": now.isoformat(), "status": "making",
                  "email_at_utc": email_time(day), "email_sent": False,
                  "deadline_utc": f"{day}T{config()['approval_deadline_utc']}:00Z",
                  "videos": [], "processed_messages": [], "log": []}
         used_themes: list[str] = []
         for i, fmt in enumerate(plan["formats"]):
-            v = make_video(log, day, i, slots[i], i + 1, fmt, base_seed + 101 * (i + 1), used_themes, batch_id,
-                           preset=preset, avoid_formats=[f for f in plan["formats"] if f != fmt]
-                           + [x["format"] for x in batch["videos"]], arm=tplan[i]["arm"] if tplan else None)
+            args = (log, day, i, slots[i], i + 1, fmt, base_seed + 101 * (i + 1), used_themes, batch_id)
+            kw = {"preset": preset, "avoid_formats": [f for f in plan["formats"] if f != fmt]
+                  + [x["format"] for x in batch["videos"]]}
+            arm = tplan[i]["arm"] if tplan else None
+            try:
+                v = make_video(*args, **kw, arm=arm)
+            except RuntimeError as e:
+                if arm != "short":
+                    raise
+                # one short clip that will not come together must not cost the day its posts
+                log.add({"agent": "producer", "note": f"slot {i + 1}: {e}; making a normal clip outside the trial"[:600]})
+                v = make_video(*args, **kw)
             used_themes.append(v["theme"])
             batch["videos"].append(v)
             save_batch(batch)
@@ -431,6 +455,7 @@ def job_generate(day: str | None = None, dry: bool = False, preset: str = "mediu
         else:
             for v in batch["videos"]:
                 v["preview_url"] = f"file://{v['mp4']}"
+        batch["status"] = "awaiting"   # only now may the poll email it
         save_batch(batch)
         send_pending_approval(batch)   # waits for email_at_utc (07:30 Bangkok); poll sends it then
         log.finish("ok", batch_id=batch_id)

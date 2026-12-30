@@ -2,7 +2,7 @@
  "batch_id": "20261230FBFC",
  "date": "2026-12-30",
  "created": "2026-12-30T04:02:58.741276+00:00",
- "status": "manual",
+ "status": "closed",
  "email_at_utc": "2026-12-30T00:30:00Z",
  "email_sent": true,
  "deadline_utc": "2026-12-30T11:00:00Z",
@@ -12,7 +12,7 @@
    "batch_id": "20261230FBFC",
    "number": 1,
    "slot_index": 0,
-   "slot_utc": "2026-12-30T11:22:00Z",
+   "slot_utc": "2026-12-30T14:43:25.716937Z",
    "slot_hhmm": "11:22",
    "slot_bkk": "2026-12-30 18:22",
    "format": "countdown",
@@ -95,17 +95,20 @@
     "pacing_rules": true,
     "fingerprint_new": true
    },
-   "status": "skipped",
+   "status": "posted",
    "preview_url": null,
    "trial_arm": "control",
-   "approved_at": "2026-12-30T14:38:01+00:00"
+   "approved_at": "2026-12-30T14:38:01+00:00",
+   "youtube_id": "UekgVvct0A0",
+   "facebook_id": "2421818355303817",
+   "storage_freed": "2026-12-30T14:45:07.715055+00:00"
   },
   {
    "video_id": "20261230-2",
    "batch_id": "20261230FBFC",
    "number": 2,
    "slot_index": 1,
-   "slot_utc": "2026-12-30T11:55:00Z",
+   "slot_utc": "2026-12-30T14:43:25.716937Z",
    "slot_hhmm": "11:55",
    "slot_bkk": "2026-12-30 18:55",
    "format": "shrinking_arena",
@@ -186,17 +189,20 @@
     "pacing_rules": true,
     "fingerprint_new": true
    },
-   "status": "skipped",
+   "status": "posted",
    "preview_url": null,
    "trial_arm": "short",
-   "approved_at": "2026-12-30T14:38:01+00:00"
+   "approved_at": "2026-12-30T14:38:01+00:00",
+   "youtube_id": "2w_wl9Fi8p8",
+   "facebook_id": "1406845038068965",
+   "storage_freed": "2026-12-30T14:45:07.715076+00:00"
   },
   {
    "video_id": "20261230-3",
    "batch_id": "20261230FBFC",
    "number": 3,
    "slot_index": 2,
-   "slot_utc": "2026-12-30T12:17:00Z",
+   "slot_utc": "2026-12-30T14:43:25.716937Z",
    "slot_hhmm": "12:17",
    "slot_bkk": "2026-12-30 19:17",
    "format": "classic",
@@ -281,10 +287,13 @@
     "pacing_rules": true,
     "fingerprint_new": true
    },
-   "status": "skipped",
+   "status": "posted",
    "preview_url": null,
    "trial_arm": "short",
-   "approved_at": "2026-12-30T14:38:01+00:00"
+   "approved_at": "2026-12-30T14:38:01+00:00",
+   "youtube_id": "DvUdbok8BSc",
+   "facebook_id": "1470448582826903",
+   "storage_freed": "2026-12-30T14:45:07.715080+00:00"
   }
  ],
  "processed_messages": [

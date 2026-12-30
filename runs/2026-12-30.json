@@ -12488,6 +12488,656 @@
    "steps": [],
    "status": "ok",
    "finished": "2026-12-30T11:56:43.324108+00:00"
+  },
+  {
+   "kind": "post_now",
+   "started": "2026-12-30T14:43:25.719526+00:00",
+   "steps": [
+    {
+     "agent": "publisher[20261230-1]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 1.8,
+     "input": {
+      "video": {
+       "video_id": "20261230-1",
+       "batch_id": "20261230FBFC",
+       "number": 1,
+       "slot_index": 0,
+       "slot_utc": "2026-12-30T14:43:25.716937Z",
+       "slot_hhmm": "11:22",
+       "slot_bkk": "2026-12-30 18:22",
+       "format": "countdown",
+       "format_name": "Countdown",
+       "mechanics": [
+        "ring_hp",
+        "turbo_spin"
+       ],
+       "theme": "candy",
+       "rings": 10,
+       "title": "Ball escape: 10 rings with hit points",
+       "description": "Pure simulation, no edits: 10 rings with hit points, turbo spin.\nTime: 48.4s. Bounces: 150.",
+       "hashtags_youtube": [
+        "#shorts",
+        "#satisfying",
+        "#bouncingball",
+        "#physics",
+        "#asmr"
+       ],
+       "hashtags_facebook": [
+        "#reels",
+        "#satisfying",
+        "#bouncingball",
+        "#physics",
+        "#asmr"
+       ],
+       "pinned_comment": "Should the next one have more rings?",
+       "hook": [
+        "Beat the clock: 49 seconds"
+       ],
+       "duration": 55.067,
+       "lufs": -14.0,
+       "true_peak": -1.7,
+       "final_escape_s": 48.375,
+       "bounces": 150,
+       "fingerprint": "22486cebf5244d2f5b50fea72b3a2d5aea056243e666ff33766e90b6f1158a80",
+       "melody_fp": "fc5938f11a0b82b9a8b24f599edd354fccce2152e258c87021fe30f698782f73",
+       "melody": [
+        87,
+        85,
+        87,
+        78,
+        88,
+        90,
+        85,
+        87,
+        83,
+        85,
+        87,
+        88,
+        "... 4 more"
+       ],
+       "music": {
+        "mode": "melodic_minor",
+        "tempo": 132,
+        "timbre": "glass_bell",
+        "root": 64
+       },
+       "seed": 7642522181,
+       "seed_tries": 182,
+       "mp4": "work/20261230-1.mp4",
+       "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261230FBFC/20261230-1_sheet.jpg",
+       "qa": {
+        "duration_55_59": true,
+        "resolution_1080x1920": true,
+        "fps_30": true,
+        "video_h264": true,
+        "audio_aac_stereo_48k": true,
+        "audio_bitrate_192k": true,
+        "loudness_about_-14": true,
+        "true_peak_le_-1": true,
+        "no_black_frames": true,
+        "no_frozen_frames": true,
+        "text_in_safe_zones": true,
+        "file_size_ok": true,
+        "escape_happened": true,
+        "pacing_rules": true,
+        "fingerprint_new": true
+       },
+       "status": "approved",
+       "preview_url": null,
+       "trial_arm": "control",
+       "approved_at": "2026-12-30T14:38:01+00:00"
+      },
+      "action": "youtube_schedule"
+     },
+     "output": {
+      "ok": true,
+      "platform": "youtube",
+      "post_id": "UekgVvct0A0",
+      "detail": "published now"
+     }
+    },
+    {
+     "agent": "publisher[20261230-2]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 1.3,
+     "input": {
+      "video": {
+       "video_id": "20261230-2",
+       "batch_id": "20261230FBFC",
+       "number": 2,
+       "slot_index": 1,
+       "slot_utc": "2026-12-30T14:43:25.716937Z",
+       "slot_hhmm": "11:55",
+       "slot_bkk": "2026-12-30 18:55",
+       "format": "shrinking_arena",
+       "format_name": "Shrinking arena",
+       "mechanics": [
+        "accelerating",
+        "blink"
+       ],
+       "theme": "blueprint",
+       "rings": 6,
+       "title": "Shrinking arena: speed-up + blink",
+       "description": "An original physics simulation: 6 rings with speed-up, blink. The ball is never steered.\n100 bounces, 28.9 seconds, 6 rings broken.",
+       "hashtags_youtube": [
+        "#shorts",
+        "#oddlysatisfying",
+        "#physicssimulation",
+        "#bouncingball"
+       ],
+       "hashtags_facebook": [
+        "#reels",
+        "#oddlysatisfying",
+        "#physicssimulation",
+        "#bouncingball"
+       ],
+       "pinned_comment": "How many bounces did you guess?",
+       "hook": [
+        "The rings are shrinking!"
+       ],
+       "duration": 30.433,
+       "lufs": -14.2,
+       "true_peak": -1.2,
+       "final_escape_s": 28.8833,
+       "bounces": 100,
+       "fingerprint": "39b08bfc2dd71fe40b07479c71c5dc5b27e7e39674537bb4e6a29db6eec63ad7",
+       "melody_fp": "fc93a55e493b2321edc4a8444fdb9d21262a4dde3aac74061b31795ea3854095",
+       "melody": [
+        83,
+        82,
+        78,
+        85,
+        85,
+        78,
+        82,
+        86,
+        85,
+        79,
+        76,
+        83,
+        "... 4 more"
+       ],
+       "music": {
+        "mode": "harmonic_minor",
+        "tempo": 129,
+        "timbre": "chip_pulse",
+        "root": 59
+       },
+       "seed": 7689286241,
+       "seed_tries": 1242,
+       "mp4": "work/20261230-2.mp4",
+       "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261230FBFC/20261230-2_sheet.jpg",
+       "qa": {
+        "duration_27_32": true,
+        "resolution_1080x1920": true,
+        "fps_30": true,
+        "video_h264": true,
+        "audio_aac_stereo_48k": true,
+        "audio_bitrate_192k": true,
+        "loudness_about_-14": true,
+        "true_peak_le_-1": true,
+        "no_black_frames": true,
+        "no_frozen_frames": true,
+        "text_in_safe_zones": true,
+        "file_size_ok": true,
+        "escape_happened": true,
+        "pacing_rules": true,
+        "fingerprint_new": true
+       },
+       "status": "approved",
+       "preview_url": null,
+       "trial_arm": "short",
+       "approved_at": "2026-12-30T14:38:01+00:00"
+      },
+      "action": "youtube_schedule"
+     },
+     "output": {
+      "ok": true,
+      "platform": "youtube",
+      "post_id": "2w_wl9Fi8p8",
+      "detail": "published now"
+     }
+    },
+    {
+     "agent": "publisher[20261230-3]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 1.5,
+     "input": {
+      "video": {
+       "video_id": "20261230-3",
+       "batch_id": "20261230FBFC",
+       "number": 3,
+       "slot_index": 2,
+       "slot_utc": "2026-12-30T14:43:25.716937Z",
+       "slot_hhmm": "12:17",
+       "slot_bkk": "2026-12-30 19:17",
+       "format": "classic",
+       "format_name": "Classic escape",
+       "mechanics": [
+        "constant_spin",
+        "gravity_per_ring",
+        "ring_hp"
+       ],
+       "theme": "sunset_synth",
+       "rings": 5,
+       "title": "Classic escape: spin + gravity shift",
+       "description": "Real-time physics: 5 rings using spin, gravity shift, hit points.\nFinal escape after 77 bounces at 26.8s.",
+       "hashtags_youtube": [
+        "#shorts",
+        "#simulation",
+        "#ballescape",
+        "#asmr",
+        "#oddlysatisfying"
+       ],
+       "hashtags_facebook": [
+        "#reels",
+        "#simulation",
+        "#ballescape",
+        "#asmr",
+        "#oddlysatisfying"
+       ],
+       "pinned_comment": "What mechanic should we try next?",
+       "hook": [
+        "Will this ball",
+        "break all 5 rings?"
+       ],
+       "duration": 28.733,
+       "lufs": -14.2,
+       "true_peak": -1.7,
+       "final_escape_s": 26.8194,
+       "bounces": 77,
+       "fingerprint": "1544ec62a711afc522f20a61f3875a95680831f2663abf47089ada25154bc376",
+       "melody_fp": "20549d3c0bb1d148cd5cc9fa9c1ae75cce5b4a2b15bced943cd74a78d737bfb2",
+       "melody": [
+        70,
+        79,
+        74,
+        75,
+        77,
+        82,
+        81,
+        82,
+        75,
+        69,
+        75,
+        70,
+        "... 4 more"
+       ],
+       "music": {
+        "mode": "ionian",
+        "tempo": 133,
+        "timbre": "warm_saw",
+        "root": 58
+       },
+       "seed": 7642724120,
+       "seed_tries": 121,
+       "mp4": "work/20261230-3.mp4",
+       "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261230FBFC/20261230-3_sheet.jpg",
+       "qa": {
+        "duration_27_32": true,
+        "resolution_1080x1920": true,
+        "fps_30": true,
+        "video_h264": true,
+        "audio_aac_stereo_48k": true,
+        "audio_bitrate_192k": true,
+        "loudness_about_-14": true,
+        "true_peak_le_-1": true,
+        "no_black_frames": true,
+        "no_frozen_frames": true,
+        "text_in_safe_zones": true,
+        "file_size_ok": true,
+        "escape_happened": true,
+        "pacing_rules": true,
+        "fingerprint_new": true
+       },
+       "status": "approved",
+       "preview_url": null,
+       "trial_arm": "short",
+       "approved_at": "2026-12-30T14:38:01+00:00"
+      },
+      "action": "youtube_schedule"
+     },
+     "output": {
+      "ok": true,
+      "platform": "youtube",
+      "post_id": "DvUdbok8BSc",
+      "detail": "published now"
+     }
+    },
+    {
+     "agent": "publisher[20261230-1]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 41.2,
+     "input": {
+      "video": {
+       "video_id": "20261230-1",
+       "batch_id": "20261230FBFC",
+       "number": 1,
+       "slot_index": 0,
+       "slot_utc": "2026-12-30T14:43:25.716937Z",
+       "slot_hhmm": "11:22",
+       "slot_bkk": "2026-12-30 18:22",
+       "format": "countdown",
+       "format_name": "Countdown",
+       "mechanics": [
+        "ring_hp",
+        "turbo_spin"
+       ],
+       "theme": "candy",
+       "rings": 10,
+       "title": "Ball escape: 10 rings with hit points",
+       "description": "Pure simulation, no edits: 10 rings with hit points, turbo spin.\nTime: 48.4s. Bounces: 150.",
+       "hashtags_youtube": [
+        "#shorts",
+        "#satisfying",
+        "#bouncingball",
+        "#physics",
+        "#asmr"
+       ],
+       "hashtags_facebook": [
+        "#reels",
+        "#satisfying",
+        "#bouncingball",
+        "#physics",
+        "#asmr"
+       ],
+       "pinned_comment": "Should the next one have more rings?",
+       "hook": [
+        "Beat the clock: 49 seconds"
+       ],
+       "duration": 55.067,
+       "lufs": -14.0,
+       "true_peak": -1.7,
+       "final_escape_s": 48.375,
+       "bounces": 150,
+       "fingerprint": "22486cebf5244d2f5b50fea72b3a2d5aea056243e666ff33766e90b6f1158a80",
+       "melody_fp": "fc5938f11a0b82b9a8b24f599edd354fccce2152e258c87021fe30f698782f73",
+       "melody": [
+        87,
+        85,
+        87,
+        78,
+        88,
+        90,
+        85,
+        87,
+        83,
+        85,
+        87,
+        88,
+        "... 4 more"
+       ],
+       "music": {
+        "mode": "melodic_minor",
+        "tempo": 132,
+        "timbre": "glass_bell",
+        "root": 64
+       },
+       "seed": 7642522181,
+       "seed_tries": 182,
+       "mp4": "work/20261230-1.mp4",
+       "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261230FBFC/20261230-1_sheet.jpg",
+       "qa": {
+        "duration_55_59": true,
+        "resolution_1080x1920": true,
+        "fps_30": true,
+        "video_h264": true,
+        "audio_aac_stereo_48k": true,
+        "audio_bitrate_192k": true,
+        "loudness_about_-14": true,
+        "true_peak_le_-1": true,
+        "no_black_frames": true,
+        "no_frozen_frames": true,
+        "text_in_safe_zones": true,
+        "file_size_ok": true,
+        "escape_happened": true,
+        "pacing_rules": true,
+        "fingerprint_new": true
+       },
+       "status": "scheduled",
+       "preview_url": null,
+       "trial_arm": "control",
+       "approved_at": "2026-12-30T14:38:01+00:00",
+       "youtube_id": "UekgVvct0A0"
+      },
+      "action": "facebook_post"
+     },
+     "output": {
+      "ok": true,
+      "platform": "facebook",
+      "post_id": "2421818355303817",
+      "detail": "published"
+     }
+    },
+    {
+     "agent": "publisher[20261230-2]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 28.0,
+     "input": {
+      "video": {
+       "video_id": "20261230-2",
+       "batch_id": "20261230FBFC",
+       "number": 2,
+       "slot_index": 1,
+       "slot_utc": "2026-12-30T14:43:25.716937Z",
+       "slot_hhmm": "11:55",
+       "slot_bkk": "2026-12-30 18:55",
+       "format": "shrinking_arena",
+       "format_name": "Shrinking arena",
+       "mechanics": [
+        "accelerating",
+        "blink"
+       ],
+       "theme": "blueprint",
+       "rings": 6,
+       "title": "Shrinking arena: speed-up + blink",
+       "description": "An original physics simulation: 6 rings with speed-up, blink. The ball is never steered.\n100 bounces, 28.9 seconds, 6 rings broken.",
+       "hashtags_youtube": [
+        "#shorts",
+        "#oddlysatisfying",
+        "#physicssimulation",
+        "#bouncingball"
+       ],
+       "hashtags_facebook": [
+        "#reels",
+        "#oddlysatisfying",
+        "#physicssimulation",
+        "#bouncingball"
+       ],
+       "pinned_comment": "How many bounces did you guess?",
+       "hook": [
+        "The rings are shrinking!"
+       ],
+       "duration": 30.433,
+       "lufs": -14.2,
+       "true_peak": -1.2,
+       "final_escape_s": 28.8833,
+       "bounces": 100,
+       "fingerprint": "39b08bfc2dd71fe40b07479c71c5dc5b27e7e39674537bb4e6a29db6eec63ad7",
+       "melody_fp": "fc93a55e493b2321edc4a8444fdb9d21262a4dde3aac74061b31795ea3854095",
+       "melody": [
+        83,
+        82,
+        78,
+        85,
+        85,
+        78,
+        82,
+        86,
+        85,
+        79,
+        76,
+        83,
+        "... 4 more"
+       ],
+       "music": {
+        "mode": "harmonic_minor",
+        "tempo": 129,
+        "timbre": "chip_pulse",
+        "root": 59
+       },
+       "seed": 7689286241,
+       "seed_tries": 1242,
+       "mp4": "work/20261230-2.mp4",
+       "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261230FBFC/20261230-2_sheet.jpg",
+       "qa": {
+        "duration_27_32": true,
+        "resolution_1080x1920": true,
+        "fps_30": true,
+        "video_h264": true,
+        "audio_aac_stereo_48k": true,
+        "audio_bitrate_192k": true,
+        "loudness_about_-14": true,
+        "true_peak_le_-1": true,
+        "no_black_frames": true,
+        "no_frozen_frames": true,
+        "text_in_safe_zones": true,
+        "file_size_ok": true,
+        "escape_happened": true,
+        "pacing_rules": true,
+        "fingerprint_new": true
+       },
+       "status": "scheduled",
+       "preview_url": null,
+       "trial_arm": "short",
+       "approved_at": "2026-12-30T14:38:01+00:00",
+       "youtube_id": "2w_wl9Fi8p8"
+      },
+      "action": "facebook_post"
+     },
+     "output": {
+      "ok": true,
+      "platform": "facebook",
+      "post_id": "1406845038068965",
+      "detail": "published"
+     }
+    },
+    {
+     "agent": "publisher[20261230-3]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 27.9,
+     "input": {
+      "video": {
+       "video_id": "20261230-3",
+       "batch_id": "20261230FBFC",
+       "number": 3,
+       "slot_index": 2,
+       "slot_utc": "2026-12-30T14:43:25.716937Z",
+       "slot_hhmm": "12:17",
+       "slot_bkk": "2026-12-30 19:17",
+       "format": "classic",
+       "format_name": "Classic escape",
+       "mechanics": [
+        "constant_spin",
+        "gravity_per_ring",
+        "ring_hp"
+       ],
+       "theme": "sunset_synth",
+       "rings": 5,
+       "title": "Classic escape: spin + gravity shift",
+       "description": "Real-time physics: 5 rings using spin, gravity shift, hit points.\nFinal escape after 77 bounces at 26.8s.",
+       "hashtags_youtube": [
+        "#shorts",
+        "#simulation",
+        "#ballescape",
+        "#asmr",
+        "#oddlysatisfying"
+       ],
+       "hashtags_facebook": [
+        "#reels",
+        "#simulation",
+        "#ballescape",
+        "#asmr",
+        "#oddlysatisfying"
+       ],
+       "pinned_comment": "What mechanic should we try next?",
+       "hook": [
+        "Will this ball",
+        "break all 5 rings?"
+       ],
+       "duration": 28.733,
+       "lufs": -14.2,
+       "true_peak": -1.7,
+       "final_escape_s": 26.8194,
+       "bounces": 77,
+       "fingerprint": "1544ec62a711afc522f20a61f3875a95680831f2663abf47089ada25154bc376",
+       "melody_fp": "20549d3c0bb1d148cd5cc9fa9c1ae75cce5b4a2b15bced943cd74a78d737bfb2",
+       "melody": [
+        70,
+        79,
+        74,
+        75,
+        77,
+        82,
+        81,
+        82,
+        75,
+        69,
+        75,
+        70,
+        "... 4 more"
+       ],
+       "music": {
+        "mode": "ionian",
+        "tempo": 133,
+        "timbre": "warm_saw",
+        "root": 58
+       },
+       "seed": 7642724120,
+       "seed_tries": 121,
+       "mp4": "work/20261230-3.mp4",
+       "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261230FBFC/20261230-3_sheet.jpg",
+       "qa": {
+        "duration_27_32": true,
+        "resolution_1080x1920": true,
+        "fps_30": true,
+        "video_h264": true,
+        "audio_aac_stereo_48k": true,
+        "audio_bitrate_192k": true,
+        "loudness_about_-14": true,
+        "true_peak_le_-1": true,
+        "no_black_frames": true,
+        "no_frozen_frames": true,
+        "text_in_safe_zones": true,
+        "file_size_ok": true,
+        "escape_happened": true,
+        "pacing_rules": true,
+        "fingerprint_new": true
+       },
+       "status": "scheduled",
+       "preview_url": null,
+       "trial_arm": "short",
+       "approved_at": "2026-12-30T14:38:01+00:00",
+       "youtube_id": "DvUdbok8BSc"
+      },
+      "action": "facebook_post"
+     },
+     "output": {
+      "ok": true,
+      "platform": "facebook",
+      "post_id": "1470448582826903",
+      "detail": "published"
+     }
+    },
+    {
+     "agent": "producer",
+     "note": "20261230FBFC: freed storage for 3 clip(s)"
+    }
+   ],
+   "status": "ok",
+   "finished": "2026-12-30T14:45:07.725541+00:00",
+   "posted": [
+    "20261230-1",
+    "20261230-2",
+    "20261230-3"
+   ]
   }
  ]
 }

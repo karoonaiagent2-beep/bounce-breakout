@@ -33,6 +33,8 @@ jobs:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}  # latest state, not the commit from when the run was queued
       - name: Quick exit when nothing is due
         id: due
         run: |

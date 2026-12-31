@@ -5870,6 +5870,125 @@
    "status": "ok",
    "finished": "2026-12-31T10:42:18.807621+00:00",
    "posted": []
+  },
+  {
+   "kind": "publish",
+   "started": "2026-12-31T11:23:02.852794+00:00",
+   "steps": [
+    {
+     "agent": "publisher[20261231-1]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 27.5,
+     "input": {
+      "video": {
+       "video_id": "20261231-1",
+       "batch_id": "20261231DB22",
+       "number": 1,
+       "slot_index": 0,
+       "slot_utc": "2026-12-31T11:22:00Z",
+       "slot_hhmm": "11:22",
+       "slot_bkk": "2026-12-31 18:22",
+       "format": "classic",
+       "format_name": "Classic escape",
+       "mechanics": [
+        "gravity_per_ring",
+        "reverse_every"
+       ],
+       "theme": "paper_cut",
+       "rings": 6,
+       "title": "Classic escape: gravity shift + reverse",
+       "description": "Every bounce is simulated. 6 rings, gravity shift, reverse, one result.\n87 bounces, 26.1 seconds, 6 rings broken.",
+       "hashtags_youtube": [
+        "#shorts",
+        "#physicssimulation",
+        "#simulation",
+        "#marblerace"
+       ],
+       "hashtags_facebook": [
+        "#reels",
+        "#physicssimulation",
+        "#simulation",
+        "#marblerace"
+       ],
+       "pinned_comment": "Did you call it before the end?",
+       "hook": [
+        "Escape all 6 rings!"
+       ],
+       "duration": 27.6,
+       "lufs": -14.2,
+       "true_peak": -1.6,
+       "final_escape_s": 26.0528,
+       "bounces": 87,
+       "fingerprint": "0d25df4fa4d538fa9f98316deed593a734c876ca2b08c6cba2c12ecb2c6583ca",
+       "melody_fp": "5b9f5b7e40bbcd55896e6e6c62cd01dc7049a87eabdfff41bcb9a9e129273c2a",
+       "melody": [
+        66,
+        69,
+        69,
+        78,
+        81,
+        73,
+        78,
+        83,
+        66,
+        64,
+        66,
+        69,
+        "... 4 more"
+       ],
+       "music": {
+        "mode": "minor_pent",
+        "tempo": 121,
+        "timbre": "warm_saw",
+        "root": 66
+       },
+       "seed": 6455137132,
+       "seed_tries": 133,
+       "mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261231DB22/20261231-1.mp4",
+       "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261231DB22/20261231-1_sheet.jpg",
+       "qa": {
+        "duration_27_32": true,
+        "resolution_1080x1920": true,
+        "fps_30": true,
+        "video_h264": true,
+        "audio_aac_stereo_48k": true,
+        "audio_bitrate_192k": true,
+        "loudness_about_-14": true,
+        "true_peak_le_-1": true,
+        "no_black_frames": true,
+        "no_frozen_frames": true,
+        "text_in_safe_zones": true,
+        "file_size_ok": true,
+        "escape_happened": true,
+        "pacing_rules": true,
+        "fingerprint_new": true
+       },
+       "status": "scheduled",
+       "preview_url": "https://github.com/karoonaiagent2-beep/bounce-breakout/releases/download/batch-20261231DB22/20261231-1.mp4",
+       "trial_arm": "short",
+       "approved_at": "2026-12-31T03:32:42.208819+00:00",
+       "youtube_id": "OrSbPgY0hZo"
+      },
+      "action": "facebook_post"
+     },
+     "output": {
+      "ok": true,
+      "platform": "facebook",
+      "post_id": "30801073212813388",
+      "detail": "published"
+     }
+    },
+    {
+     "agent": "producer",
+     "note": "20261231DB22: freed storage for 1 clip(s)"
+    }
+   ],
+   "status": "ok",
+   "finished": "2026-12-31T11:23:32.164036+00:00",
+   "posted": [
+    "20261231-1"
+   ]
   }
  ]
 }

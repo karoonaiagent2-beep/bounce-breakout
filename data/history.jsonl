@@ -48,3 +48,6 @@
 {"date": "2026-12-31", "format": "classic", "hook": ["Escape all 6 rings!"], "mode": "minor_pent", "palette": 2, "slot": 0, "theme": "paper_cut", "timbre": "warm_saw", "video_id": "20261231-1"}
 {"date": "2026-12-31", "format": "gravity_flip", "hook": ["Gravity flips every 5.7s!"], "mode": "aeolian", "palette": 1, "slot": 1, "theme": "space", "timbre": "chip_pulse", "video_id": "20261231-2"}
 {"date": "2026-12-31", "format": "shrinking_arena", "hook": ["6 rings closing in"], "mode": "minor_pent", "palette": 1, "slot": 2, "theme": "ink_wash", "timbre": "warm_saw", "video_id": "20261231-3"}
+{"date": "2027-01-01", "format": "shrinking_arena", "hook": ["Less room every second"], "mode": "lydian", "palette": 0, "slot": 0, "theme": "pastel", "timbre": "warm_saw", "video_id": "20270101-1"}
+{"date": "2027-01-01", "format": "countdown", "hook": ["Beat the clock: 30 seconds"], "mode": "whole_tone", "palette": 0, "slot": 1, "theme": "glass", "timbre": "fm_bell", "video_id": "20270101-2"}
+{"date": "2027-01-01", "format": "classic", "hook": ["Will this ball", "break all 8 rings?"], "mode": "melodic_minor", "palette": 2, "slot": 2, "theme": "neon_tubes", "timbre": "fm_bell", "video_id": "20270101-3"}

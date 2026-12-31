@@ -5395,6 +5395,329 @@
    "steps": [],
    "status": "ok",
    "finished": "2026-12-31T02:31:57.072963+00:00"
+  },
+  {
+   "kind": "poll",
+   "started": "2026-12-31T03:32:40.178441+00:00",
+   "steps": [
+    {
+     "agent": "producer",
+     "note": "20261231DB22: reply <F1EEC5C0-7F91-4CC6-976B-1E966220A33C@ya -> [{'cmd': 'APPROVE', 'numbers': [1, 2, 3]}]"
+    },
+    {
+     "agent": "publisher[20261231-1]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 2.2,
+     "input": {
+      "video": {
+       "video_id": "20261231-1",
+       "batch_id": "20261231DB22",
+       "number": 1,
+       "slot_index": 0,
+       "slot_utc": "2026-12-31T11:22:00Z",
+       "slot_hhmm": "11:22",
+       "slot_bkk": "2026-12-31 18:22",
+       "format": "classic",
+       "format_name": "Classic escape",
+       "mechanics": [
+        "gravity_per_ring",
+        "reverse_every"
+       ],
+       "theme": "paper_cut",
+       "rings": 6,
+       "title": "Classic escape: gravity shift + reverse",
+       "description": "Every bounce is simulated. 6 rings, gravity shift, reverse, one result.\n87 bounces, 26.1 seconds, 6 rings broken.",
+       "hashtags_youtube": [
+        "#shorts",
+        "#physicssimulation",
+        "#simulation",
+        "#marblerace"
+       ],
+       "hashtags_facebook": [
+        "#reels",
+        "#physicssimulation",
+        "#simulation",
+        "#marblerace"
+       ],
+       "pinned_comment": "Did you call it before the end?",
+       "hook": [
+        "Escape all 6 rings!"
+       ],
+       "duration": 27.6,
+       "lufs": -14.2,
+       "true_peak": -1.6,
+       "final_escape_s": 26.0528,
+       "bounces": 87,
+       "fingerprint": "0d25df4fa4d538fa9f98316deed593a734c876ca2b08c6cba2c12ecb2c6583ca",
+       "melody_fp": "5b9f5b7e40bbcd55896e6e6c62cd01dc7049a87eabdfff41bcb9a9e129273c2a",
+       "melody": [
+        66,
+        69,
+        69,
+        78,
+        81,
+        73,
+        78,
+        83,
+        66,
+        64,
+        66,
+        69,
+        "... 4 more"
+       ],
+       "music": {
+        "mode": "minor_pent",
+        "tempo": 121,
+        "timbre": "warm_saw",
+        "root": 66
+       },
+       "seed": 6455137132,
+       "seed_tries": 133,
+       "mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261231DB22/20261231-1.mp4",
+       "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261231DB22/20261231-1_sheet.jpg",
+       "qa": {
+        "duration_27_32": true,
+        "resolution_1080x1920": true,
+        "fps_30": true,
+        "video_h264": true,
+        "audio_aac_stereo_48k": true,
+        "audio_bitrate_192k": true,
+        "loudness_about_-14": true,
+        "true_peak_le_-1": true,
+        "no_black_frames": true,
+        "no_frozen_frames": true,
+        "text_in_safe_zones": true,
+        "file_size_ok": true,
+        "escape_happened": true,
+        "pacing_rules": true,
+        "fingerprint_new": true
+       },
+       "status": "approved",
+       "preview_url": "https://github.com/karoonaiagent2-beep/bounce-breakout/releases/download/batch-20261231DB22/20261231-1.mp4",
+       "trial_arm": "short",
+       "approved_at": "2026-12-31T03:32:42.208819+00:00"
+      },
+      "action": "youtube_schedule"
+     },
+     "output": {
+      "ok": true,
+      "platform": "youtube",
+      "post_id": "OrSbPgY0hZo",
+      "detail": "scheduled for 2026-12-31T11:22:00Z"
+     }
+    },
+    {
+     "agent": "publisher[20261231-2]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 2.2,
+     "input": {
+      "video": {
+       "video_id": "20261231-2",
+       "batch_id": "20261231DB22",
+       "number": 2,
+       "slot_index": 1,
+       "slot_utc": "2026-12-31T11:55:00Z",
+       "slot_hhmm": "11:55",
+       "slot_bkk": "2026-12-31 18:55",
+       "format": "gravity_flip",
+       "format_name": "Gravity flip",
+       "mechanics": [
+        "accelerating",
+        "ball_splits",
+        "spiral_alignment"
+       ],
+       "theme": "space",
+       "rings": 8,
+       "title": "Can 1 ball escape 8 speeding rings?",
+       "description": "Every bounce is simulated. 8 rings, speed-up, ball split, spiral, one result.\nTime: 48.9s. Bounces: 570.",
+       "hashtags_youtube": [
+        "#shorts",
+        "#ballescape",
+        "#bouncingball",
+        "#satisfying",
+        "#asmr"
+       ],
+       "hashtags_facebook": [
+        "#reels",
+        "#ballescape",
+        "#bouncingball",
+        "#satisfying",
+        "#asmr"
+       ],
+       "pinned_comment": "Which ring almost trapped it?",
+       "hook": [
+        "Gravity flips every 5.7s!"
+       ],
+       "duration": 55.8,
+       "lufs": -14.1,
+       "true_peak": -1.7,
+       "final_escape_s": 48.9028,
+       "bounces": 570,
+       "fingerprint": "392f3425e6a77e9c24316a03e98e2b0e3e78c25c6bfefab2431a34b3cf705bef",
+       "melody_fp": "fb551f1ae0c10bd85c3275d66adeda6f63f5f43de041c55cb592e3f765e28157",
+       "melody": [
+        78,
+        74,
+        78,
+        86,
+        83,
+        76,
+        80,
+        90,
+        78,
+        76,
+        78,
+        83,
+        "... 4 more"
+       ],
+       "music": {
+        "mode": "aeolian",
+        "tempo": 117,
+        "timbre": "chip_pulse",
+        "root": 66
+       },
+       "seed": 6455238170,
+       "seed_tries": 171,
+       "mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261231DB22/20261231-2.mp4",
+       "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261231DB22/20261231-2_sheet.jpg",
+       "qa": {
+        "duration_55_59": true,
+        "resolution_1080x1920": true,
+        "fps_30": true,
+        "video_h264": true,
+        "audio_aac_stereo_48k": true,
+        "audio_bitrate_192k": true,
+        "loudness_about_-14": true,
+        "true_peak_le_-1": true,
+        "no_black_frames": true,
+        "no_frozen_frames": true,
+        "text_in_safe_zones": true,
+        "file_size_ok": true,
+        "escape_happened": true,
+        "pacing_rules": true,
+        "fingerprint_new": true
+       },
+       "status": "approved",
+       "preview_url": "https://github.com/karoonaiagent2-beep/bounce-breakout/releases/download/batch-20261231DB22/20261231-2.mp4",
+       "trial_arm": "control",
+       "approved_at": "2026-12-31T03:32:42.208859+00:00"
+      },
+      "action": "youtube_schedule"
+     },
+     "output": {
+      "ok": true,
+      "platform": "youtube",
+      "post_id": "HL7p7JzYeq8",
+      "detail": "scheduled for 2026-12-31T11:55:00Z"
+     }
+    },
+    {
+     "agent": "publisher[20261231-3]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 2.5,
+     "input": {
+      "video": {
+       "video_id": "20261231-3",
+       "batch_id": "20261231DB22",
+       "number": 3,
+       "slot_index": 2,
+       "slot_utc": "2026-12-31T12:17:00Z",
+       "slot_hhmm": "12:17",
+       "slot_bkk": "2026-12-31 19:17",
+       "format": "shrinking_arena",
+       "format_name": "Shrinking arena",
+       "mechanics": [
+        "ring_hp",
+        "swing",
+        "tiny_gap"
+       ],
+       "theme": "ink_wash",
+       "rings": 6,
+       "title": "Shrinking arena: 6 rings, 82 bounces",
+       "description": "An original physics simulation: 6 rings with hit points, swing, tiny gap. The ball is never steered.\n82 bounces, 27.1 seconds, 6 rings broken.",
+       "hashtags_youtube": [
+        "#shorts",
+        "#escape",
+        "#satisfying"
+       ],
+       "hashtags_facebook": [
+        "#reels",
+        "#escape",
+        "#satisfying"
+       ],
+       "pinned_comment": "Which ring almost trapped it?",
+       "hook": [
+        "6 rings closing in"
+       ],
+       "duration": 28.567,
+       "lufs": -14.1,
+       "true_peak": -1.0,
+       "final_escape_s": 27.0528,
+       "bounces": 82,
+       "fingerprint": "36ca2a5571f3873546f7821025261db31e2ea21a15a59e7208f63702f2d3dcc2",
+       "melody_fp": "92a88dcb3616dac9f6a2c0c88ad09adce0cd0874a63cfb67ff072120145f06b6",
+       "melody": [
+        83,
+        86,
+        83,
+        81,
+        86,
+        88,
+        93,
+        88,
+        81,
+        86,
+        83,
+        81,
+        "... 4 more"
+       ],
+       "music": {
+        "mode": "minor_pent",
+        "tempo": 133,
+        "timbre": "warm_saw",
+        "root": 64
+       },
+       "seed": 6455339020,
+       "seed_tries": 21,
+       "mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261231DB22/20261231-3.mp4",
+       "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/20261231DB22/20261231-3_sheet.jpg",
+       "qa": {
+        "duration_27_32": true,
+        "resolution_1080x1920": true,
+        "fps_30": true,
+        "video_h264": true,
+        "audio_aac_stereo_48k": true,
+        "audio_bitrate_192k": true,
+        "loudness_about_-14": true,
+        "true_peak_le_-1": true,
+        "no_black_frames": true,
+        "no_frozen_frames": true,
+        "text_in_safe_zones": true,
+        "file_size_ok": true,
+        "escape_happened": true,
+        "pacing_rules": true,
+        "fingerprint_new": true
+       },
+       "status": "approved",
+       "preview_url": "https://github.com/karoonaiagent2-beep/bounce-breakout/releases/download/batch-20261231DB22/20261231-3.mp4",
+       "trial_arm": "short",
+       "approved_at": "2026-12-31T03:32:42.208869+00:00"
+      },
+      "action": "youtube_schedule"
+     },
+     "output": {
+      "ok": true,
+      "platform": "youtube",
+      "post_id": "m5t6NZkOYIQ",
+      "detail": "scheduled for 2026-12-31T12:17:00Z"
+     }
+    }
+   ],
+   "status": "ok",
+   "finished": "2026-12-31T03:32:49.964733+00:00"
   }
  ]
 }

@@ -1,0 +1,5538 @@
+{
+ "date": "2027-01-02",
+ "runs": [
+  {
+   "kind": "generate",
+   "started": "2027-01-01T20:32:35.914746+00:00",
+   "steps": [
+    {
+     "agent": "format_planner",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 0.0,
+     "input": {
+      "date": "2027-01-02",
+      "count": 3,
+      "seed": 5303563
+     },
+     "output": {
+      "formats": [
+       "chain_reaction",
+       "boss_ring",
+       "named_stages"
+      ],
+      "probabilities": {
+       "classic": 0.0427,
+       "named_stages": 0.1026,
+       "race": 0.0932,
+       "countdown": 0.0458,
+       "guess_winner": 0.099,
+       "chain_reaction": 0.0933,
+       "maze_rings": 0.0974,
+       "gravity_flip": 0.0771,
+       "shrinking_arena": 0.045,
+       "boss_ring": 0.0981,
+       "overflow": 0.1027,
+       "saw_split": 0.1031
+      }
+     }
+    },
+    {
+     "agent": "producer",
+     "note": "trial day 5: [{'arm': 'control', 'format': 'shrinking_arena'}, {'arm': 'short', 'format': 'countdown'}, {'arm': 'short', 'format': 'gravity_flip'}]"
+    },
+    {
+     "agent": "level_designer[20270102-1]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 53.5,
+     "input": {
+      "date": "2027-01-02",
+      "format": "shrinking_arena",
+      "seed": 5303664,
+      "attempt": 0,
+      "pace": null
+     },
+     "output": {
+      "level": {
+       "format": "shrinking_arena",
+       "mechanics": [
+        "bouncy_sticky",
+        "constant_spin",
+        "turbo_spin"
+       ],
+       "rings": [
+        {
+         "radius": 117.1,
+         "thickness": 11.5,
+         "mechanic": "constant_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.55,
+          "dir": 1
+         },
+         "gaps": [
+          [
+           2.389,
+           0.299
+          ]
+         ],
+         "restitution": 1.1,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        },
+        {
+         "radius": 156.0,
+         "thickness": 11.5,
+         "mechanic": "turbo_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 2.77,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           1.389,
+           0.304
+          ]
+         ],
+         "sticky": true,
+         "restitution": 0.8,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        },
+        {
+         "radius": 195.0,
+         "thickness": 11.5,
+         "mechanic": "constant_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 1.15,
+          "dir": 1
+         },
+         "gaps": [
+          [
+           3.224,
+           0.266
+          ]
+         ],
+         "restitution": 1.1,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        },
+        {
+         "radius": 233.9,
+         "thickness": 11.5,
+         "mechanic": "turbo_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 3.01,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           1.671,
+           0.202
+          ]
+         ],
+         "sticky": true,
+         "restitution": 0.8,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        },
+        {
+         "radius": 272.8,
+         "thickness": 11.5,
+         "mechanic": "constant_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 1.39,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           0.068,
+           0.32
+          ]
+         ],
+         "restitution": 1.1,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        },
+        {
+         "radius": 311.7,
+         "thickness": 11.5,
+         "mechanic": "turbo_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 2.21,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           4.645,
+           0.276
+          ]
+         ],
+         "sticky": true,
+         "restitution": 0.8,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        },
+        {
+         "radius": 350.7,
+         "thickness": 11.5,
+         "mechanic": "constant_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.77,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           2.586,
+           0.323
+          ]
+         ],
+         "restitution": 1.1,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        },
+        {
+         "radius": 389.6,
+         "thickness": 11.5,
+         "mechanic": "turbo_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 2.27,
+          "dir": 1
+         },
+         "gaps": [
+          [
+           4.25,
+           0.266
+          ]
+         ],
+         "sticky": true,
+         "restitution": 0.8,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        }
+       ],
+       "balls": {
+        "count": 1,
+        "radius": 9.0,
+        "restitution": 1.0
+       },
+       "gravity": [
+        539.1,
+        1069.6
+       ],
+       "arena": {
+        "shape": "circle",
+        "size": 450
+       },
+       "win": "escape_all",
+       "break_on_cross": true,
+       "spawn_on_escape": false,
+       "split_on_escape": false,
+       "spiral": false,
+       "vmin": 814,
+       "vmax": 1738,
+       "friction": 0.085
+      },
+      "fingerprint": "c0bb07bb41d5ca81b77cce427672207882eb8bca43e422a11b03407b1612ffca",
+      "features": [
+       0.0,
+       0.0558,
+       0.1667,
+       -0.795,
+       -0.5,
+       0.7062,
+       1.1647,
+       -0.6667,
+       -0.5,
+       -0.0037,
+       -1.0,
+       0.5,
+       "... 29 more"
+      ],
+      "mechanics": [
+       "bouncy_sticky",
+       "constant_spin",
+       "turbo_spin"
+      ]
+     }
+    },
+    {
+     "agent": "physics_engineer[20270102-1]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 0.8,
+     "input": {
+      "level": {
+       "format": "shrinking_arena",
+       "mechanics": [
+        "bouncy_sticky",
+        "constant_spin",
+        "turbo_spin"
+       ],
+       "rings": [
+        {
+         "radius": 117.1,
+         "thickness": 11.5,
+         "mechanic": "constant_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.55,
+          "dir": 1
+         },
+         "gaps": [
+          [
+           2.389,
+           0.299
+          ]
+         ],
+         "restitution": 1.1,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        },
+        {
+         "radius": 156.0,
+         "thickness": 11.5,
+         "mechanic": "turbo_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 2.77,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           1.389,
+           0.304
+          ]
+         ],
+         "sticky": true,
+         "restitution": 0.8,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        },
+        {
+         "radius": 195.0,
+         "thickness": 11.5,
+         "mechanic": "constant_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 1.15,
+          "dir": 1
+         },
+         "gaps": [
+          [
+           3.224,
+           0.266
+          ]
+         ],
+         "restitution": 1.1,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        },
+        {
+         "radius": 233.9,
+         "thickness": 11.5,
+         "mechanic": "turbo_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 3.01,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           1.671,
+           0.202
+          ]
+         ],
+         "sticky": true,
+         "restitution": 0.8,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        },
+        {
+         "radius": 272.8,
+         "thickness": 11.5,
+         "mechanic": "constant_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 1.39,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           0.068,
+           0.32
+          ]
+         ],
+         "restitution": 1.1,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        },
+        {
+         "radius": 311.7,
+         "thickness": 11.5,
+         "mechanic": "turbo_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 2.21,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           4.645,
+           0.276
+          ]
+         ],
+         "sticky": true,
+         "restitution": 0.8,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        },
+        {
+         "radius": 350.7,
+         "thickness": 11.5,
+         "mechanic": "constant_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.77,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           2.586,
+           0.323
+          ]
+         ],
+         "restitution": 1.1,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        },
+        {
+         "radius": 389.6,
+         "thickness": 11.5,
+         "mechanic": "turbo_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 2.27,
+          "dir": 1
+         },
+         "gaps": [
+          [
+           4.25,
+           0.266
+          ]
+         ],
+         "sticky": true,
+         "restitution": 0.8,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        }
+       ],
+       "balls": {
+        "count": 1,
+        "radius": 9.0,
+        "restitution": 1.0
+       },
+       "gravity": [
+        539.1,
+        1069.6
+       ],
+       "arena": {
+        "shape": "circle",
+        "size": 450
+       },
+       "win": "escape_all",
+       "break_on_cross": true,
+       "spawn_on_escape": false,
+       "split_on_escape": false,
+       "spiral": false,
+       "vmin": 814,
+       "vmax": 1738,
+       "friction": 0.085
+      },
+      "base_seed": 5303664000,
+      "max_tries": 3000
+     },
+     "output": {
+      "ok": true,
+      "seed": 5303664005,
+      "tries": 6,
+      "events": [
+       {
+        "t": 5.6944,
+        "ring": 0,
+        "ball": 0,
+        "how": "gap"
+       },
+       {
+        "t": 9.0556,
+        "ring": 1,
+        "ball": 0,
+        "how": "gap"
+       },
+       {
+        "t": 17.2278,
+        "ring": 2,
+        "ball": 0,
+        "how": "gap"
+       },
+       {
+        "t": 24.0611,
+        "ring": 3,
+        "ball": 0,
+        "how": "gap"
+       },
+       {
+        "t": 34.8139,
+        "ring": 4,
+        "ball": 0,
+        "how": "gap"
+       },
+       {
+        "t": 39.6778,
+        "ring": 5,
+        "ball": 0,
+        "how": "gap"
+       },
+       {
+        "t": 47.2222,
+        "ring": 6,
+        "ball": 0,
+        "how": "gap"
+       },
+       {
+        "t": 49.7861,
+        "ring": 7,
+        "ball": 0,
+        "how": "gap"
+       }
+      ],
+      "final_t": 49.7861,
+      "total_s": 56.1667,
+      "outro_s": 6.3806,
+      "reasons": {
+       "gap too long": 2,
+       "no final escape in time": 2,
+       "escapes too close": 1
+      },
+      "substeps": 12,
+      "winner": 0,
+      "bounces": 366,
+      "balls_end": 1,
+      "killed": 0,
+      "splits": 0,
+      "first_escape_t": 5.6944
+     }
+    },
+    {
+     "agent": "art_director[20270102-1]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 0.0,
+     "input": {
+      "date": "2027-01-02",
+      "slot_index": 0,
+      "level": {
+       "format": "shrinking_arena",
+       "mechanics": [
+        "bouncy_sticky",
+        "constant_spin",
+        "turbo_spin"
+       ],
+       "rings": [
+        {
+         "radius": 117.1,
+         "thickness": 11.5,
+         "mechanic": "constant_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.55,
+          "dir": 1
+         },
+         "gaps": [
+          [
+           2.389,
+           0.299
+          ]
+         ],
+         "restitution": 1.1,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        },
+        {
+         "radius": 156.0,
+         "thickness": 11.5,
+         "mechanic": "turbo_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 2.77,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           1.389,
+           0.304
+          ]
+         ],
+         "sticky": true,
+         "restitution": 0.8,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        },
+        {
+         "radius": 195.0,
+         "thickness": 11.5,
+         "mechanic": "constant_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 1.15,
+          "dir": 1
+         },
+         "gaps": [
+          [
+           3.224,
+           0.266
+          ]
+         ],
+         "restitution": 1.1,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        },
+        {
+         "radius": 233.9,
+         "thickness": 11.5,
+         "mechanic": "turbo_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 3.01,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           1.671,
+           0.202
+          ]
+         ],
+         "sticky": true,
+         "restitution": 0.8,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        },
+        {
+         "radius": 272.8,
+         "thickness": 11.5,
+         "mechanic": "constant_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 1.39,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           0.068,
+           0.32
+          ]
+         ],
+         "restitution": 1.1,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        },
+        {
+         "radius": 311.7,
+         "thickness": 11.5,
+         "mechanic": "turbo_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 2.21,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           4.645,
+           0.276
+          ]
+         ],
+         "sticky": true,
+         "restitution": 0.8,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        },
+        {
+         "radius": 350.7,
+         "thickness": 11.5,
+         "mechanic": "constant_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.77,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           2.586,
+           0.323
+          ]
+         ],
+         "restitution": 1.1,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        },
+        {
+         "radius": 389.6,
+         "thickness": 11.5,
+         "mechanic": "turbo_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 2.27,
+          "dir": 1
+         },
+         "gaps": [
+          [
+           4.25,
+           0.266
+          ]
+         ],
+         "sticky": true,
+         "restitution": 0.8,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        }
+       ],
+       "balls": {
+        "count": 1,
+        "radius": 9.0,
+        "restitution": 1.0
+       },
+       "gravity": [
+        539.1,
+        1069.6
+       ],
+       "arena": {
+        "shape": "circle",
+        "size": 450
+       },
+       "win": "escape_all",
+       "break_on_cross": true,
+       "spawn_on_escape": false,
+       "split_on_escape": false,
+       "spiral": false,
+       "vmin": 814,
+       "vmax": 1738,
+       "friction": 0.085
+      },
+      "physics": {
+       "ok": true,
+       "seed": 5303664005,
+       "tries": 6,
+       "events": [
+        {
+         "t": 5.6944,
+         "ring": 0,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 9.0556,
+         "ring": 1,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 17.2278,
+         "ring": 2,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 24.0611,
+         "ring": 3,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 34.8139,
+         "ring": 4,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 39.6778,
+         "ring": 5,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 47.2222,
+         "ring": 6,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 49.7861,
+         "ring": 7,
+         "ball": 0,
+         "how": "gap"
+        }
+       ],
+       "final_t": 49.7861,
+       "total_s": 56.1667,
+       "outro_s": 6.3806,
+       "reasons": {
+        "gap too long": 2,
+        "no final escape in time": 2,
+        "escapes too close": 1
+       },
+       "substeps": 12,
+       "winner": 0,
+       "bounces": 366,
+       "balls_end": 1,
+       "killed": 0,
+       "splits": 0,
+       "first_escape_t": 5.6944
+      },
+      "seed": 5303664,
+      "used_today": [],
+      "weights": {
+       "neon_tubes": 1.0516,
+       "pixel_8bit": 1.0504,
+       "pastel": 0.9284,
+       "chalkboard": 0.9408,
+       "glass": 1.1137,
+       "retro_crt": 0.9507,
+       "paper_cut": 0.9285,
+       "space": 0.9362,
+       "blueprint": 0.9799,
+       "candy": 1.0828,
+       "ink_wash": 1.2687,
+       "sunset_synth": 0.8364
+      }
+     },
+     "output": {
+      "theme": "retro_crt",
+      "art": {
+       "theme": "retro_crt",
+       "palette_index": 2,
+       "palette": [
+        "#40c4ff",
+        "#b3e5fc",
+        "#29b6f6",
+        "#e1f5fe",
+        "#80d8ff",
+        "#00b0ff"
+       ],
+       "bg": [
+        "#020802",
+        "#031203"
+       ],
+       "bg_style": "solid",
+       "glow": 0.8,
+       "stroke": "tube",
+       "font": "DejaVu Sans Mono",
+       "text": "#ccffdd",
+       "accent": "#33ff66",
+       "text_outline": null,
+       "ball_dark": false,
+       "pixelate": null,
+       "crt": true,
+       "ball_colors": [
+        "#ffffff",
+        "#40c4ff",
+        "#b3e5fc",
+        "#29b6f6",
+        "#e1f5fe",
+        "#80d8ff"
+       ],
+       "ball_names": [],
+       "hook": [
+        "8 rings closing in"
+       ],
+       "outro": {
+        "title": "ESCAPED!",
+        "lines": "[2 items]",
+        "cta": "Follow for more"
+       }
+      }
+     }
+    },
+    {
+     "agent": "composer[20270102-1]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 2.9,
+     "input": {
+      "seed": 5303664,
+      "out_wav": "/home/runner/work/bounce-breakout/bounce-breakout/work/202701020F37/20270102-1.wav",
+      "total_s": 56.1667,
+      "final_t": 49.7861,
+      "bounces": [
+       [
+        0.0722,
+        0,
+        0
+       ],
+       [
+        0.2444,
+        0,
+        0
+       ],
+       [
+        0.4056,
+        0,
+        0
+       ],
+       [
+        0.55,
+        0,
+        0
+       ],
+       [
+        0.6833,
+        0,
+        0
+       ],
+       [
+        0.8056,
+        0,
+        0
+       ],
+       [
+        0.925,
+        0,
+        0
+       ],
+       [
+        1.0472,
+        0,
+        0
+       ],
+       [
+        1.1667,
+        0,
+        0
+       ],
+       [
+        1.2889,
+        0,
+        0
+       ],
+       [
+        1.4056,
+        0,
+        0
+       ],
+       [
+        1.5278,
+        0,
+        0
+       ],
+       "... 207 more"
+      ],
+      "escapes": [
+       {
+        "t": 5.6944,
+        "ring": 0,
+        "ball": 0,
+        "how": "gap"
+       },
+       {
+        "t": 9.0556,
+        "ring": 1,
+        "ball": 0,
+        "how": "gap"
+       },
+       {
+        "t": 17.2278,
+        "ring": 2,
+        "ball": 0,
+        "how": "gap"
+       },
+       {
+        "t": 24.0611,
+        "ring": 3,
+        "ball": 0,
+        "how": "gap"
+       },
+       {
+        "t": 34.8139,
+        "ring": 4,
+        "ball": 0,
+        "how": "gap"
+       },
+       {
+        "t": 39.6778,
+        "ring": 5,
+        "ball": 0,
+        "how": "gap"
+       },
+       {
+        "t": 47.2222,
+        "ring": 6,
+        "ball": 0,
+        "how": "gap"
+       },
+       {
+        "t": 49.7861,
+        "ring": 7,
+        "ball": 0,
+        "how": "gap"
+       }
+      ]
+     },
+     "output": {
+      "song": {
+       "seed": 5351396976,
+       "mode": "minor_pent",
+       "root": 60,
+       "tempo": 84,
+       "progression": [
+        0,
+        4,
+        5,
+        3
+       ],
+       "timbre": "fm_bell",
+       "pad": "hollow_pad",
+       "melody": [
+        72,
+        82,
+        75,
+        79,
+        82,
+        94,
+        96,
+        94,
+        77,
+        79,
+        77,
+        75,
+        "... 20 more"
+       ],
+       "scale": [
+        0,
+        3,
+        5,
+        7,
+        10
+       ]
+      },
+      "melody_fp": "ec4ae8403776ce143ddb5c75d4369b23e876943ab5bd81af20598cff49e6b8b2",
+      "lufs": -14.01,
+      "true_peak": -1.7,
+      "wav": "/home/runner/work/bounce-breakout/bounce-breakout/work/202701020F37/20270102-1.wav",
+      "tries": 1
+     }
+    },
+    {
+     "agent": "renderer[20270102-1]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 76.7,
+     "input": {
+      "level": {
+       "format": "shrinking_arena",
+       "mechanics": [
+        "bouncy_sticky",
+        "constant_spin",
+        "turbo_spin"
+       ],
+       "rings": [
+        {
+         "radius": 117.1,
+         "thickness": 11.5,
+         "mechanic": "constant_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.55,
+          "dir": 1
+         },
+         "gaps": [
+          [
+           2.389,
+           0.299
+          ]
+         ],
+         "restitution": 1.1,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        },
+        {
+         "radius": 156.0,
+         "thickness": 11.5,
+         "mechanic": "turbo_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 2.77,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           1.389,
+           0.304
+          ]
+         ],
+         "sticky": true,
+         "restitution": 0.8,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        },
+        {
+         "radius": 195.0,
+         "thickness": 11.5,
+         "mechanic": "constant_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 1.15,
+          "dir": 1
+         },
+         "gaps": [
+          [
+           3.224,
+           0.266
+          ]
+         ],
+         "restitution": 1.1,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        },
+        {
+         "radius": 233.9,
+         "thickness": 11.5,
+         "mechanic": "turbo_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 3.01,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           1.671,
+           0.202
+          ]
+         ],
+         "sticky": true,
+         "restitution": 0.8,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        },
+        {
+         "radius": 272.8,
+         "thickness": 11.5,
+         "mechanic": "constant_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 1.39,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           0.068,
+           0.32
+          ]
+         ],
+         "restitution": 1.1,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        },
+        {
+         "radius": 311.7,
+         "thickness": 11.5,
+         "mechanic": "turbo_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 2.21,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           4.645,
+           0.276
+          ]
+         ],
+         "sticky": true,
+         "restitution": 0.8,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        },
+        {
+         "radius": 350.7,
+         "thickness": 11.5,
+         "mechanic": "constant_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.77,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           2.586,
+           0.323
+          ]
+         ],
+         "restitution": 1.1,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        },
+        {
+         "radius": 389.6,
+         "thickness": 11.5,
+         "mechanic": "turbo_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 2.27,
+          "dir": 1
+         },
+         "gaps": [
+          [
+           4.25,
+           0.266
+          ]
+         ],
+         "sticky": true,
+         "restitution": 0.8,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        }
+       ],
+       "balls": {
+        "count": 1,
+        "radius": 9.0,
+        "restitution": 1.0
+       },
+       "gravity": [
+        539.1,
+        1069.6
+       ],
+       "arena": {
+        "shape": "circle",
+        "size": 450
+       },
+       "win": "escape_all",
+       "break_on_cross": true,
+       "spawn_on_escape": false,
+       "split_on_escape": false,
+       "spiral": false,
+       "vmin": 814,
+       "vmax": 1738,
+       "friction": 0.085
+      },
+      "seed": 5303664005,
+      "physics": {
+       "ok": true,
+       "seed": 5303664005,
+       "tries": 6,
+       "events": [
+        {
+         "t": 5.6944,
+         "ring": 0,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 9.0556,
+         "ring": 1,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 17.2278,
+         "ring": 2,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 24.0611,
+         "ring": 3,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 34.8139,
+         "ring": 4,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 39.6778,
+         "ring": 5,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 47.2222,
+         "ring": 6,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 49.7861,
+         "ring": 7,
+         "ball": 0,
+         "how": "gap"
+        }
+       ],
+       "final_t": 49.7861,
+       "total_s": 56.1667,
+       "outro_s": 6.3806,
+       "reasons": {
+        "gap too long": 2,
+        "no final escape in time": 2,
+        "escapes too close": 1
+       },
+       "substeps": 12,
+       "winner": 0,
+       "bounces": 366,
+       "balls_end": 1,
+       "killed": 0,
+       "splits": 0,
+       "first_escape_t": 5.6944
+      },
+      "art": {
+       "theme": "retro_crt",
+       "palette_index": 2,
+       "palette": [
+        "#40c4ff",
+        "#b3e5fc",
+        "#29b6f6",
+        "#e1f5fe",
+        "#80d8ff",
+        "#00b0ff"
+       ],
+       "bg": [
+        "#020802",
+        "#031203"
+       ],
+       "bg_style": "solid",
+       "glow": 0.8,
+       "stroke": "tube",
+       "font": "DejaVu Sans Mono",
+       "text": "#ccffdd",
+       "accent": "#33ff66",
+       "text_outline": null,
+       "ball_dark": false,
+       "pixelate": null,
+       "crt": true,
+       "ball_colors": [
+        "#ffffff",
+        "#40c4ff",
+        "#b3e5fc",
+        "#29b6f6",
+        "#e1f5fe",
+        "#80d8ff"
+       ],
+       "ball_names": [],
+       "hook": [
+        "8 rings closing in"
+       ],
+       "outro": {
+        "title": "ESCAPED!",
+        "lines": "[2 items]",
+        "cta": "Follow for more"
+       }
+      },
+      "wav": "/home/runner/work/bounce-breakout/bounce-breakout/work/202701020F37/20270102-1.wav",
+      "out_mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/202701020F37/20270102-1.mp4",
+      "preset": "medium"
+     },
+     "output": {
+      "mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/202701020F37/20270102-1.mp4",
+      "violation_count": 0,
+      "safe_zone_violations": [],
+      "events_match": true
+     }
+    },
+    {
+     "agent": "qa_inspector[20270102-1]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 2.9,
+     "input": {
+      "mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/202701020F37/20270102-1.mp4",
+      "physics": {
+       "ok": true,
+       "seed": 5303664005,
+       "tries": 6,
+       "events": [
+        {
+         "t": 5.6944,
+         "ring": 0,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 9.0556,
+         "ring": 1,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 17.2278,
+         "ring": 2,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 24.0611,
+         "ring": 3,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 34.8139,
+         "ring": 4,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 39.6778,
+         "ring": 5,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 47.2222,
+         "ring": 6,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 49.7861,
+         "ring": 7,
+         "ball": 0,
+         "how": "gap"
+        }
+       ],
+       "final_t": 49.7861,
+       "total_s": 56.1667,
+       "outro_s": 6.3806,
+       "reasons": {
+        "gap too long": 2,
+        "no final escape in time": 2,
+        "escapes too close": 1
+       },
+       "substeps": 12,
+       "winner": 0,
+       "bounces": 366,
+       "balls_end": 1,
+       "killed": 0,
+       "splits": 0,
+       "first_escape_t": 5.6944
+      },
+      "level": {
+       "format": "shrinking_arena",
+       "mechanics": [
+        "bouncy_sticky",
+        "constant_spin",
+        "turbo_spin"
+       ],
+       "rings": [
+        {
+         "radius": 117.1,
+         "thickness": 11.5,
+         "mechanic": "constant_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.55,
+          "dir": 1
+         },
+         "gaps": [
+          [
+           2.389,
+           0.299
+          ]
+         ],
+         "restitution": 1.1,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        },
+        {
+         "radius": 156.0,
+         "thickness": 11.5,
+         "mechanic": "turbo_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 2.77,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           1.389,
+           0.304
+          ]
+         ],
+         "sticky": true,
+         "restitution": 0.8,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        },
+        {
+         "radius": 195.0,
+         "thickness": 11.5,
+         "mechanic": "constant_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 1.15,
+          "dir": 1
+         },
+         "gaps": [
+          [
+           3.224,
+           0.266
+          ]
+         ],
+         "restitution": 1.1,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        },
+        {
+         "radius": 233.9,
+         "thickness": 11.5,
+         "mechanic": "turbo_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 3.01,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           1.671,
+           0.202
+          ]
+         ],
+         "sticky": true,
+         "restitution": 0.8,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        },
+        {
+         "radius": 272.8,
+         "thickness": 11.5,
+         "mechanic": "constant_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 1.39,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           0.068,
+           0.32
+          ]
+         ],
+         "restitution": 1.1,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        },
+        {
+         "radius": 311.7,
+         "thickness": 11.5,
+         "mechanic": "turbo_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 2.21,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           4.645,
+           0.276
+          ]
+         ],
+         "sticky": true,
+         "restitution": 0.8,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        },
+        {
+         "radius": 350.7,
+         "thickness": 11.5,
+         "mechanic": "constant_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.77,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           2.586,
+           0.323
+          ]
+         ],
+         "restitution": 1.1,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        },
+        {
+         "radius": 389.6,
+         "thickness": 11.5,
+         "mechanic": "turbo_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 2.27,
+          "dir": 1
+         },
+         "gaps": [
+          [
+           4.25,
+           0.266
+          ]
+         ],
+         "sticky": true,
+         "restitution": 0.8,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        }
+       ],
+       "balls": {
+        "count": 1,
+        "radius": 9.0,
+        "restitution": 1.0
+       },
+       "gravity": [
+        539.1,
+        1069.6
+       ],
+       "arena": {
+        "shape": "circle",
+        "size": 450
+       },
+       "win": "escape_all",
+       "break_on_cross": true,
+       "spawn_on_escape": false,
+       "split_on_escape": false,
+       "spiral": false,
+       "vmin": 814,
+       "vmax": 1738,
+       "friction": 0.085
+      },
+      "fingerprint": "c0bb07bb41d5ca81b77cce427672207882eb8bca43e422a11b03407b1612ffca",
+      "render": {
+       "mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/202701020F37/20270102-1.mp4",
+       "violation_count": 0,
+       "safe_zone_violations": [],
+       "events_match": true
+      },
+      "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/202701020F37/20270102-1_sheet.jpg"
+     },
+     "output": {
+      "passed": true,
+      "checks": {
+       "duration_55_59": true,
+       "resolution_1080x1920": true,
+       "fps_30": true,
+       "video_h264": true,
+       "audio_aac_stereo_48k": true,
+       "audio_bitrate_192k": true,
+       "loudness_about_-14": true,
+       "true_peak_le_-1": true,
+       "no_black_frames": true,
+       "no_frozen_frames": true,
+       "text_in_safe_zones": true,
+       "file_size_ok": true,
+       "escape_happened": true,
+       "pacing_rules": true,
+       "fingerprint_new": true
+      },
+      "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/202701020F37/20270102-1_sheet.jpg",
+      "metrics": {
+       "duration": 56.167,
+       "fps": 30.0,
+       "lufs": -14.0,
+       "true_peak": -1.4,
+       "size_mb": 16.3,
+       "blacks": [],
+       "freezes": []
+      }
+     }
+    },
+    {
+     "agent": "copywriter[20270102-1]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 0.0,
+     "input": {
+      "level": {
+       "format": "shrinking_arena",
+       "mechanics": [
+        "bouncy_sticky",
+        "constant_spin",
+        "turbo_spin"
+       ],
+       "rings": [
+        {
+         "radius": 117.1,
+         "thickness": 11.5,
+         "mechanic": "constant_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.55,
+          "dir": 1
+         },
+         "gaps": [
+          [
+           2.389,
+           0.299
+          ]
+         ],
+         "restitution": 1.1,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        },
+        {
+         "radius": 156.0,
+         "thickness": 11.5,
+         "mechanic": "turbo_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 2.77,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           1.389,
+           0.304
+          ]
+         ],
+         "sticky": true,
+         "restitution": 0.8,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        },
+        {
+         "radius": 195.0,
+         "thickness": 11.5,
+         "mechanic": "constant_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 1.15,
+          "dir": 1
+         },
+         "gaps": [
+          [
+           3.224,
+           0.266
+          ]
+         ],
+         "restitution": 1.1,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        },
+        {
+         "radius": 233.9,
+         "thickness": 11.5,
+         "mechanic": "turbo_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 3.01,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           1.671,
+           0.202
+          ]
+         ],
+         "sticky": true,
+         "restitution": 0.8,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        },
+        {
+         "radius": 272.8,
+         "thickness": 11.5,
+         "mechanic": "constant_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 1.39,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           0.068,
+           0.32
+          ]
+         ],
+         "restitution": 1.1,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        },
+        {
+         "radius": 311.7,
+         "thickness": 11.5,
+         "mechanic": "turbo_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 2.21,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           4.645,
+           0.276
+          ]
+         ],
+         "sticky": true,
+         "restitution": 0.8,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        },
+        {
+         "radius": 350.7,
+         "thickness": 11.5,
+         "mechanic": "constant_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.77,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           2.586,
+           0.323
+          ]
+         ],
+         "restitution": 1.1,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        },
+        {
+         "radius": 389.6,
+         "thickness": 11.5,
+         "mechanic": "turbo_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 2.27,
+          "dir": 1
+         },
+         "gaps": [
+          [
+           4.25,
+           0.266
+          ]
+         ],
+         "sticky": true,
+         "restitution": 0.8,
+         "shrink": 0.0054,
+         "shrink_min": 0.62
+        }
+       ],
+       "balls": {
+        "count": 1,
+        "radius": 9.0,
+        "restitution": 1.0
+       },
+       "gravity": [
+        539.1,
+        1069.6
+       ],
+       "arena": {
+        "shape": "circle",
+        "size": 450
+       },
+       "win": "escape_all",
+       "break_on_cross": true,
+       "spawn_on_escape": false,
+       "split_on_escape": false,
+       "spiral": false,
+       "vmin": 814,
+       "vmax": 1738,
+       "friction": 0.085
+      },
+      "physics": {
+       "ok": true,
+       "seed": 5303664005,
+       "tries": 6,
+       "events": [
+        {
+         "t": 5.6944,
+         "ring": 0,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 9.0556,
+         "ring": 1,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 17.2278,
+         "ring": 2,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 24.0611,
+         "ring": 3,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 34.8139,
+         "ring": 4,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 39.6778,
+         "ring": 5,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 47.2222,
+         "ring": 6,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 49.7861,
+         "ring": 7,
+         "ball": 0,
+         "how": "gap"
+        }
+       ],
+       "final_t": 49.7861,
+       "total_s": 56.1667,
+       "outro_s": 6.3806,
+       "reasons": {
+        "gap too long": 2,
+        "no final escape in time": 2,
+        "escapes too close": 1
+       },
+       "substeps": 12,
+       "winner": 0,
+       "bounces": 366,
+       "balls_end": 1,
+       "killed": 0,
+       "splits": 0,
+       "first_escape_t": 5.6944
+      },
+      "art": {
+       "theme": "retro_crt",
+       "palette_index": 2,
+       "palette": [
+        "#40c4ff",
+        "#b3e5fc",
+        "#29b6f6",
+        "#e1f5fe",
+        "#80d8ff",
+        "#00b0ff"
+       ],
+       "bg": [
+        "#020802",
+        "#031203"
+       ],
+       "bg_style": "solid",
+       "glow": 0.8,
+       "stroke": "tube",
+       "font": "DejaVu Sans Mono",
+       "text": "#ccffdd",
+       "accent": "#33ff66",
+       "text_outline": null,
+       "ball_dark": false,
+       "pixelate": null,
+       "crt": true,
+       "ball_colors": [
+        "#ffffff",
+        "#40c4ff",
+        "#b3e5fc",
+        "#29b6f6",
+        "#e1f5fe",
+        "#80d8ff"
+       ],
+       "ball_names": [],
+       "hook": [
+        "8 rings closing in"
+       ],
+       "outro": {
+        "title": "ESCAPED!",
+        "lines": "[2 items]",
+        "cta": "Follow for more"
+       }
+      },
+      "seed": 5303664,
+      "number": 54
+     },
+     "output": {
+      "title": "366 bounces to escape 8 rings",
+      "description": "An original physics simulation: 8 rings with bouncy vs sticky, spin, turbo spin. The ball is never steered.\nFinal escape after 366 bounces at 49.8s.",
+      "hashtags_youtube": [
+       "#shorts",
+       "#marblerace",
+       "#escape"
+      ],
+      "hashtags_facebook": [
+       "#reels",
+       "#marblerace",
+       "#escape"
+      ],
+      "pinned_comment": "What should the boss ring have next time?"
+     }
+    },
+    {
+     "agent": "level_designer[20270102-2]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 6.3,
+     "input": {
+      "date": "2027-01-02",
+      "format": "countdown",
+      "seed": 5303765,
+      "attempt": 0,
+      "pace": "short"
+     },
+     "output": {
+      "level": {
+       "format": "countdown",
+       "mechanics": [
+        "constant_spin",
+        "moving_walls",
+        "triple_gaps"
+       ],
+       "rings": [
+        {
+         "radius": 97.0,
+         "thickness": 9.4,
+         "mechanic": "triple_gaps",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.61,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           2.611,
+           0.478
+          ],
+          [
+           4.706,
+           0.478
+          ],
+          [
+           0.517,
+           0.478
+          ]
+         ]
+        },
+        {
+         "radius": 157.5,
+         "thickness": 9.4,
+         "mechanic": "moving_walls",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.85,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           1.485,
+           0.651
+          ]
+         ],
+         "walls": [
+          {
+           "gap": 0,
+           "width": 0.22,
+           "amp": 0.26,
+           "freq": 1.67,
+           "phase": 3.84
+          }
+         ]
+        },
+        {
+         "radius": 217.9,
+         "thickness": 9.4,
+         "mechanic": "triple_gaps",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 1.09,
+          "dir": 1
+         },
+         "gaps": [
+          [
+           4.64,
+           0.251
+          ],
+          [
+           0.451,
+           0.251
+          ],
+          [
+           2.546,
+           0.251
+          ]
+         ]
+        },
+        {
+         "radius": 278.4,
+         "thickness": 9.4,
+         "mechanic": "moving_walls",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.93,
+          "dir": 1
+         },
+         "gaps": [
+          [
+           0.634,
+           0.637
+          ]
+         ],
+         "walls": [
+          {
+           "gap": 0,
+           "width": 0.22,
+           "amp": 0.255,
+           "freq": 2.0,
+           "phase": 2.18
+          }
+         ]
+        },
+        {
+         "radius": 338.9,
+         "thickness": 9.4,
+         "mechanic": "triple_gaps",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.95,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           0.038,
+           0.269
+          ],
+          [
+           2.133,
+           0.269
+          ],
+          [
+           4.227,
+           0.269
+          ]
+         ]
+        },
+        {
+         "radius": 399.3,
+         "thickness": 9.4,
+         "mechanic": "moving_walls",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.66,
+          "dir": 1
+         },
+         "gaps": [
+          [
+           5.223,
+           0.588
+          ]
+         ],
+         "walls": [
+          {
+           "gap": 0,
+           "width": 0.22,
+           "amp": 0.235,
+           "freq": 1.09,
+           "phase": 4.44
+          }
+         ]
+        }
+       ],
+       "balls": {
+        "count": 1,
+        "radius": 17.0,
+        "restitution": 1.0
+       },
+       "gravity": [
+        0.0,
+        1444.8
+       ],
+       "arena": {
+        "shape": "circle",
+        "size": 450
+       },
+       "win": "beat_timer",
+       "break_on_cross": true,
+       "spawn_on_escape": false,
+       "split_on_escape": false,
+       "spiral": false,
+       "vmin": 991,
+       "vmax": 1854,
+       "friction": 0.111,
+       "pace": "short",
+       "timer_s": 30.5
+      },
+      "fingerprint": "91a0ecb343cc3b1f9de43e38b99678fcc61963a801d640709005b6661d0af65e",
+      "features": [
+       -0.5,
+       -0.0306,
+       -0.5333,
+       -0.4854,
+       0.5,
+       -0.4396,
+       -0.5821,
+       -0.6667,
+       1.5,
+       0.408,
+       -1.0,
+       0.5,
+       "... 29 more"
+      ],
+      "mechanics": [
+       "constant_spin",
+       "moving_walls",
+       "triple_gaps"
+      ]
+     }
+    },
+    {
+     "agent": "physics_engineer[20270102-2]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 0.6,
+     "input": {
+      "level": {
+       "format": "countdown",
+       "mechanics": [
+        "constant_spin",
+        "moving_walls",
+        "triple_gaps"
+       ],
+       "rings": [
+        {
+         "radius": 97.0,
+         "thickness": 9.4,
+         "mechanic": "triple_gaps",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.61,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           2.611,
+           0.478
+          ],
+          [
+           4.706,
+           0.478
+          ],
+          [
+           0.517,
+           0.478
+          ]
+         ]
+        },
+        {
+         "radius": 157.5,
+         "thickness": 9.4,
+         "mechanic": "moving_walls",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.85,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           1.485,
+           0.651
+          ]
+         ],
+         "walls": [
+          {
+           "gap": 0,
+           "width": 0.22,
+           "amp": 0.26,
+           "freq": 1.67,
+           "phase": 3.84
+          }
+         ]
+        },
+        {
+         "radius": 217.9,
+         "thickness": 9.4,
+         "mechanic": "triple_gaps",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 1.09,
+          "dir": 1
+         },
+         "gaps": [
+          [
+           4.64,
+           0.251
+          ],
+          [
+           0.451,
+           0.251
+          ],
+          [
+           2.546,
+           0.251
+          ]
+         ]
+        },
+        {
+         "radius": 278.4,
+         "thickness": 9.4,
+         "mechanic": "moving_walls",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.93,
+          "dir": 1
+         },
+         "gaps": [
+          [
+           0.634,
+           0.637
+          ]
+         ],
+         "walls": [
+          {
+           "gap": 0,
+           "width": 0.22,
+           "amp": 0.255,
+           "freq": 2.0,
+           "phase": 2.18
+          }
+         ]
+        },
+        {
+         "radius": 338.9,
+         "thickness": 9.4,
+         "mechanic": "triple_gaps",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.95,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           0.038,
+           0.269
+          ],
+          [
+           2.133,
+           0.269
+          ],
+          [
+           4.227,
+           0.269
+          ]
+         ]
+        },
+        {
+         "radius": 399.3,
+         "thickness": 9.4,
+         "mechanic": "moving_walls",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.66,
+          "dir": 1
+         },
+         "gaps": [
+          [
+           5.223,
+           0.588
+          ]
+         ],
+         "walls": [
+          {
+           "gap": 0,
+           "width": 0.22,
+           "amp": 0.235,
+           "freq": 1.09,
+           "phase": 4.44
+          }
+         ]
+        }
+       ],
+       "balls": {
+        "count": 1,
+        "radius": 17.0,
+        "restitution": 1.0
+       },
+       "gravity": [
+        0.0,
+        1444.8
+       ],
+       "arena": {
+        "shape": "circle",
+        "size": 450
+       },
+       "win": "beat_timer",
+       "break_on_cross": true,
+       "spawn_on_escape": false,
+       "split_on_escape": false,
+       "spiral": false,
+       "vmin": 991,
+       "vmax": 1854,
+       "friction": 0.111,
+       "pace": "short",
+       "timer_s": 30.5
+      },
+      "base_seed": 5303765000,
+      "max_tries": 3000
+     },
+     "output": {
+      "ok": true,
+      "seed": 5303765065,
+      "tries": 66,
+      "events": [
+       {
+        "t": 3.7,
+        "ring": 0,
+        "ball": 0,
+        "how": "gap"
+       },
+       {
+        "t": 9.9889,
+        "ring": 1,
+        "ball": 0,
+        "how": "gap"
+       },
+       {
+        "t": 14.4611,
+        "ring": 2,
+        "ball": 0,
+        "how": "gap"
+       },
+       {
+        "t": 17.2722,
+        "ring": 3,
+        "ball": 0,
+        "how": "gap"
+       },
+       {
+        "t": 21.1444,
+        "ring": 4,
+        "ball": 0,
+        "how": "gap"
+       },
+       {
+        "t": 26.4583,
+        "ring": 5,
+        "ball": 0,
+        "how": "gap"
+       }
+      ],
+      "final_t": 26.4583,
+      "total_s": 28.1333,
+      "outro_s": 1.675,
+      "reasons": {
+       "gap too long": 23,
+       "first escape too early": 17,
+       "first escape too late": 22,
+       "escapes too close": 3
+      },
+      "substeps": 12,
+      "winner": 0,
+      "bounces": 107,
+      "balls_end": 1,
+      "killed": 0,
+      "splits": 0,
+      "first_escape_t": 3.7
+     }
+    },
+    {
+     "agent": "art_director[20270102-2]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 0.0,
+     "input": {
+      "date": "2027-01-02",
+      "slot_index": 1,
+      "level": {
+       "format": "countdown",
+       "mechanics": [
+        "constant_spin",
+        "moving_walls",
+        "triple_gaps"
+       ],
+       "rings": [
+        {
+         "radius": 97.0,
+         "thickness": 9.4,
+         "mechanic": "triple_gaps",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.61,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           2.611,
+           0.478
+          ],
+          [
+           4.706,
+           0.478
+          ],
+          [
+           0.517,
+           0.478
+          ]
+         ]
+        },
+        {
+         "radius": 157.5,
+         "thickness": 9.4,
+         "mechanic": "moving_walls",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.85,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           1.485,
+           0.651
+          ]
+         ],
+         "walls": [
+          {
+           "gap": 0,
+           "width": 0.22,
+           "amp": 0.26,
+           "freq": 1.67,
+           "phase": 3.84
+          }
+         ]
+        },
+        {
+         "radius": 217.9,
+         "thickness": 9.4,
+         "mechanic": "triple_gaps",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 1.09,
+          "dir": 1
+         },
+         "gaps": [
+          [
+           4.64,
+           0.251
+          ],
+          [
+           0.451,
+           0.251
+          ],
+          [
+           2.546,
+           0.251
+          ]
+         ]
+        },
+        {
+         "radius": 278.4,
+         "thickness": 9.4,
+         "mechanic": "moving_walls",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.93,
+          "dir": 1
+         },
+         "gaps": [
+          [
+           0.634,
+           0.637
+          ]
+         ],
+         "walls": [
+          {
+           "gap": 0,
+           "width": 0.22,
+           "amp": 0.255,
+           "freq": 2.0,
+           "phase": 2.18
+          }
+         ]
+        },
+        {
+         "radius": 338.9,
+         "thickness": 9.4,
+         "mechanic": "triple_gaps",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.95,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           0.038,
+           0.269
+          ],
+          [
+           2.133,
+           0.269
+          ],
+          [
+           4.227,
+           0.269
+          ]
+         ]
+        },
+        {
+         "radius": 399.3,
+         "thickness": 9.4,
+         "mechanic": "moving_walls",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.66,
+          "dir": 1
+         },
+         "gaps": [
+          [
+           5.223,
+           0.588
+          ]
+         ],
+         "walls": [
+          {
+           "gap": 0,
+           "width": 0.22,
+           "amp": 0.235,
+           "freq": 1.09,
+           "phase": 4.44
+          }
+         ]
+        }
+       ],
+       "balls": {
+        "count": 1,
+        "radius": 17.0,
+        "restitution": 1.0
+       },
+       "gravity": [
+        0.0,
+        1444.8
+       ],
+       "arena": {
+        "shape": "circle",
+        "size": 450
+       },
+       "win": "beat_timer",
+       "break_on_cross": true,
+       "spawn_on_escape": false,
+       "split_on_escape": false,
+       "spiral": false,
+       "vmin": 991,
+       "vmax": 1854,
+       "friction": 0.111,
+       "pace": "short",
+       "timer_s": 30.5
+      },
+      "physics": {
+       "ok": true,
+       "seed": 5303765065,
+       "tries": 66,
+       "events": [
+        {
+         "t": 3.7,
+         "ring": 0,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 9.9889,
+         "ring": 1,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 14.4611,
+         "ring": 2,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 17.2722,
+         "ring": 3,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 21.1444,
+         "ring": 4,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 26.4583,
+         "ring": 5,
+         "ball": 0,
+         "how": "gap"
+        }
+       ],
+       "final_t": 26.4583,
+       "total_s": 28.1333,
+       "outro_s": 1.675,
+       "reasons": {
+        "gap too long": 23,
+        "first escape too early": 17,
+        "first escape too late": 22,
+        "escapes too close": 3
+       },
+       "substeps": 12,
+       "winner": 0,
+       "bounces": 107,
+       "balls_end": 1,
+       "killed": 0,
+       "splits": 0,
+       "first_escape_t": 3.7
+      },
+      "seed": 5303765,
+      "used_today": [
+       "retro_crt"
+      ],
+      "weights": {
+       "neon_tubes": 1.0516,
+       "pixel_8bit": 1.0504,
+       "pastel": 0.9284,
+       "chalkboard": 0.9408,
+       "glass": 1.1137,
+       "retro_crt": 0.9507,
+       "paper_cut": 0.9285,
+       "space": 0.9362,
+       "blueprint": 0.9799,
+       "candy": 1.0828,
+       "ink_wash": 1.2687,
+       "sunset_synth": 0.8364
+      }
+     },
+     "output": {
+      "theme": "candy",
+      "art": {
+       "theme": "candy",
+       "palette_index": 1,
+       "palette": [
+        "#00a8e8",
+        "#7cb518",
+        "#ff6f00",
+        "#ffffff",
+        "#e4007c",
+        "#8e44ad"
+       ],
+       "bg": [
+        "#ff9ecf",
+        "#ffd36e"
+       ],
+       "bg_style": "stripes",
+       "glow": 0.15,
+       "stroke": "candy",
+       "font": "DejaVu Sans",
+       "text": "#ffffff",
+       "accent": "#ff1f6d",
+       "text_outline": "#5a1037",
+       "ball_dark": false,
+       "pixelate": null,
+       "crt": false,
+       "ball_colors": [
+        "#ffffff",
+        "#00a8e8",
+        "#7cb518",
+        "#ff6f00",
+        "#ffffff",
+        "#e4007c"
+       ],
+       "ball_names": [],
+       "hook": [
+        "Can it beat 30 seconds?"
+       ],
+       "outro": {
+        "title": "BEAT THE CLOCK!",
+        "lines": "[2 items]",
+        "cta": "Follow for more escapes"
+       }
+      }
+     }
+    },
+    {
+     "agent": "composer[20270102-2]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 1.2,
+     "input": {
+      "seed": 5303765,
+      "out_wav": "/home/runner/work/bounce-breakout/bounce-breakout/work/202701020F37/20270102-2.wav",
+      "total_s": 28.1333,
+      "final_t": 26.4583,
+      "bounces": [
+       [
+        0.05,
+        0,
+        0
+       ],
+       [
+        0.1778,
+        0,
+        0
+       ],
+       [
+        0.3,
+        0,
+        0
+       ],
+       [
+        0.4278,
+        0,
+        0
+       ],
+       [
+        0.5583,
+        0,
+        0
+       ],
+       [
+        0.6722,
+        0,
+        0
+       ],
+       [
+        0.7889,
+        0,
+        0
+       ],
+       [
+        0.8972,
+        0,
+        0
+       ],
+       [
+        1.0139,
+        0,
+        0
+       ],
+       [
+        1.1528,
+        0,
+        0
+       ],
+       [
+        1.2778,
+        0,
+        0
+       ],
+       [
+        1.4056,
+        0,
+        0
+       ],
+       "... 85 more"
+      ],
+      "escapes": [
+       {
+        "t": 3.7,
+        "ring": 0,
+        "ball": 0,
+        "how": "gap"
+       },
+       {
+        "t": 9.9889,
+        "ring": 1,
+        "ball": 0,
+        "how": "gap"
+       },
+       {
+        "t": 14.4611,
+        "ring": 2,
+        "ball": 0,
+        "how": "gap"
+       },
+       {
+        "t": 17.2722,
+        "ring": 3,
+        "ball": 0,
+        "how": "gap"
+       },
+       {
+        "t": 21.1444,
+        "ring": 4,
+        "ball": 0,
+        "how": "gap"
+       },
+       {
+        "t": 26.4583,
+        "ring": 5,
+        "ball": 0,
+        "how": "gap"
+       }
+      ]
+     },
+     "output": {
+      "song": {
+       "seed": 5351498885,
+       "mode": "lydian",
+       "root": 58,
+       "tempo": 129,
+       "progression": [
+        0,
+        5,
+        3,
+        4
+       ],
+       "timbre": "glass_bell",
+       "pad": "string_pad",
+       "melody": [
+        70,
+        74,
+        76,
+        77,
+        79,
+        82,
+        81,
+        88,
+        76,
+        77,
+        76,
+        82,
+        "... 20 more"
+       ],
+       "scale": [
+        0,
+        2,
+        4,
+        6,
+        7,
+        9,
+        11
+       ]
+      },
+      "melody_fp": "91eb2d504920c7aeaf67259845ffde585f0a448bce0af110e95ba64db0c15104",
+      "lufs": -14.1,
+      "true_peak": -1.7,
+      "wav": "/home/runner/work/bounce-breakout/bounce-breakout/work/202701020F37/20270102-2.wav",
+      "tries": 1
+     }
+    },
+    {
+     "agent": "renderer[20270102-2]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 32.5,
+     "input": {
+      "level": {
+       "format": "countdown",
+       "mechanics": [
+        "constant_spin",
+        "moving_walls",
+        "triple_gaps"
+       ],
+       "rings": [
+        {
+         "radius": 97.0,
+         "thickness": 9.4,
+         "mechanic": "triple_gaps",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.61,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           2.611,
+           0.478
+          ],
+          [
+           4.706,
+           0.478
+          ],
+          [
+           0.517,
+           0.478
+          ]
+         ]
+        },
+        {
+         "radius": 157.5,
+         "thickness": 9.4,
+         "mechanic": "moving_walls",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.85,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           1.485,
+           0.651
+          ]
+         ],
+         "walls": [
+          {
+           "gap": 0,
+           "width": 0.22,
+           "amp": 0.26,
+           "freq": 1.67,
+           "phase": 3.84
+          }
+         ]
+        },
+        {
+         "radius": 217.9,
+         "thickness": 9.4,
+         "mechanic": "triple_gaps",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 1.09,
+          "dir": 1
+         },
+         "gaps": [
+          [
+           4.64,
+           0.251
+          ],
+          [
+           0.451,
+           0.251
+          ],
+          [
+           2.546,
+           0.251
+          ]
+         ]
+        },
+        {
+         "radius": 278.4,
+         "thickness": 9.4,
+         "mechanic": "moving_walls",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.93,
+          "dir": 1
+         },
+         "gaps": [
+          [
+           0.634,
+           0.637
+          ]
+         ],
+         "walls": [
+          {
+           "gap": 0,
+           "width": 0.22,
+           "amp": 0.255,
+           "freq": 2.0,
+           "phase": 2.18
+          }
+         ]
+        },
+        {
+         "radius": 338.9,
+         "thickness": 9.4,
+         "mechanic": "triple_gaps",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.95,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           0.038,
+           0.269
+          ],
+          [
+           2.133,
+           0.269
+          ],
+          [
+           4.227,
+           0.269
+          ]
+         ]
+        },
+        {
+         "radius": 399.3,
+         "thickness": 9.4,
+         "mechanic": "moving_walls",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.66,
+          "dir": 1
+         },
+         "gaps": [
+          [
+           5.223,
+           0.588
+          ]
+         ],
+         "walls": [
+          {
+           "gap": 0,
+           "width": 0.22,
+           "amp": 0.235,
+           "freq": 1.09,
+           "phase": 4.44
+          }
+         ]
+        }
+       ],
+       "balls": {
+        "count": 1,
+        "radius": 17.0,
+        "restitution": 1.0
+       },
+       "gravity": [
+        0.0,
+        1444.8
+       ],
+       "arena": {
+        "shape": "circle",
+        "size": 450
+       },
+       "win": "beat_timer",
+       "break_on_cross": true,
+       "spawn_on_escape": false,
+       "split_on_escape": false,
+       "spiral": false,
+       "vmin": 991,
+       "vmax": 1854,
+       "friction": 0.111,
+       "pace": "short",
+       "timer_s": 30.5
+      },
+      "seed": 5303765065,
+      "physics": {
+       "ok": true,
+       "seed": 5303765065,
+       "tries": 66,
+       "events": [
+        {
+         "t": 3.7,
+         "ring": 0,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 9.9889,
+         "ring": 1,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 14.4611,
+         "ring": 2,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 17.2722,
+         "ring": 3,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 21.1444,
+         "ring": 4,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 26.4583,
+         "ring": 5,
+         "ball": 0,
+         "how": "gap"
+        }
+       ],
+       "final_t": 26.4583,
+       "total_s": 28.1333,
+       "outro_s": 1.675,
+       "reasons": {
+        "gap too long": 23,
+        "first escape too early": 17,
+        "first escape too late": 22,
+        "escapes too close": 3
+       },
+       "substeps": 12,
+       "winner": 0,
+       "bounces": 107,
+       "balls_end": 1,
+       "killed": 0,
+       "splits": 0,
+       "first_escape_t": 3.7
+      },
+      "art": {
+       "theme": "candy",
+       "palette_index": 1,
+       "palette": [
+        "#00a8e8",
+        "#7cb518",
+        "#ff6f00",
+        "#ffffff",
+        "#e4007c",
+        "#8e44ad"
+       ],
+       "bg": [
+        "#ff9ecf",
+        "#ffd36e"
+       ],
+       "bg_style": "stripes",
+       "glow": 0.15,
+       "stroke": "candy",
+       "font": "DejaVu Sans",
+       "text": "#ffffff",
+       "accent": "#ff1f6d",
+       "text_outline": "#5a1037",
+       "ball_dark": false,
+       "pixelate": null,
+       "crt": false,
+       "ball_colors": [
+        "#ffffff",
+        "#00a8e8",
+        "#7cb518",
+        "#ff6f00",
+        "#ffffff",
+        "#e4007c"
+       ],
+       "ball_names": [],
+       "hook": [
+        "Can it beat 30 seconds?"
+       ],
+       "outro": {
+        "title": "BEAT THE CLOCK!",
+        "lines": "[2 items]",
+        "cta": "Follow for more escapes"
+       }
+      },
+      "wav": "/home/runner/work/bounce-breakout/bounce-breakout/work/202701020F37/20270102-2.wav",
+      "out_mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/202701020F37/20270102-2.mp4",
+      "preset": "medium"
+     },
+     "output": {
+      "mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/202701020F37/20270102-2.mp4",
+      "violation_count": 0,
+      "safe_zone_violations": [],
+      "events_match": true
+     }
+    },
+    {
+     "agent": "qa_inspector[20270102-2]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 2.5,
+     "input": {
+      "mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/202701020F37/20270102-2.mp4",
+      "physics": {
+       "ok": true,
+       "seed": 5303765065,
+       "tries": 66,
+       "events": [
+        {
+         "t": 3.7,
+         "ring": 0,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 9.9889,
+         "ring": 1,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 14.4611,
+         "ring": 2,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 17.2722,
+         "ring": 3,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 21.1444,
+         "ring": 4,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 26.4583,
+         "ring": 5,
+         "ball": 0,
+         "how": "gap"
+        }
+       ],
+       "final_t": 26.4583,
+       "total_s": 28.1333,
+       "outro_s": 1.675,
+       "reasons": {
+        "gap too long": 23,
+        "first escape too early": 17,
+        "first escape too late": 22,
+        "escapes too close": 3
+       },
+       "substeps": 12,
+       "winner": 0,
+       "bounces": 107,
+       "balls_end": 1,
+       "killed": 0,
+       "splits": 0,
+       "first_escape_t": 3.7
+      },
+      "level": {
+       "format": "countdown",
+       "mechanics": [
+        "constant_spin",
+        "moving_walls",
+        "triple_gaps"
+       ],
+       "rings": [
+        {
+         "radius": 97.0,
+         "thickness": 9.4,
+         "mechanic": "triple_gaps",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.61,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           2.611,
+           0.478
+          ],
+          [
+           4.706,
+           0.478
+          ],
+          [
+           0.517,
+           0.478
+          ]
+         ]
+        },
+        {
+         "radius": 157.5,
+         "thickness": 9.4,
+         "mechanic": "moving_walls",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.85,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           1.485,
+           0.651
+          ]
+         ],
+         "walls": [
+          {
+           "gap": 0,
+           "width": 0.22,
+           "amp": 0.26,
+           "freq": 1.67,
+           "phase": 3.84
+          }
+         ]
+        },
+        {
+         "radius": 217.9,
+         "thickness": 9.4,
+         "mechanic": "triple_gaps",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 1.09,
+          "dir": 1
+         },
+         "gaps": [
+          [
+           4.64,
+           0.251
+          ],
+          [
+           0.451,
+           0.251
+          ],
+          [
+           2.546,
+           0.251
+          ]
+         ]
+        },
+        {
+         "radius": 278.4,
+         "thickness": 9.4,
+         "mechanic": "moving_walls",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.93,
+          "dir": 1
+         },
+         "gaps": [
+          [
+           0.634,
+           0.637
+          ]
+         ],
+         "walls": [
+          {
+           "gap": 0,
+           "width": 0.22,
+           "amp": 0.255,
+           "freq": 2.0,
+           "phase": 2.18
+          }
+         ]
+        },
+        {
+         "radius": 338.9,
+         "thickness": 9.4,
+         "mechanic": "triple_gaps",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.95,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           0.038,
+           0.269
+          ],
+          [
+           2.133,
+           0.269
+          ],
+          [
+           4.227,
+           0.269
+          ]
+         ]
+        },
+        {
+         "radius": 399.3,
+         "thickness": 9.4,
+         "mechanic": "moving_walls",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.66,
+          "dir": 1
+         },
+         "gaps": [
+          [
+           5.223,
+           0.588
+          ]
+         ],
+         "walls": [
+          {
+           "gap": 0,
+           "width": 0.22,
+           "amp": 0.235,
+           "freq": 1.09,
+           "phase": 4.44
+          }
+         ]
+        }
+       ],
+       "balls": {
+        "count": 1,
+        "radius": 17.0,
+        "restitution": 1.0
+       },
+       "gravity": [
+        0.0,
+        1444.8
+       ],
+       "arena": {
+        "shape": "circle",
+        "size": 450
+       },
+       "win": "beat_timer",
+       "break_on_cross": true,
+       "spawn_on_escape": false,
+       "split_on_escape": false,
+       "spiral": false,
+       "vmin": 991,
+       "vmax": 1854,
+       "friction": 0.111,
+       "pace": "short",
+       "timer_s": 30.5
+      },
+      "fingerprint": "91a0ecb343cc3b1f9de43e38b99678fcc61963a801d640709005b6661d0af65e",
+      "render": {
+       "mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/202701020F37/20270102-2.mp4",
+       "violation_count": 0,
+       "safe_zone_violations": [],
+       "events_match": true
+      },
+      "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/202701020F37/20270102-2_sheet.jpg"
+     },
+     "output": {
+      "passed": true,
+      "checks": {
+       "duration_27_32": true,
+       "resolution_1080x1920": true,
+       "fps_30": true,
+       "video_h264": true,
+       "audio_aac_stereo_48k": true,
+       "audio_bitrate_192k": true,
+       "loudness_about_-14": true,
+       "true_peak_le_-1": true,
+       "no_black_frames": true,
+       "no_frozen_frames": true,
+       "text_in_safe_zones": true,
+       "file_size_ok": true,
+       "escape_happened": true,
+       "pacing_rules": true,
+       "fingerprint_new": true
+      },
+      "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/202701020F37/20270102-2_sheet.jpg",
+      "metrics": {
+       "duration": 28.133,
+       "fps": 30.0,
+       "lufs": -14.1,
+       "true_peak": -1.6,
+       "size_mb": 18.51,
+       "blacks": [],
+       "freezes": []
+      }
+     }
+    },
+    {
+     "agent": "copywriter[20270102-2]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 0.0,
+     "input": {
+      "level": {
+       "format": "countdown",
+       "mechanics": [
+        "constant_spin",
+        "moving_walls",
+        "triple_gaps"
+       ],
+       "rings": [
+        {
+         "radius": 97.0,
+         "thickness": 9.4,
+         "mechanic": "triple_gaps",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.61,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           2.611,
+           0.478
+          ],
+          [
+           4.706,
+           0.478
+          ],
+          [
+           0.517,
+           0.478
+          ]
+         ]
+        },
+        {
+         "radius": 157.5,
+         "thickness": 9.4,
+         "mechanic": "moving_walls",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.85,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           1.485,
+           0.651
+          ]
+         ],
+         "walls": [
+          {
+           "gap": 0,
+           "width": 0.22,
+           "amp": 0.26,
+           "freq": 1.67,
+           "phase": 3.84
+          }
+         ]
+        },
+        {
+         "radius": 217.9,
+         "thickness": 9.4,
+         "mechanic": "triple_gaps",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 1.09,
+          "dir": 1
+         },
+         "gaps": [
+          [
+           4.64,
+           0.251
+          ],
+          [
+           0.451,
+           0.251
+          ],
+          [
+           2.546,
+           0.251
+          ]
+         ]
+        },
+        {
+         "radius": 278.4,
+         "thickness": 9.4,
+         "mechanic": "moving_walls",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.93,
+          "dir": 1
+         },
+         "gaps": [
+          [
+           0.634,
+           0.637
+          ]
+         ],
+         "walls": [
+          {
+           "gap": 0,
+           "width": 0.22,
+           "amp": 0.255,
+           "freq": 2.0,
+           "phase": 2.18
+          }
+         ]
+        },
+        {
+         "radius": 338.9,
+         "thickness": 9.4,
+         "mechanic": "triple_gaps",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.95,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           0.038,
+           0.269
+          ],
+          [
+           2.133,
+           0.269
+          ],
+          [
+           4.227,
+           0.269
+          ]
+         ]
+        },
+        {
+         "radius": 399.3,
+         "thickness": 9.4,
+         "mechanic": "moving_walls",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.66,
+          "dir": 1
+         },
+         "gaps": [
+          [
+           5.223,
+           0.588
+          ]
+         ],
+         "walls": [
+          {
+           "gap": 0,
+           "width": 0.22,
+           "amp": 0.235,
+           "freq": 1.09,
+           "phase": 4.44
+          }
+         ]
+        }
+       ],
+       "balls": {
+        "count": 1,
+        "radius": 17.0,
+        "restitution": 1.0
+       },
+       "gravity": [
+        0.0,
+        1444.8
+       ],
+       "arena": {
+        "shape": "circle",
+        "size": 450
+       },
+       "win": "beat_timer",
+       "break_on_cross": true,
+       "spawn_on_escape": false,
+       "split_on_escape": false,
+       "spiral": false,
+       "vmin": 991,
+       "vmax": 1854,
+       "friction": 0.111,
+       "pace": "short",
+       "timer_s": 30.5
+      },
+      "physics": {
+       "ok": true,
+       "seed": 5303765065,
+       "tries": 66,
+       "events": [
+        {
+         "t": 3.7,
+         "ring": 0,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 9.9889,
+         "ring": 1,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 14.4611,
+         "ring": 2,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 17.2722,
+         "ring": 3,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 21.1444,
+         "ring": 4,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 26.4583,
+         "ring": 5,
+         "ball": 0,
+         "how": "gap"
+        }
+       ],
+       "final_t": 26.4583,
+       "total_s": 28.1333,
+       "outro_s": 1.675,
+       "reasons": {
+        "gap too long": 23,
+        "first escape too early": 17,
+        "first escape too late": 22,
+        "escapes too close": 3
+       },
+       "substeps": 12,
+       "winner": 0,
+       "bounces": 107,
+       "balls_end": 1,
+       "killed": 0,
+       "splits": 0,
+       "first_escape_t": 3.7
+      },
+      "art": {
+       "theme": "candy",
+       "palette_index": 1,
+       "palette": [
+        "#00a8e8",
+        "#7cb518",
+        "#ff6f00",
+        "#ffffff",
+        "#e4007c",
+        "#8e44ad"
+       ],
+       "bg": [
+        "#ff9ecf",
+        "#ffd36e"
+       ],
+       "bg_style": "stripes",
+       "glow": 0.15,
+       "stroke": "candy",
+       "font": "DejaVu Sans",
+       "text": "#ffffff",
+       "accent": "#ff1f6d",
+       "text_outline": "#5a1037",
+       "ball_dark": false,
+       "pixelate": null,
+       "crt": false,
+       "ball_colors": [
+        "#ffffff",
+        "#00a8e8",
+        "#7cb518",
+        "#ff6f00",
+        "#ffffff",
+        "#e4007c"
+       ],
+       "ball_names": [],
+       "hook": [
+        "Can it beat 30 seconds?"
+       ],
+       "outro": {
+        "title": "BEAT THE CLOCK!",
+        "lines": "[2 items]",
+        "cta": "Follow for more escapes"
+       }
+      },
+      "seed": 5303765,
+      "number": 55
+     },
+     "output": {
+      "title": "Countdown #55: 6 rings",
+      "description": "An original physics simulation: 6 rings with spin, moving walls, triple gaps. The ball is never steered.\nFinal escape after 107 bounces at 26.5s.",
+      "hashtags_youtube": [
+       "#shorts",
+       "#escape",
+       "#satisfying",
+       "#simulation",
+       "#bouncingball"
+      ],
+      "hashtags_facebook": [
+       "#reels",
+       "#escape",
+       "#satisfying",
+       "#simulation",
+       "#bouncingball"
+      ],
+      "pinned_comment": "What mechanic should we try next?"
+     }
+    },
+    {
+     "agent": "level_designer[20270102-3]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 4.1,
+     "input": {
+      "date": "2027-01-02",
+      "format": "gravity_flip",
+      "seed": 5303866,
+      "attempt": 0,
+      "pace": "short"
+     },
+     "output": {
+      "level": {
+       "format": "gravity_flip",
+       "mechanics": [
+        "bouncy_sticky",
+        "constant_spin",
+        "reverse_every"
+       ],
+       "rings": [
+        {
+         "radius": 107.3,
+         "thickness": 9.5,
+         "mechanic": "constant_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 1.01,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           5.924,
+           0.501
+          ]
+         ],
+         "restitution": 1.1
+        },
+        {
+         "radius": 162.8,
+         "thickness": 9.5,
+         "mechanic": "reverse_every",
+         "label": "",
+         "law": {
+          "type": "reverse",
+          "speed": 0.91,
+          "dir": -1,
+          "period": 3.5
+         },
+         "gaps": [
+          [
+           3.979,
+           0.406
+          ]
+         ],
+         "sticky": true,
+         "restitution": 0.8
+        },
+        {
+         "radius": 218.4,
+         "thickness": 9.5,
+         "mechanic": "constant_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.61,
+          "dir": 1
+         },
+         "gaps": [
+          [
+           0.301,
+           0.309
+          ]
+         ],
+         "restitution": 1.1
+        },
+        {
+         "radius": 273.9,
+         "thickness": 9.5,
+         "mechanic": "reverse_every",
+         "label": "",
+         "law": {
+          "type": "reverse",
+          "speed": 1.45,
+          "dir": 1,
+          "period": 3.3
+         },
+         "gaps": [
+          [
+           1.315,
+           0.434
+          ]
+         ],
+         "sticky": true,
+         "restitution": 0.8
+        },
+        {
+         "radius": 329.4,
+         "thickness": 9.5,
+         "mechanic": "constant_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.84,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           3.731,
+           0.514
+          ]
+         ],
+         "restitution": 1.1
+        },
+        {
+         "radius": 385.0,
+         "thickness": 9.5,
+         "mechanic": "reverse_every",
+         "label": "",
+         "law": {
+          "type": "reverse",
+          "speed": 0.95,
+          "dir": -1,
+          "period": 2.4
+         },
+         "gaps": [
+          [
+           0.075,
+           0.675
+          ]
+         ],
+         "sticky": true,
+         "restitution": 0.8
+        }
+       ],
+       "balls": {
+        "count": 1,
+        "radius": 17.0,
+        "restitution": 1.0
+       },
+       "gravity": [
+        0.0,
+        1458.8
+       ],
+       "arena": {
+        "shape": "square",
+        "size": 450
+       },
+       "win": "escape_all",
+       "break_on_cross": true,
+       "spawn_on_escape": false,
+       "split_on_escape": false,
+       "spiral": false,
+       "vmin": 965,
+       "vmax": 1615,
+       "friction": 0.105,
+       "pace": "short",
+       "gravity_flip_period": 3.1
+      },
+      "fingerprint": "32130d48dc1a0ec27c282d9af7a122480c751177c01045cc993b29d0976f48c5",
+      "features": [
+       -0.5,
+       -0.0644,
+       -0.5,
+       -0.3171,
+       -0.5,
+       -0.2979,
+       -0.3691,
+       -0.6667,
+       1.5,
+       0.4313,
+       1.0,
+       0.5,
+       "... 29 more"
+      ],
+      "mechanics": [
+       "bouncy_sticky",
+       "constant_spin",
+       "reverse_every"
+      ]
+     }
+    },
+    {
+     "agent": "physics_engineer[20270102-3]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 1.2,
+     "input": {
+      "level": {
+       "format": "gravity_flip",
+       "mechanics": [
+        "bouncy_sticky",
+        "constant_spin",
+        "reverse_every"
+       ],
+       "rings": [
+        {
+         "radius": 107.3,
+         "thickness": 9.5,
+         "mechanic": "constant_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 1.01,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           5.924,
+           0.501
+          ]
+         ],
+         "restitution": 1.1
+        },
+        {
+         "radius": 162.8,
+         "thickness": 9.5,
+         "mechanic": "reverse_every",
+         "label": "",
+         "law": {
+          "type": "reverse",
+          "speed": 0.91,
+          "dir": -1,
+          "period": 3.5
+         },
+         "gaps": [
+          [
+           3.979,
+           0.406
+          ]
+         ],
+         "sticky": true,
+         "restitution": 0.8
+        },
+        {
+         "radius": 218.4,
+         "thickness": 9.5,
+         "mechanic": "constant_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.61,
+          "dir": 1
+         },
+         "gaps": [
+          [
+           0.301,
+           0.309
+          ]
+         ],
+         "restitution": 1.1
+        },
+        {
+         "radius": 273.9,
+         "thickness": 9.5,
+         "mechanic": "reverse_every",
+         "label": "",
+         "law": {
+          "type": "reverse",
+          "speed": 1.45,
+          "dir": 1,
+          "period": 3.3
+         },
+         "gaps": [
+          [
+           1.315,
+           0.434
+          ]
+         ],
+         "sticky": true,
+         "restitution": 0.8
+        },
+        {
+         "radius": 329.4,
+         "thickness": 9.5,
+         "mechanic": "constant_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.84,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           3.731,
+           0.514
+          ]
+         ],
+         "restitution": 1.1
+        },
+        {
+         "radius": 385.0,
+         "thickness": 9.5,
+         "mechanic": "reverse_every",
+         "label": "",
+         "law": {
+          "type": "reverse",
+          "speed": 0.95,
+          "dir": -1,
+          "period": 2.4
+         },
+         "gaps": [
+          [
+           0.075,
+           0.675
+          ]
+         ],
+         "sticky": true,
+         "restitution": 0.8
+        }
+       ],
+       "balls": {
+        "count": 1,
+        "radius": 17.0,
+        "restitution": 1.0
+       },
+       "gravity": [
+        0.0,
+        1458.8
+       ],
+       "arena": {
+        "shape": "square",
+        "size": 450
+       },
+       "win": "escape_all",
+       "break_on_cross": true,
+       "spawn_on_escape": false,
+       "split_on_escape": false,
+       "spiral": false,
+       "vmin": 965,
+       "vmax": 1615,
+       "friction": 0.105,
+       "pace": "short",
+       "gravity_flip_period": 3.1
+      },
+      "base_seed": 5303866000,
+      "max_tries": 3000
+     },
+     "output": {
+      "ok": true,
+      "seed": 5303866126,
+      "tries": 127,
+      "events": [
+       {
+        "t": 2.7417,
+        "ring": 0,
+        "ball": 0,
+        "how": "gap"
+       },
+       {
+        "t": 4.9917,
+        "ring": 1,
+        "ball": 0,
+        "how": "gap"
+       },
+       {
+        "t": 10.725,
+        "ring": 2,
+        "ball": 0,
+        "how": "gap"
+       },
+       {
+        "t": 17.2167,
+        "ring": 3,
+        "ball": 0,
+        "how": "gap"
+       },
+       {
+        "t": 21.3417,
+        "ring": 4,
+        "ball": 0,
+        "how": "gap"
+       },
+       {
+        "t": 26.9778,
+        "ring": 5,
+        "ball": 0,
+        "how": "gap"
+       }
+      ],
+      "final_t": 26.9778,
+      "total_s": 28.5667,
+      "outro_s": 1.5889,
+      "reasons": {
+       "escapes too close": 12,
+       "gap too long": 50,
+       "first escape too early": 28,
+       "first escape too late": 35,
+       "final escape too early": 1
+      },
+      "substeps": 12,
+      "winner": 0,
+      "bounces": 92,
+      "balls_end": 1,
+      "killed": 0,
+      "splits": 0,
+      "first_escape_t": 2.7417
+     }
+    },
+    {
+     "agent": "art_director[20270102-3]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 0.0,
+     "input": {
+      "date": "2027-01-02",
+      "slot_index": 2,
+      "level": {
+       "format": "gravity_flip",
+       "mechanics": [
+        "bouncy_sticky",
+        "constant_spin",
+        "reverse_every"
+       ],
+       "rings": [
+        {
+         "radius": 107.3,
+         "thickness": 9.5,
+         "mechanic": "constant_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 1.01,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           5.924,
+           0.501
+          ]
+         ],
+         "restitution": 1.1
+        },
+        {
+         "radius": 162.8,
+         "thickness": 9.5,
+         "mechanic": "reverse_every",
+         "label": "",
+         "law": {
+          "type": "reverse",
+          "speed": 0.91,
+          "dir": -1,
+          "period": 3.5
+         },
+         "gaps": [
+          [
+           3.979,
+           0.406
+          ]
+         ],
+         "sticky": true,
+         "restitution": 0.8
+        },
+        {
+         "radius": 218.4,
+         "thickness": 9.5,
+         "mechanic": "constant_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.61,
+          "dir": 1
+         },
+         "gaps": [
+          [
+           0.301,
+           0.309
+          ]
+         ],
+         "restitution": 1.1
+        },
+        {
+         "radius": 273.9,
+         "thickness": 9.5,
+         "mechanic": "reverse_every",
+         "label": "",
+         "law": {
+          "type": "reverse",
+          "speed": 1.45,
+          "dir": 1,
+          "period": 3.3
+         },
+         "gaps": [
+          [
+           1.315,
+           0.434
+          ]
+         ],
+         "sticky": true,
+         "restitution": 0.8
+        },
+        {
+         "radius": 329.4,
+         "thickness": 9.5,
+         "mechanic": "constant_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.84,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           3.731,
+           0.514
+          ]
+         ],
+         "restitution": 1.1
+        },
+        {
+         "radius": 385.0,
+         "thickness": 9.5,
+         "mechanic": "reverse_every",
+         "label": "",
+         "law": {
+          "type": "reverse",
+          "speed": 0.95,
+          "dir": -1,
+          "period": 2.4
+         },
+         "gaps": [
+          [
+           0.075,
+           0.675
+          ]
+         ],
+         "sticky": true,
+         "restitution": 0.8
+        }
+       ],
+       "balls": {
+        "count": 1,
+        "radius": 17.0,
+        "restitution": 1.0
+       },
+       "gravity": [
+        0.0,
+        1458.8
+       ],
+       "arena": {
+        "shape": "square",
+        "size": 450
+       },
+       "win": "escape_all",
+       "break_on_cross": true,
+       "spawn_on_escape": false,
+       "split_on_escape": false,
+       "spiral": false,
+       "vmin": 965,
+       "vmax": 1615,
+       "friction": 0.105,
+       "pace": "short",
+       "gravity_flip_period": 3.1
+      },
+      "physics": {
+       "ok": true,
+       "seed": 5303866126,
+       "tries": 127,
+       "events": [
+        {
+         "t": 2.7417,
+         "ring": 0,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 4.9917,
+         "ring": 1,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 10.725,
+         "ring": 2,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 17.2167,
+         "ring": 3,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 21.3417,
+         "ring": 4,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 26.9778,
+         "ring": 5,
+         "ball": 0,
+         "how": "gap"
+        }
+       ],
+       "final_t": 26.9778,
+       "total_s": 28.5667,
+       "outro_s": 1.5889,
+       "reasons": {
+        "escapes too close": 12,
+        "gap too long": 50,
+        "first escape too early": 28,
+        "first escape too late": 35,
+        "final escape too early": 1
+       },
+       "substeps": 12,
+       "winner": 0,
+       "bounces": 92,
+       "balls_end": 1,
+       "killed": 0,
+       "splits": 0,
+       "first_escape_t": 2.7417
+      },
+      "seed": 5303866,
+      "used_today": [
+       "retro_crt",
+       "candy"
+      ],
+      "weights": {
+       "neon_tubes": 1.0516,
+       "pixel_8bit": 1.0504,
+       "pastel": 0.9284,
+       "chalkboard": 0.9408,
+       "glass": 1.1137,
+       "retro_crt": 0.9507,
+       "paper_cut": 0.9285,
+       "space": 0.9362,
+       "blueprint": 0.9799,
+       "candy": 1.0828,
+       "ink_wash": 1.2687,
+       "sunset_synth": 0.8364
+      }
+     },
+     "output": {
+      "theme": "space",
+      "art": {
+       "theme": "space",
+       "palette_index": 1,
+       "palette": [
+        "#4361ee",
+        "#7209b7",
+        "#f72585",
+        "#3a0ca3",
+        "#4cc9f0",
+        "#b5179e"
+       ],
+       "bg": [
+        "#000008",
+        "#0b0b2b"
+       ],
+       "bg_style": "stars",
+       "glow": 0.9,
+       "stroke": "tube",
+       "font": "DejaVu Sans",
+       "text": "#ffffff",
+       "accent": "#9ad0ff",
+       "text_outline": null,
+       "ball_dark": false,
+       "pixelate": null,
+       "crt": false,
+       "ball_colors": [
+        "#ffffff",
+        "#4361ee",
+        "#7209b7",
+        "#f72585",
+        "#3a0ca3",
+        "#4cc9f0"
+       ],
+       "ball_names": [],
+       "hook": [
+        "6 rings + gravity flips"
+       ],
+       "outro": {
+        "title": "ESCAPED!",
+        "lines": "[2 items]",
+        "cta": "Follow for more escapes"
+       }
+      }
+     }
+    },
+    {
+     "agent": "composer[20270102-3]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 1.2,
+     "input": {
+      "seed": 5303866,
+      "out_wav": "/home/runner/work/bounce-breakout/bounce-breakout/work/202701020F37/20270102-3.wav",
+      "total_s": 28.5667,
+      "final_t": 26.9778,
+      "bounces": [
+       [
+        0.0556,
+        0,
+        0
+       ],
+       [
+        0.2194,
+        0,
+        0
+       ],
+       [
+        0.3667,
+        0,
+        0
+       ],
+       [
+        0.4972,
+        0,
+        0
+       ],
+       [
+        0.6194,
+        0,
+        0
+       ],
+       [
+        0.7306,
+        0,
+        0
+       ],
+       [
+        0.8389,
+        0,
+        0
+       ],
+       [
+        0.9472,
+        0,
+        0
+       ],
+       [
+        1.0389,
+        0,
+        0
+       ],
+       [
+        1.1389,
+        0,
+        0
+       ],
+       [
+        1.2417,
+        0,
+        0
+       ],
+       [
+        1.3444,
+        0,
+        0
+       ],
+       "... 77 more"
+      ],
+      "escapes": [
+       {
+        "t": 2.7417,
+        "ring": 0,
+        "ball": 0,
+        "how": "gap"
+       },
+       {
+        "t": 4.9917,
+        "ring": 1,
+        "ball": 0,
+        "how": "gap"
+       },
+       {
+        "t": 10.725,
+        "ring": 2,
+        "ball": 0,
+        "how": "gap"
+       },
+       {
+        "t": 17.2167,
+        "ring": 3,
+        "ball": 0,
+        "how": "gap"
+       },
+       {
+        "t": 21.3417,
+        "ring": 4,
+        "ball": 0,
+        "how": "gap"
+       },
+       {
+        "t": 26.9778,
+        "ring": 5,
+        "ball": 0,
+        "how": "gap"
+       }
+      ]
+     },
+     "output": {
+      "song": {
+       "seed": 5351600794,
+       "mode": "aeolian",
+       "root": 66,
+       "tempo": 100,
+       "progression": [
+        0,
+        3,
+        4,
+        4
+       ],
+       "timbre": "warm_saw",
+       "pad": "hollow_pad",
+       "melody": [
+        78,
+        78,
+        80,
+        83,
+        83,
+        86,
+        92,
+        86,
+        85,
+        88,
+        93,
+        88,
+        "... 20 more"
+       ],
+       "scale": [
+        0,
+        2,
+        3,
+        5,
+        7,
+        8,
+        10
+       ]
+      },
+      "melody_fp": "ec73b1205c59d30c9814c5ff72805b54df1927b45ad8a76629e31fba7421b471",
+      "lufs": -14.12,
+      "true_peak": -1.7,
+      "wav": "/home/runner/work/bounce-breakout/bounce-breakout/work/202701020F37/20270102-3.wav",
+      "tries": 1
+     }
+    },
+    {
+     "agent": "renderer[20270102-3]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 24.9,
+     "input": {
+      "level": {
+       "format": "gravity_flip",
+       "mechanics": [
+        "bouncy_sticky",
+        "constant_spin",
+        "reverse_every"
+       ],
+       "rings": [
+        {
+         "radius": 107.3,
+         "thickness": 9.5,
+         "mechanic": "constant_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 1.01,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           5.924,
+           0.501
+          ]
+         ],
+         "restitution": 1.1
+        },
+        {
+         "radius": 162.8,
+         "thickness": 9.5,
+         "mechanic": "reverse_every",
+         "label": "",
+         "law": {
+          "type": "reverse",
+          "speed": 0.91,
+          "dir": -1,
+          "period": 3.5
+         },
+         "gaps": [
+          [
+           3.979,
+           0.406
+          ]
+         ],
+         "sticky": true,
+         "restitution": 0.8
+        },
+        {
+         "radius": 218.4,
+         "thickness": 9.5,
+         "mechanic": "constant_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.61,
+          "dir": 1
+         },
+         "gaps": [
+          [
+           0.301,
+           0.309
+          ]
+         ],
+         "restitution": 1.1
+        },
+        {
+         "radius": 273.9,
+         "thickness": 9.5,
+         "mechanic": "reverse_every",
+         "label": "",
+         "law": {
+          "type": "reverse",
+          "speed": 1.45,
+          "dir": 1,
+          "period": 3.3
+         },
+         "gaps": [
+          [
+           1.315,
+           0.434
+          ]
+         ],
+         "sticky": true,
+         "restitution": 0.8
+        },
+        {
+         "radius": 329.4,
+         "thickness": 9.5,
+         "mechanic": "constant_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.84,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           3.731,
+           0.514
+          ]
+         ],
+         "restitution": 1.1
+        },
+        {
+         "radius": 385.0,
+         "thickness": 9.5,
+         "mechanic": "reverse_every",
+         "label": "",
+         "law": {
+          "type": "reverse",
+          "speed": 0.95,
+          "dir": -1,
+          "period": 2.4
+         },
+         "gaps": [
+          [
+           0.075,
+           0.675
+          ]
+         ],
+         "sticky": true,
+         "restitution": 0.8
+        }
+       ],
+       "balls": {
+        "count": 1,
+        "radius": 17.0,
+        "restitution": 1.0
+       },
+       "gravity": [
+        0.0,
+        1458.8
+       ],
+       "arena": {
+        "shape": "square",
+        "size": 450
+       },
+       "win": "escape_all",
+       "break_on_cross": true,
+       "spawn_on_escape": false,
+       "split_on_escape": false,
+       "spiral": false,
+       "vmin": 965,
+       "vmax": 1615,
+       "friction": 0.105,
+       "pace": "short",
+       "gravity_flip_period": 3.1
+      },
+      "seed": 5303866126,
+      "physics": {
+       "ok": true,
+       "seed": 5303866126,
+       "tries": 127,
+       "events": [
+        {
+         "t": 2.7417,
+         "ring": 0,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 4.9917,
+         "ring": 1,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 10.725,
+         "ring": 2,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 17.2167,
+         "ring": 3,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 21.3417,
+         "ring": 4,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 26.9778,
+         "ring": 5,
+         "ball": 0,
+         "how": "gap"
+        }
+       ],
+       "final_t": 26.9778,
+       "total_s": 28.5667,
+       "outro_s": 1.5889,
+       "reasons": {
+        "escapes too close": 12,
+        "gap too long": 50,
+        "first escape too early": 28,
+        "first escape too late": 35,
+        "final escape too early": 1
+       },
+       "substeps": 12,
+       "winner": 0,
+       "bounces": 92,
+       "balls_end": 1,
+       "killed": 0,
+       "splits": 0,
+       "first_escape_t": 2.7417
+      },
+      "art": {
+       "theme": "space",
+       "palette_index": 1,
+       "palette": [
+        "#4361ee",
+        "#7209b7",
+        "#f72585",
+        "#3a0ca3",
+        "#4cc9f0",
+        "#b5179e"
+       ],
+       "bg": [
+        "#000008",
+        "#0b0b2b"
+       ],
+       "bg_style": "stars",
+       "glow": 0.9,
+       "stroke": "tube",
+       "font": "DejaVu Sans",
+       "text": "#ffffff",
+       "accent": "#9ad0ff",
+       "text_outline": null,
+       "ball_dark": false,
+       "pixelate": null,
+       "crt": false,
+       "ball_colors": [
+        "#ffffff",
+        "#4361ee",
+        "#7209b7",
+        "#f72585",
+        "#3a0ca3",
+        "#4cc9f0"
+       ],
+       "ball_names": [],
+       "hook": [
+        "6 rings + gravity flips"
+       ],
+       "outro": {
+        "title": "ESCAPED!",
+        "lines": "[2 items]",
+        "cta": "Follow for more escapes"
+       }
+      },
+      "wav": "/home/runner/work/bounce-breakout/bounce-breakout/work/202701020F37/20270102-3.wav",
+      "out_mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/202701020F37/20270102-3.mp4",
+      "preset": "medium"
+     },
+     "output": {
+      "mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/202701020F37/20270102-3.mp4",
+      "violation_count": 0,
+      "safe_zone_violations": [],
+      "events_match": true
+     }
+    },
+    {
+     "agent": "qa_inspector[20270102-3]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 1.9,
+     "input": {
+      "mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/202701020F37/20270102-3.mp4",
+      "physics": {
+       "ok": true,
+       "seed": 5303866126,
+       "tries": 127,
+       "events": [
+        {
+         "t": 2.7417,
+         "ring": 0,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 4.9917,
+         "ring": 1,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 10.725,
+         "ring": 2,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 17.2167,
+         "ring": 3,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 21.3417,
+         "ring": 4,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 26.9778,
+         "ring": 5,
+         "ball": 0,
+         "how": "gap"
+        }
+       ],
+       "final_t": 26.9778,
+       "total_s": 28.5667,
+       "outro_s": 1.5889,
+       "reasons": {
+        "escapes too close": 12,
+        "gap too long": 50,
+        "first escape too early": 28,
+        "first escape too late": 35,
+        "final escape too early": 1
+       },
+       "substeps": 12,
+       "winner": 0,
+       "bounces": 92,
+       "balls_end": 1,
+       "killed": 0,
+       "splits": 0,
+       "first_escape_t": 2.7417
+      },
+      "level": {
+       "format": "gravity_flip",
+       "mechanics": [
+        "bouncy_sticky",
+        "constant_spin",
+        "reverse_every"
+       ],
+       "rings": [
+        {
+         "radius": 107.3,
+         "thickness": 9.5,
+         "mechanic": "constant_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 1.01,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           5.924,
+           0.501
+          ]
+         ],
+         "restitution": 1.1
+        },
+        {
+         "radius": 162.8,
+         "thickness": 9.5,
+         "mechanic": "reverse_every",
+         "label": "",
+         "law": {
+          "type": "reverse",
+          "speed": 0.91,
+          "dir": -1,
+          "period": 3.5
+         },
+         "gaps": [
+          [
+           3.979,
+           0.406
+          ]
+         ],
+         "sticky": true,
+         "restitution": 0.8
+        },
+        {
+         "radius": 218.4,
+         "thickness": 9.5,
+         "mechanic": "constant_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.61,
+          "dir": 1
+         },
+         "gaps": [
+          [
+           0.301,
+           0.309
+          ]
+         ],
+         "restitution": 1.1
+        },
+        {
+         "radius": 273.9,
+         "thickness": 9.5,
+         "mechanic": "reverse_every",
+         "label": "",
+         "law": {
+          "type": "reverse",
+          "speed": 1.45,
+          "dir": 1,
+          "period": 3.3
+         },
+         "gaps": [
+          [
+           1.315,
+           0.434
+          ]
+         ],
+         "sticky": true,
+         "restitution": 0.8
+        },
+        {
+         "radius": 329.4,
+         "thickness": 9.5,
+         "mechanic": "constant_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.84,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           3.731,
+           0.514
+          ]
+         ],
+         "restitution": 1.1
+        },
+        {
+         "radius": 385.0,
+         "thickness": 9.5,
+         "mechanic": "reverse_every",
+         "label": "",
+         "law": {
+          "type": "reverse",
+          "speed": 0.95,
+          "dir": -1,
+          "period": 2.4
+         },
+         "gaps": [
+          [
+           0.075,
+           0.675
+          ]
+         ],
+         "sticky": true,
+         "restitution": 0.8
+        }
+       ],
+       "balls": {
+        "count": 1,
+        "radius": 17.0,
+        "restitution": 1.0
+       },
+       "gravity": [
+        0.0,
+        1458.8
+       ],
+       "arena": {
+        "shape": "square",
+        "size": 450
+       },
+       "win": "escape_all",
+       "break_on_cross": true,
+       "spawn_on_escape": false,
+       "split_on_escape": false,
+       "spiral": false,
+       "vmin": 965,
+       "vmax": 1615,
+       "friction": 0.105,
+       "pace": "short",
+       "gravity_flip_period": 3.1
+      },
+      "fingerprint": "32130d48dc1a0ec27c282d9af7a122480c751177c01045cc993b29d0976f48c5",
+      "render": {
+       "mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/202701020F37/20270102-3.mp4",
+       "violation_count": 0,
+       "safe_zone_violations": [],
+       "events_match": true
+      },
+      "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/202701020F37/20270102-3_sheet.jpg"
+     },
+     "output": {
+      "passed": true,
+      "checks": {
+       "duration_27_32": true,
+       "resolution_1080x1920": true,
+       "fps_30": true,
+       "video_h264": true,
+       "audio_aac_stereo_48k": true,
+       "audio_bitrate_192k": true,
+       "loudness_about_-14": true,
+       "true_peak_le_-1": true,
+       "no_black_frames": true,
+       "no_frozen_frames": true,
+       "text_in_safe_zones": true,
+       "file_size_ok": true,
+       "escape_happened": true,
+       "pacing_rules": true,
+       "fingerprint_new": true
+      },
+      "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/202701020F37/20270102-3_sheet.jpg",
+      "metrics": {
+       "duration": 28.567,
+       "fps": 30.0,
+       "lufs": -14.2,
+       "true_peak": -1.6,
+       "size_mb": 8.78,
+       "blacks": [],
+       "freezes": []
+      }
+     }
+    },
+    {
+     "agent": "copywriter[20270102-3]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 0.0,
+     "input": {
+      "level": {
+       "format": "gravity_flip",
+       "mechanics": [
+        "bouncy_sticky",
+        "constant_spin",
+        "reverse_every"
+       ],
+       "rings": [
+        {
+         "radius": 107.3,
+         "thickness": 9.5,
+         "mechanic": "constant_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 1.01,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           5.924,
+           0.501
+          ]
+         ],
+         "restitution": 1.1
+        },
+        {
+         "radius": 162.8,
+         "thickness": 9.5,
+         "mechanic": "reverse_every",
+         "label": "",
+         "law": {
+          "type": "reverse",
+          "speed": 0.91,
+          "dir": -1,
+          "period": 3.5
+         },
+         "gaps": [
+          [
+           3.979,
+           0.406
+          ]
+         ],
+         "sticky": true,
+         "restitution": 0.8
+        },
+        {
+         "radius": 218.4,
+         "thickness": 9.5,
+         "mechanic": "constant_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.61,
+          "dir": 1
+         },
+         "gaps": [
+          [
+           0.301,
+           0.309
+          ]
+         ],
+         "restitution": 1.1
+        },
+        {
+         "radius": 273.9,
+         "thickness": 9.5,
+         "mechanic": "reverse_every",
+         "label": "",
+         "law": {
+          "type": "reverse",
+          "speed": 1.45,
+          "dir": 1,
+          "period": 3.3
+         },
+         "gaps": [
+          [
+           1.315,
+           0.434
+          ]
+         ],
+         "sticky": true,
+         "restitution": 0.8
+        },
+        {
+         "radius": 329.4,
+         "thickness": 9.5,
+         "mechanic": "constant_spin",
+         "label": "",
+         "law": {
+          "type": "constant",
+          "speed": 0.84,
+          "dir": -1
+         },
+         "gaps": [
+          [
+           3.731,
+           0.514
+          ]
+         ],
+         "restitution": 1.1
+        },
+        {
+         "radius": 385.0,
+         "thickness": 9.5,
+         "mechanic": "reverse_every",
+         "label": "",
+         "law": {
+          "type": "reverse",
+          "speed": 0.95,
+          "dir": -1,
+          "period": 2.4
+         },
+         "gaps": [
+          [
+           0.075,
+           0.675
+          ]
+         ],
+         "sticky": true,
+         "restitution": 0.8
+        }
+       ],
+       "balls": {
+        "count": 1,
+        "radius": 17.0,
+        "restitution": 1.0
+       },
+       "gravity": [
+        0.0,
+        1458.8
+       ],
+       "arena": {
+        "shape": "square",
+        "size": 450
+       },
+       "win": "escape_all",
+       "break_on_cross": true,
+       "spawn_on_escape": false,
+       "split_on_escape": false,
+       "spiral": false,
+       "vmin": 965,
+       "vmax": 1615,
+       "friction": 0.105,
+       "pace": "short",
+       "gravity_flip_period": 3.1
+      },
+      "physics": {
+       "ok": true,
+       "seed": 5303866126,
+       "tries": 127,
+       "events": [
+        {
+         "t": 2.7417,
+         "ring": 0,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 4.9917,
+         "ring": 1,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 10.725,
+         "ring": 2,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 17.2167,
+         "ring": 3,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 21.3417,
+         "ring": 4,
+         "ball": 0,
+         "how": "gap"
+        },
+        {
+         "t": 26.9778,
+         "ring": 5,
+         "ball": 0,
+         "how": "gap"
+        }
+       ],
+       "final_t": 26.9778,
+       "total_s": 28.5667,
+       "outro_s": 1.5889,
+       "reasons": {
+        "escapes too close": 12,
+        "gap too long": 50,
+        "first escape too early": 28,
+        "first escape too late": 35,
+        "final escape too early": 1
+       },
+       "substeps": 12,
+       "winner": 0,
+       "bounces": 92,
+       "balls_end": 1,
+       "killed": 0,
+       "splits": 0,
+       "first_escape_t": 2.7417
+      },
+      "art": {
+       "theme": "space",
+       "palette_index": 1,
+       "palette": [
+        "#4361ee",
+        "#7209b7",
+        "#f72585",
+        "#3a0ca3",
+        "#4cc9f0",
+        "#b5179e"
+       ],
+       "bg": [
+        "#000008",
+        "#0b0b2b"
+       ],
+       "bg_style": "stars",
+       "glow": 0.9,
+       "stroke": "tube",
+       "font": "DejaVu Sans",
+       "text": "#ffffff",
+       "accent": "#9ad0ff",
+       "text_outline": null,
+       "ball_dark": false,
+       "pixelate": null,
+       "crt": false,
+       "ball_colors": [
+        "#ffffff",
+        "#4361ee",
+        "#7209b7",
+        "#f72585",
+        "#3a0ca3",
+        "#4cc9f0"
+       ],
+       "ball_names": [],
+       "hook": [
+        "6 rings + gravity flips"
+       ],
+       "outro": {
+        "title": "ESCAPED!",
+        "lines": "[2 items]",
+        "cta": "Follow for more escapes"
+       }
+      },
+      "seed": 5303866,
+      "number": 56
+     },
+     "output": {
+      "title": "Ball escape: 6 rings with bouncy vs sticky",
+      "description": "Pure simulation, no edits: 6 rings with bouncy vs sticky, spin, reverse.\nFinal escape after 92 bounces at 27.0s.",
+      "hashtags_youtube": [
+       "#shorts",
+       "#bouncingball",
+       "#oddlysatisfying"
+      ],
+      "hashtags_facebook": [
+       "#reels",
+       "#bouncingball",
+       "#oddlysatisfying"
+      ],
+      "pinned_comment": "Would you add gravity flips to this one?"
+     }
+    }
+   ],
+   "status": "ok",
+   "finished": "2027-01-01T20:36:48.613349+00:00",
+   "batch_id": "202701020F37"
+  }
+ ]
+}

@@ -5733,6 +5733,124 @@
    "status": "ok",
    "finished": "2027-01-01T10:41:31.877380+00:00",
    "posted": []
+  },
+  {
+   "kind": "publish",
+   "started": "2027-01-01T11:22:20.025764+00:00",
+   "steps": [
+    {
+     "agent": "publisher[20270101-1]",
+     "attempt": 1,
+     "status": "ok",
+     "seconds": 39.1,
+     "input": {
+      "video": {
+       "video_id": "20270101-1",
+       "batch_id": "2027010156BB",
+       "number": 1,
+       "slot_index": 0,
+       "slot_utc": "2027-01-01T11:22:00Z",
+       "slot_hhmm": "11:22",
+       "slot_bkk": "2027-01-01 18:22",
+       "format": "shrinking_arena",
+       "format_name": "Shrinking arena",
+       "mechanics": [
+        "ring_hp",
+        "spiral_alignment",
+        "swing"
+       ],
+       "theme": "pastel",
+       "rings": 6,
+       "title": "The hit points challenge: 6 rings",
+       "description": "Pure simulation, no edits: 6 rings with hit points, spiral, swing.\nIt took 90 bounces and 26.5 seconds.",
+       "hashtags_youtube": [
+        "#shorts",
+        "#escape",
+        "#asmr"
+       ],
+       "hashtags_facebook": [
+        "#reels",
+        "#escape",
+        "#asmr"
+       ],
+       "pinned_comment": "Which color did you pick?",
+       "hook": [
+        "Less room every second"
+       ],
+       "duration": 28.167,
+       "lufs": -14.2,
+       "true_peak": -1.6,
+       "final_escape_s": 26.5222,
+       "bounces": 90,
+       "fingerprint": "fe23581092f5119c717c8b0320323c3323055fa90f4e816198205668fc90cc86",
+       "melody_fp": "77ab7c277c089ac9d9922324ffbe2c586a6af2a60cf4b209a5dac258fa523e22",
+       "melody": [
+        70,
+        69,
+        72,
+        67,
+        79,
+        81,
+        77,
+        82,
+        76,
+        77,
+        70,
+        76,
+        "... 4 more"
+       ],
+       "music": {
+        "mode": "lydian",
+        "tempo": 110,
+        "timbre": "warm_saw",
+        "root": 58
+       },
+       "seed": 5128672034,
+       "seed_tries": 35,
+       "mp4": "/home/runner/work/bounce-breakout/bounce-breakout/work/2027010156BB/20270101-1.mp4",
+       "contact_sheet": "/home/runner/work/bounce-breakout/bounce-breakout/work/2027010156BB/20270101-1_sheet.jpg",
+       "qa": {
+        "duration_27_32": true,
+        "resolution_1080x1920": true,
+        "fps_30": true,
+        "video_h264": true,
+        "audio_aac_stereo_48k": true,
+        "audio_bitrate_192k": true,
+        "loudness_about_-14": true,
+        "true_peak_le_-1": true,
+        "no_black_frames": true,
+        "no_frozen_frames": true,
+        "text_in_safe_zones": true,
+        "file_size_ok": true,
+        "escape_happened": true,
+        "pacing_rules": true,
+        "fingerprint_new": true
+       },
+       "status": "scheduled",
+       "preview_url": "https://github.com/karoonaiagent2-beep/bounce-breakout/releases/download/batch-2027010156BB/20270101-1.mp4",
+       "trial_arm": "short",
+       "approved_at": "2027-01-01T02:45:37.018827+00:00",
+       "youtube_id": "oUBJoGN0bV0"
+      },
+      "action": "facebook_post"
+     },
+     "output": {
+      "ok": true,
+      "platform": "facebook",
+      "post_id": "1720419749661517",
+      "detail": "published"
+     }
+    },
+    {
+     "agent": "producer",
+     "note": "2027010156BB: freed storage for 1 clip(s)"
+    }
+   ],
+   "status": "ok",
+   "finished": "2027-01-01T11:23:00.688296+00:00",
+   "posted": [
+    "20270101-1"
+   ]
   }
  ]
 }

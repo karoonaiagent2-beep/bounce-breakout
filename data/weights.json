@@ -1,31 +1,31 @@
 {
  "formats": {
-  "classic": 0.9947,
-  "named_stages": 0.9897,
-  "race": 0.8773,
-  "countdown": 1.1084,
-  "guess_winner": 0.9449,
-  "chain_reaction": 0.875,
-  "maze_rings": 0.9257,
-  "gravity_flip": 1.2594,
-  "shrinking_arena": 1.1653,
-  "boss_ring": 0.9324,
-  "overflow": 0.9878,
-  "saw_split": 1.0096
+  "classic": 1.0023,
+  "named_stages": 0.9926,
+  "race": 0.884,
+  "countdown": 1.1204,
+  "guess_winner": 0.9509,
+  "chain_reaction": 0.8852,
+  "maze_rings": 0.9328,
+  "gravity_flip": 1.2694,
+  "shrinking_arena": 1.0913,
+  "boss_ring": 0.9411,
+  "overflow": 0.9932,
+  "saw_split": 0.9982
  },
  "themes": {
-  "neon_tubes": 1.0479,
-  "pixel_8bit": 1.1606,
-  "pastel": 0.9183,
-  "chalkboard": 0.9309,
-  "glass": 1.1025,
-  "retro_crt": 0.9376,
-  "paper_cut": 0.9187,
-  "space": 0.9409,
-  "blueprint": 0.9658,
-  "candy": 1.0733,
-  "ink_wash": 1.2567,
-  "sunset_synth": 0.8263
+  "neon_tubes": 1.0516,
+  "pixel_8bit": 1.0504,
+  "pastel": 0.9284,
+  "chalkboard": 0.9408,
+  "glass": 1.1137,
+  "retro_crt": 0.9507,
+  "paper_cut": 0.9285,
+  "space": 0.9362,
+  "blueprint": 0.9799,
+  "candy": 1.0828,
+  "ink_wash": 1.2687,
+  "sunset_synth": 0.8364
  },
  "slots": {
   "00:00": 1.0217,
@@ -40,6 +40,6 @@
   "20:00": 1.0217,
   "22:00": 1.0217
  },
- "updated": "2026-12-31T06:53:45.855791+00:00",
- "samples": 37
+ "updated": "2027-01-01T06:55:54.507188+00:00",
+ "samples": 38
 }

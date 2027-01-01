@@ -2,7 +2,7 @@
  "batch_id": "2027010156BB",
  "date": "2027-01-01",
  "created": "2026-12-31T20:32:42.239511+00:00",
- "status": "awaiting",
+ "status": "closed",
  "email_at_utc": "2027-01-01T00:30:00Z",
  "email_sent": true,
  "deadline_utc": "2027-01-01T11:00:00Z",

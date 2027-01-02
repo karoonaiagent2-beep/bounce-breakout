@@ -92,9 +92,11 @@
     "pacing_rules": true,
     "fingerprint_new": true
    },
-   "status": "pending",
+   "status": "scheduled",
    "preview_url": "https://github.com/karoonaiagent2-beep/bounce-breakout/releases/download/batch-202701020F37/20270102-1.mp4",
-   "trial_arm": "control"
+   "trial_arm": "control",
+   "approved_at": "2027-01-02T03:15:42.516271+00:00",
+   "youtube_id": "kiLkgJVD5Tc"
   },
   {
    "video_id": "20270102-2",
@@ -185,9 +187,11 @@
     "pacing_rules": true,
     "fingerprint_new": true
    },
-   "status": "pending",
+   "status": "scheduled",
    "preview_url": "https://github.com/karoonaiagent2-beep/bounce-breakout/releases/download/batch-202701020F37/20270102-2.mp4",
-   "trial_arm": "short"
+   "trial_arm": "short",
+   "approved_at": "2027-01-02T03:15:42.516295+00:00",
+   "youtube_id": "KNBtm-Unho8"
   },
   {
    "video_id": "20270102-3",
@@ -274,16 +278,32 @@
     "pacing_rules": true,
     "fingerprint_new": true
    },
-   "status": "pending",
+   "status": "scheduled",
    "preview_url": "https://github.com/karoonaiagent2-beep/bounce-breakout/releases/download/batch-202701020F37/20270102-3.mp4",
-   "trial_arm": "short"
+   "trial_arm": "short",
+   "approved_at": "2027-01-02T03:15:42.516304+00:00",
+   "youtube_id": "NSXjHKfjM4c"
   }
  ],
- "processed_messages": [],
+ "processed_messages": [
+  "<3E60DB47-8329-4A2D-A0AF-E59AADF1A004@yahoo.com>"
+ ],
  "log": [
   {
    "t": "2027-01-02T00:38:19.158258+00:00",
    "event": "approval email sent"
+  },
+  {
+   "t": "2027-01-02T03:15:42.516288+00:00",
+   "event": "#1 approved"
+  },
+  {
+   "t": "2027-01-02T03:15:42.516299+00:00",
+   "event": "#2 approved"
+  },
+  {
+   "t": "2027-01-02T03:15:42.516307+00:00",
+   "event": "#3 approved"
   }
  ]
 }
